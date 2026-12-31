@@ -1,20 +1,8 @@
-#ID r77a2
-T=89.233.104.227
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-echo "== date"; date -u +%FT%TZ; echo "== egress"; curl -s -m 6 https://api.ipify.org; echo
-echo "== control: other 89.233.104.x from this runner"
-for u in "http://89.233.104.96/" "http://89.233.104.171/" "https://89.233.104.171/ -k" "http://89.233.104.242/" "http://89.233.104.138/" "http://89.233.104.37/"; do
-  set -- $u; U=$1; shift
-  curl -sS -m 6 --connect-timeout 4 -k "$@" -o /tmp/.c -w "$U code=%{http_code} size=%{size_download} conn=%{time_connect} tot=%{time_total} ip=%{remote_ip}\n" -A "$UA" "$U" 2>&1 || true
-done
-echo "== TCP connects to .227"
-for p in 22 80 443 8080 9200 3306 8443; do
-  s=$(date +%s.%N)
-  timeout 3 bash -c 'exec 3<>/dev/tcp/'"$T"'/'"$p"'' >/dev/null 2>&1; rc=$?
-  e=$(date +%s.%N); echo "port $p rc=$rc dt=$(echo "$e - $s" | bc 2>/dev/null || echo 3)"
-done
-echo "== TCP connect 89.233.104.96:80 (control)"
-timeout 3 bash -c 'exec 3<>/dev/tcp/89.233.104.96/80' >/dev/null 2>&1; echo "rc=$?"
-echo "== DNS PTR"; getent hosts $T || true
-echo "== done"
+#ID r71c2
+date -u +%FT%TZ
+echo "-- ssh banner:"
+timeout 5 bash -c 'exec 3<>/dev/tcp/43.155.199.232/22; timeout 3 head -c 40 <&3' | cat -v ; echo "[ssh_rc=$?]"
+echo "-- https session:"
+curl -m 6 -sS -o /dev/null -w '%{http_code} %{time_total}\n' --resolve vpn.leagueoftraders.io:443:43.155.199.232 https://vpn.leagueoftraders.io/api/session 2>&1 | tail -1
+echo "-- done"
 

@@ -1,3 +1,10 @@
-#ID r69r8k
-echo == win4 full; cat out/r69win4.log 2>/dev/null | tail -40; echo == restart r71win; cd /home/runner/work/link-health-check/link-health-check && (WIN_SECS=14400 nohup python3 /tmp/r71win/win.py >/dev/null 2>&1 &) ; sleep 1; ps -ef | grep -E "r71win/win[.]py|r69win[4]" | grep -v grep; echo == end
+#ID r71r8f
+set -u
+REPO=/home/runner/work/link-health-check/link-health-check
+echo "== now $(date -u +%FT%TZ)"
+echo "== win procs"; pgrep -af r71win/win.py || echo none
+echo "== r71win.log tail 24"; tail -24 "$REPO/out/r71win.log" 2>&1
+echo "== counts"; grep -c HIT "$REPO/out/r71win.log" 2>/dev/null; grep -c WROTE "$REPO/out/r71win.log" 2>/dev/null || true
+echo "== run.log tail 6"; tail -6 "$REPO/out/run.log"
+echo "== end"
 

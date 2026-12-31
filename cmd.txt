@@ -1,3 +1,3 @@
-#ID r69r8j
-echo == win4; tail -60 out/r69win4.log 2>/dev/null; echo == ls; ls -la out | grep -E "r69_(list4|cfg4)" | tail -8; echo == ps; ps -ef | grep "r69win[4]" | grep -v grep
+#ID r69r8k
+echo == win4 full; cat out/r69win4.log 2>/dev/null | tail -40; echo == restart r71win; cd /home/runner/work/link-health-check/link-health-check && (WIN_SECS=14400 nohup python3 /tmp/r71win/win.py >/dev/null 2>&1 &) ; sleep 1; ps -ef | grep -E "r71win/win[.]py|r69win[4]" | grep -v grep; echo == end
 

@@ -1,31 +1,11 @@
-#ID r71r8a
+#ID r71r8b
 set -u
-UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-for u in https://vpn.leagueoftraders.io/ https://vpn.leagueoftraders.io/api/session https://vpn.leagueoftraders.io/api/wireguard/client http://43.155.199.232:51821/api/session http://43.155.199.232:51821/ https://uptime.leagueoftraders.io/api/v1/config http://43.155.199.232:3000/api/v1/config http://43.155.199.232:2019/config/; do
-  echo "== $u"
-  timeout 15 curl -sS -m 12 -A "$UA" -o /tmp/r71b.out -w "code=%{http_code} sz=%{size_download} t=%{time_total}\n" "$u" 2>&1
-  head -c 120 /tmp/r71b.out 2>/dev/null; echo
-done
-echo "== ssh"
-timeout 10 python3 -c "import socket;s=socket.create_connection(('43.155.199.232',22),8);s.settimeout(6);print(s.recv(120))" 2>&1
-echo "== tcp ports"
-python3 - <<'PY'
-import socket
-for p in (22,80,443,3000,51821,8080,2019,9090):
-    try:
-        s=socket.socket(); s.settimeout(4); s.connect(('43.155.199.232',p)); print(p,'open'); s.close()
-    except Exception as e: print(p,'fail',type(e).__name__)
-PY
-echo "== udp 51820 send test"
-python3 - <<'PY'
-import socket,os
-s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(3)
-payload=bytes([1,0,0,0])+os.urandom(144)
-try:
-    s.sendto(payload,('43.155.199.232',51820)); print('sent',len(payload))
-    try: print('recv',s.recvfrom(256)[0][:16].hex())
-    except Exception as e: print('no-reply',type(e).__name__)
-except Exception as e: print('send-fail',e)
-PY
-echo "== end $(date -u +%FT%TZ)"
+date -u +%FT%TZ
+echo "== poll.log tail 80"
+tail -80 out/poll.log 2>&1 | cut -c1-160
+echo "== run.log tail 15"
+tail -15 out/run.log 2>&1 | cut -c1-200
+echo "== now check"
+for i in 1 2 3; do code=$(curl -s -m 8 -o /dev/null -w '%{http_code} %{size_download} %{time_total}' https://vpn.leagueoftraders.io/); echo "/ $(date -u +%T) $code"; sleep 1; done
+echo "== end"
 

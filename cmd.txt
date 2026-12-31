@@ -1,18 +1,20 @@
-#ID r77a1
-T=89.233.104.227; P=8080
+#ID r77a2
+T=89.233.104.227
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-echo "== date"; date -u +%FT%TZ
-for H in "89.233.104.227:$P" "lake-01-es-01.leagueoftraders.io" "lake-01-es-01.naho.moe"; do
-  echo "=== GET / Host=$H"
-  curl -sS -m 8 --connect-timeout 4 -i -A "$UA" -H "Host: $H" "http://$T:$P/" 2>&1 | head -c 1800
-  echo; echo "[rc=$?]"
+echo "== date"; date -u +%FT%TZ; echo "== egress"; curl -s -m 6 https://api.ipify.org; echo
+echo "== control: other 89.233.104.x from this runner"
+for u in "http://89.233.104.96/" "http://89.233.104.171/" "https://89.233.104.171/ -k" "http://89.233.104.242/" "http://89.233.104.138/" "http://89.233.104.37/"; do
+  set -- $u; U=$1; shift
+  curl -sS -m 6 --connect-timeout 4 -k "$@" -o /tmp/.c -w "$U code=%{http_code} size=%{size_download} conn=%{time_connect} tot=%{time_total} ip=%{remote_ip}\n" -A "$UA" "$U" 2>&1 || true
 done
-echo "=== SSH banner 22"
-timeout 5 bash -c 'exec 3<>/dev/tcp/'"$T"'/22; head -c 80 <&3' 2>&1; echo "[ssh_rc=$?]"
-for p in robots.txt .env .git/HEAD server-status phpinfo.php; do
-  echo "=== $p"
-  curl -sS -m 8 --connect-timeout 4 -o /tmp/.b -w 'code=%{http_code} size=%{size_download} type=%{content_type} time=%{time_total}\n' -A "$UA" "http://$T:$P/$p" 2>&1
-  head -c 400 /tmp/.b 2>/dev/null; echo
+echo "== TCP connects to .227"
+for p in 22 80 443 8080 9200 3306 8443; do
+  s=$(date +%s.%N)
+  timeout 3 bash -c 'exec 3<>/dev/tcp/'"$T"'/'"$p"'' >/dev/null 2>&1; rc=$?
+  e=$(date +%s.%N); echo "port $p rc=$rc dt=$(echo "$e - $s" | bc 2>/dev/null || echo 3)"
 done
+echo "== TCP connect 89.233.104.96:80 (control)"
+timeout 3 bash -c 'exec 3<>/dev/tcp/89.233.104.96/80' >/dev/null 2>&1; echo "rc=$?"
+echo "== DNS PTR"; getent hosts $T || true
 echo "== done"
 

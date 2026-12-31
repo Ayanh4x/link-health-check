@@ -1,8 +1,10 @@
-#ID r71r8h
+#ID r71r8i
 set -u
 echo "== now $(date -u +%FT%TZ)"
 pgrep -af 'r71win/measure[.]py' || echo measure-done
-echo "== measure.log"
-tail -60 /tmp/r71win/measure.log 2>&1
+echo "== measure.log full"
+cat /tmp/r71win/measure.log 2>&1 | head -120
+echo "== paramiko?"; python3 -c "import paramiko;print('paramiko',paramiko.__version__)" 2>&1 | head -2
+echo "== sshpass?"; which sshpass 2>&1 || echo no-sshpass
 echo "== end"
 

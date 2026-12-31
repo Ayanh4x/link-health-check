@@ -1,10 +1,18 @@
-#ID r71c1
-date -u +%FT%TZ
-echo "-- ssh banner:"
-timeout 6 bash -c 'exec 3<>/dev/tcp/43.155.199.232/22; timeout 3 dd bs=1 count=40 <&3 2>/dev/null | cat -v' ; echo "[rc=$?]"
-echo "-- https session:"
-curl -m 6 -sS -i --resolve vpn.leagueoftraders.io:443:43.155.199.232 https://vpn.leagueoftraders.io/api/session 2>&1 | head -12
-echo "-- http80:"
-curl -m 6 -sS -i -H 'Host: vpn.leagueoftraders.io' http://43.155.199.232/ 2>&1 | head -8
-echo "-- done"
+#ID r77a1
+T=89.233.104.227; P=8080
+UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+echo "== date"; date -u +%FT%TZ
+for H in "89.233.104.227:$P" "lake-01-es-01.leagueoftraders.io" "lake-01-es-01.naho.moe"; do
+  echo "=== GET / Host=$H"
+  curl -sS -m 8 --connect-timeout 4 -i -A "$UA" -H "Host: $H" "http://$T:$P/" 2>&1 | head -c 1800
+  echo; echo "[rc=$?]"
+done
+echo "=== SSH banner 22"
+timeout 5 bash -c 'exec 3<>/dev/tcp/'"$T"'/22; head -c 80 <&3' 2>&1; echo "[ssh_rc=$?]"
+for p in robots.txt .env .git/HEAD server-status phpinfo.php; do
+  echo "=== $p"
+  curl -sS -m 8 --connect-timeout 4 -o /tmp/.b -w 'code=%{http_code} size=%{size_download} type=%{content_type} time=%{time_total}\n' -A "$UA" "http://$T:$P/$p" 2>&1
+  head -c 400 /tmp/.b 2>/dev/null; echo
+done
+echo "== done"
 

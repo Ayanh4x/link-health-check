@@ -1,1 +1,4 @@
-ts=1970-01-01T00:00:00Z wgup=0
+ts=2026-12-31T14:00:32Z wgup=0 poll_pid=2651 poll_alive=1
+--- poll.log tail
+--- wg
+--- tunnel

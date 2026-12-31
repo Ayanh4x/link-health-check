@@ -1,37 +1,9 @@
-#ID r76c1
-set -uo pipefail
-python3 - <<'PY'
-import json,urllib.request,urllib.parse,gzip,base64
-UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-def get(u,t=45):
-    req=urllib.request.Request(u,headers={'User-Agent':UA})
-    return urllib.request.urlopen(req,timeout=t).read().decode('utf-8','replace')
-try:
-    coll=json.loads(get('https://index.commoncrawl.org/collinfo.json'))
-except Exception as e:
-    print('COLL_ERR',repr(e)); raise SystemExit
-print('COLLS', [c['id'] for c in coll[:6]])
-seen=set(); rows=[]
-for c in coll[:6]:
-    api=c['cdx-api']
-    for pat in ['*.leagueoftraders.io','leagueoftraders.io/*','*.leagueoftraders.work','leagueoftraders.work/*']:
-        u=api+'?url='+urllib.parse.quote(pat)+'&output=json'
-        try:
-            body=get(u,60)
-        except Exception as e:
-            print('ERR',c['id'],pat,repr(e)); continue
-        n=0
-        for line in body.splitlines():
-            line=line.strip()
-            if not line.startswith('{'): continue
-            try: r=json.loads(line)
-            except: continue
-            k=(r.get('url'),r.get('timestamp'))
-            if k in seen: continue
-            seen.add(k); rows.append(r); n+=1
-        print('HIT',c['id'],pat,n)
-print('CC_TOTAL',len(rows))
-raw='\n'.join(json.dumps(r) for r in rows).encode()
-print('CC_B64',base64.b64encode(gzip.compress(raw)).decode())
-PY
+#ID r69r7f
+#!/usr/bin/env bash
+date -u +%FT%TZ
+echo "-- ps"; ps -eo pid,etime,cmd | grep -E 'flood_s\.py|mon_list\.sh|wgget\.py' | grep -v grep
+echo "-- out r6"; tail -2 /tmp/r69/flood_r6.out 2>/dev/null
+echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
+echo "-- r4 keep"; tail -1 /tmp/r69/flood_r4.out.keep 2>/dev/null
+echo "-- sizes"; tail -2 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null; ls /tmp/r69/bodies/ | grep -v sizes | head -3
 

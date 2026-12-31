@@ -1,14 +1,7 @@
-#ID r77b1
-== date
-2026-12-31T17:13:02Z
-== w227
-2026-12-31T17:10:28Z n=6 root=000:0:0.000000
-2026-12-31T17:11:17Z n=7 root=000:0:0.000000
-2026-12-31T17:12:06Z n=8 root=000:0:0.000000
-2026-12-31T17:12:55Z n=9 root=000:0:0.000000
-16901 /bin/bash /tmp/w227_watch.sh
-== wg
-ts=2026-12-31T17:12:13Z wgup=0 poll_pid=2678 poll_alive=1
---- poll.log tail
-2026-12-31T17:09:20Z list 0 25
-== done
+#ID r78a
+repo=/home/runner/work/link-health-check/link-health-check wt=fail
+tcp_pid=26948
+udp_pid=26949
+== tcp.log
+== udp.log
+== launched 2026-12-31T17:58:38Z

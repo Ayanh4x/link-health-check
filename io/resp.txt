@@ -1,34 +1,4 @@
-#ID r69r8f
-== r69win2.log
-2026-12-31T18:34:58Z r69win2 start pid=33758 secs=420
-2026-12-31T18:34:59Z list 502 len=568 t=0.39
-2026-12-31T18:35:47Z WINDOW slash=200 len=28902 t=0.56
-2026-12-31T18:35:49Z slash 502 (was 200) t=0.39
-2026-12-31T18:36:50Z WINDOW slash=200 len=28902 t=0.53
-2026-12-31T18:36:51Z slash 502 (was 200) t=0.39
-2026-12-31T18:37:52Z WINDOW slash=200 len=28902 t=0.54
-2026-12-31T18:37:54Z slash 502 (was 200) t=0.39
-2026-12-31T18:38:54Z WINDOW slash=200 len=28902 t=0.57
-2026-12-31T18:38:56Z slash 502 (was 200) t=0.40
-2026-12-31T18:39:57Z WINDOW slash=200 len=28902 t=0.53
-2026-12-31T18:39:58Z slash 502 (was 200) t=0.39
-2026-12-31T18:40:59Z WINDOW slash=200 len=28902 t=0.53
-2026-12-31T18:41:01Z slash 502 (was 200) t=0.39
-== r71win.log tail 14
-2026-12-31T18:37:55Z slash 502 568 (was 200)
-2026-12-31T18:38:00Z alive n=400 hits=16
-2026-12-31T18:38:55Z slash 200 28902 (was 502)
-2026-12-31T18:38:56Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T18:38:57Z slash 502 568 (was 200)
-2026-12-31T18:39:57Z slash 200 28902 (was 502)
-2026-12-31T18:39:58Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T18:39:59Z slash 502 568 (was 200)
-2026-12-31T18:40:59Z slash 200 28902 (was 502)
-2026-12-31T18:41:00Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T18:41:02Z slash 502 568 (was 200)
-2026-12-31T18:42:01Z slash 200 28902 (was 502)
-2026-12-31T18:42:02Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T18:42:04Z slash 502 568 (was 200)
-== ps
-== ls
--rw-r--r-- 1 runner runner  717 Dec 31 18:41 r69win2.log
+#ID r69r8g
+started 36107
+18:46:36.891 win3 start pid=36107 secs=190 (pure / poll, no list)
+runner     36107   36104  3 18:46 ?        00:00:00 python3 /tmp/r69win3.py 190

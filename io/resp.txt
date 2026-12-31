@@ -1,38 +1,9 @@
-#ID r78b
-== date
-2026-12-31T19:36:03Z
-== ps
-runner     16901  0.0  0.0   8096  3684 ?        S    17:06   0:00 /bin/bash /tmp/w227_watch.sh
-runner     43064  3.8  0.1 2888052 31488 ?       Ssl  19:23   0:30 python3 -u /tmp/r82probe.py
-== w227.log tail
-2026-12-31T19:31:48Z n=179 root=000:0:0.000000
-2026-12-31T19:32:37Z n=180 root=000:0:0.000000
-2026-12-31T19:33:26Z n=181 root=000:0:0.000000
-2026-12-31T19:34:15Z n=182 root=000:0:0.000000
-2026-12-31T19:35:04Z n=183 root=000:0:0.000000
-2026-12-31T19:35:53Z n=184 root=000:0:0.000000
-204 /tmp/w227.log
-== w227_hit
-total 8
-drwxr-xr-x  2 runner runner 4096 Dec 31 16:50 .
-drwxrwxrwt 17 root   root   4096 Dec 31 19:23 ..
-== r78scan
-total 36
-drwxr-xr-x  3 runner runner 4096 Dec 31 17:58 .
-drwxrwxrwt 17 root   root   4096 Dec 31 19:23 ..
-drwxr-xr-x  2 runner runner 4096 Dec 31 17:58 __pycache__
--rw-r--r--  1 runner runner  890 Dec 31 17:58 r78lib.py
--rw-r--r--  1 runner runner    0 Dec 31 17:58 tcp.log
--rw-r--r--  1 runner runner 2697 Dec 31 18:17 tcp_detail.log
--rw-r--r--  1 runner runner 5106 Dec 31 17:58 tcp_scan.py
--rw-r--r--  1 runner runner  993 Dec 31 17:59 udp.log
--rw-r--r--  1 runner runner 2464 Dec 31 17:58 udp_scan.py
-2026-12-31T18:15:24Z PROG ts=2026-12-31T18:15:24Z elapsed=990s scanned=59405/65535 pps=60.0 inflight=109 open=[] refused=0 errs=0
-2026-12-31T18:16:54Z PROG ts=2026-12-31T18:16:54Z elapsed=1080s scanned=64805/65535 pps=60.0 inflight=108 open=[] refused=0 errs=0
-2026-12-31T18:17:08Z DONE {"target": "89.233.104.227", "rate_pps": 60.0, "timeout_s": 1.8, "ports_scanned": 65535, "open_ports": {}, "refused_count": 0, "refused_first200": [], "errs": [], "elapsed_s": 1094.1}
-== udp.log
-{"port": 53, "probes": 2, "reply": null, "icmp_unreach": false, "timeout": true}
-{"port": 123, "probes": 2, "reply": null, "icmp_unreach": false, "timeout": true}
-{"port": 161, "probes": 2, "reply": null, "icmp_unreach": false, "timeout": true}
-scan2_pid=46167
-== done
+#ID r78c
+== ps r78
+none
+== cat scan2.log
+{"target": "89.233.104.227", "conc": 500, "timeout_s": 0.7, "scanned": 65535, "open": [], "refused": 0, "err": 0, "timeout": 65535, "controls": {"89.233.104.96:80": "open", "89.233.104.227:8080": "timeout", "89.233.104.227:22": "timeout"}, "elapsed_s": 94.9, "ts": "2026-12-31T19:37:38Z"}
+== after
+ls: cannot access '/tmp/r78scan': No such file or directory
+ls: cannot access '/tmp/r78wt': No such file or directory
+2026-12-31T19:38:54Z

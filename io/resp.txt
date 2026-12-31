@@ -1,5 +1,6 @@
-#ID r69r4p
-2466 /tmp/r69/flood_s.py
-103fd73b0059e7d940f3704aee4a11ce  /tmp/r69/flood_s.py
-syntax ok
-873 /tmp/r69/mon_list.sh
+#ID r69r4s
+2026-12-31T14:11:50Z
+flood_pid=4919 mon_pid=4920
+    PID     ELAPSED CMD
+   4919       00:00 python3 /tmp/r69/flood_s.py 1800 200 /api/session
+   4920       00:00 bash /tmp/r69/mon_list.sh

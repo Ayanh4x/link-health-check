@@ -1,0 +1,68 @@
+{
+ "target": "89.233.104.227",
+ "rate_pps": 60.0,
+ "timeout_s": 1.8,
+ "controls": [
+  {
+   "host": "89.233.104.96",
+   "port": 80,
+   "result": "open",
+   "dt": 0.107,
+   "banner": "HTTP/1.0 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nServer: Caddy\r\nDate: Thu, 31 Dec 2026 17:58:36 GMT\r\nContent-Length: 17\r\n\r\nCaddy is running!"
+  },
+  {
+   "host": "89.233.104.96",
+   "port": 81,
+   "result": "timeout",
+   "dt": 2.002
+  },
+  {
+   "host": "89.233.104.171",
+   "port": 80,
+   "result": "open",
+   "dt": 0.11
+  },
+  {
+   "host": "89.233.104.227",
+   "port": 22,
+   "result": "timeout",
+   "dt": 2.503
+  },
+  {
+   "host": "89.233.104.227",
+   "port": 80,
+   "result": "timeout",
+   "dt": 2.503
+  },
+  {
+   "host": "89.233.104.227",
+   "port": 443,
+   "result": "timeout",
+   "dt": 2.503
+  },
+  {
+   "host": "89.233.104.227",
+   "port": 8080,
+   "result": "timeout",
+   "dt": 2.503
+  },
+  {
+   "host": "89.233.104.227",
+   "port": 8443,
+   "result": "timeout",
+   "dt": 2.503
+  },
+  {
+   "host": "89.233.104.227",
+   "port": 9200,
+   "result": "timeout",
+   "dt": 2.503
+  }
+ ],
+ "ports_scanned": 65535,
+ "open_ports": {},
+ "refused_count": 0,
+ "refused_first200": [],
+ "errs": [],
+ "elapsed_s": 1094.1
+}

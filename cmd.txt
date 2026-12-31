@@ -1,9 +1,2 @@
-#ID r69r7f
-#!/usr/bin/env bash
-date -u +%FT%TZ
-echo "-- ps"; ps -eo pid,etime,cmd | grep -E 'flood_s\.py|mon_list\.sh|wgget\.py' | grep -v grep
-echo "-- out r6"; tail -2 /tmp/r69/flood_r6.out 2>/dev/null
-echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
-echo "-- r4 keep"; tail -1 /tmp/r69/flood_r4.out.keep 2>/dev/null
-echo "-- sizes"; tail -2 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null; ls /tmp/r69/bodies/ | grep -v sizes | head -3
-
+#ID kping1798731791
+date -u +%s; hostname

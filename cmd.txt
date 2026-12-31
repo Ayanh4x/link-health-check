@@ -1,9 +1,7 @@
-#ID r78c
-set -u
-echo "== ps r78"; ps aux | grep -E 'r78scan|scan2.py|tcp_scan|udp_scan' | grep -v grep || echo none
-REPO=$(pwd)
-echo "== cat scan2.log"; tail -2 /tmp/r78scan/scan2.log 2>/dev/null
-git -C "$REPO" worktree remove --force /tmp/r78wt 2>&1 | head -2
-rm -rf /tmp/r78scan
-echo "== after"; ls -d /tmp/r78scan /tmp/r78wt 2>&1; date -u +%FT%TZ
+#ID r71r9a
+echo "== date"; date -u +%FT%TZ
+echo "== winproc"; ps aux | grep '[w]in.py' | head -5 || true
+echo "== winlog"; tail -4 out/r71win.log 2>/dev/null; ls -la out/r71win.log out/list.json out/client.conf 2>/dev/null
+echo "== poll"; tail -2 out/poll.log 2>/dev/null
+echo "== runlog"; tail -3 out/run.log 2>/dev/null
 

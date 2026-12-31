@@ -1,5 +1,8 @@
-#ID c11
-ps -eo pid,etime,args | grep -E 'flood|wgget|run.sh' | grep -v grep
-ls -la /tmp/flood* 2>/dev/null | head -3
-tail -3 out/poll.log 2>/dev/null
+#ID r69r4c3
+#!/usr/bin/env bash
+date -u +%FT%TZ
+echo "-- ps"; ps -eo pid,etime,cmd | grep -E 'flood_s\.py|mon_list\.sh|wgget\.py' | grep -v grep
+echo "-- out r4"; tail -3 /tmp/r69/flood_r4.out 2>/dev/null
+echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
+echo "-- sizes"; tail -3 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null; ls /tmp/r69/bodies/ | grep -v sizes | head -3
 

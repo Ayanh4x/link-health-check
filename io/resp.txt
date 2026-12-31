@@ -1,17 +1,6 @@
-#ID r69r5f
-2026-12-31T15:05:18Z
--- ps
-   2651    01:04:45 python3 scripts/wgget.py poll 330
-  10450       30:40 bash /tmp/r69/mon_list.sh
-  17356       00:00 bash /tmp/r69/mon_list.sh
--- out r5
-t=1800s total=861878 rate=479/s errors=11010
-{"total": 861878, "errors": 11010, "secs": 1800.4, "rate": 478.7, "workers": 200}
--- status
-{"t": 1800, "total": 861878, "rate": 478.7, "errors": 11010, "ts": 1798729478}
--- r4 keep
-t=1150s total=596370 rate=518/s errors=6260
--- sizes
-2026-12-31T15:04:41Z code=500 size=417 md5=3f3dca6f
-2026-12-31T15:04:59Z code=500 size=308 md5=73adccf4
-152
+#ID r69r6s
+2026-12-31T15:06:37Z
+flood_pid=17716 mon_pid=17717
+    PID     ELAPSED CMD
+  17716       00:00 python3 /tmp/r69/flood_s.py 1800 200 /api/session
+  17717       00:00 bash /tmp/r69/mon_list.sh

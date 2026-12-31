@@ -1,46 +1,40 @@
-#ID r69r8k
-== win4 full
-18:54:31.695 burst w1 done n=13
-18:54:31.696 burst w1 done n=13
-18:54:31.705 burst w1 done n=13
-18:54:31.709 burst w1 done n=13
-18:55:30.697 WINDOW w2 slash=200 len=28902 t=0.146
-18:55:32.594 slash 502 (was 200) t=0.129
-18:55:33.785 burst w2 done n=11
-18:55:33.785 burst w2 done n=11
-18:55:33.792 burst w2 done n=11
-18:55:33.794 burst w2 done n=11
-18:56:33.017 WINDOW w3 slash=200 len=28902 t=0.151
-18:56:34.712 slash 502 (was 200) t=0.133
-18:56:36.106 burst w3 done n=12
-18:56:36.108 burst w3 done n=12
-18:56:36.122 burst w3 done n=12
-18:56:36.123 burst w3 done n=12
-18:57:35.369 WINDOW w4 slash=200 len=28902 t=0.168
-18:57:37.064 slash 502 (was 200) t=0.138
-18:57:38.480 burst w4 done n=12
-18:57:38.481 burst w4 done n=12
-18:57:38.484 burst w4 done n=12
-18:57:38.486 burst w4 done n=12
-18:58:37.714 WINDOW w5 slash=200 len=28902 t=0.156
-18:58:39.404 slash 502 (was 200) t=0.129
-18:58:40.737 burst w5 done n=12
-18:58:40.738 burst w5 done n=12
-18:58:40.745 burst w5 done n=12
-18:58:40.746 burst w5 done n=12
-18:59:39.833 WINDOW w6 slash=200 len=28902 t=0.157
-18:59:41.763 slash 502 (was 200) t=0.156
-18:59:42.866 burst w6 done n=11
-18:59:42.866 burst w6 done n=11
-18:59:42.867 burst w6 done n=11
-18:59:42.868 burst w6 done n=11
-19:00:42.241 WINDOW w7 slash=200 len=28902 t=0.153
-19:00:44.141 slash 502 (was 200) t=0.127
-19:00:45.279 burst w7 done n=11
-19:00:45.279 burst w7 done n=11
-19:00:45.280 burst w7 done n=11
-19:00:45.280 burst w7 done n=11
-== restart r71win
-runner     37589       1  0 18:54 ?        00:00:01 python3 /tmp/r69win4.py 420
-runner     38869       1  4 19:01 ?        00:00:00 python3 /tmp/r71win/win.py
+#ID r71r8f
+== now 2026-12-31T19:07:20Z
+== win procs
+38869 python3 /tmp/r71win/win.py
+== r71win.log tail 24
+2026-12-31T18:41:00Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:41:02Z slash 502 568 (was 200)
+2026-12-31T18:42:01Z slash 200 28902 (was 502)
+2026-12-31T18:42:02Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:42:04Z slash 502 568 (was 200)
+2026-12-31T19:01:11Z win start pid=38869 secs=14399
+2026-12-31T19:01:45Z slash 200 28902 (was 502)
+2026-12-31T19:01:46Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T19:01:47Z slash 502 568 (was 200)
+2026-12-31T19:02:47Z slash 200 28902 (was 502)
+2026-12-31T19:02:48Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T19:02:50Z slash 502 568 (was 200)
+2026-12-31T19:03:50Z slash 200 28902 (was 502)
+2026-12-31T19:03:51Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T19:03:52Z slash 502 568 (was 200)
+2026-12-31T19:04:52Z slash 200 28902 (was 502)
+2026-12-31T19:04:53Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T19:04:54Z slash 502 568 (was 200)
+2026-12-31T19:05:54Z slash 200 28902 (was 502)
+2026-12-31T19:05:55Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T19:05:56Z slash 502 568 (was 200)
+2026-12-31T19:06:56Z slash 200 28902 (was 502)
+2026-12-31T19:06:57Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T19:06:59Z slash 502 568 (was 200)
+== counts
+26
+0
+== run.log tail 6
+[2026-12-31T18:54:29Z] RESP r69r8i bytes=57
+[2026-12-31T18:56:40Z] CMD r69r8j
+[2026-12-31T18:56:41Z] RESP r69r8j bytes=803
+[2026-12-31T19:01:11Z] CMD r69r8k
+[2026-12-31T19:01:14Z] RESP r69r8k bytes=1645
+[2026-12-31T19:07:20Z] CMD r71r8f
 == end

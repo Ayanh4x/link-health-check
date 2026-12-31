@@ -1,4 +1,4 @@
-ts=2026-12-31T16:38:49Z wgup=0 poll_pid=2678 poll_alive=1
+ts=2026-12-31T16:39:50Z wgup=0 poll_pid=2678 poll_alive=1
 --- poll.log tail
 2026-12-31T16:35:57Z list 0 25
 2026-12-31T16:37:17Z list 0 25

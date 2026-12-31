@@ -1,0 +1,90 @@
+{
+ "target": "89.233.104.227",
+ "results": [
+  {
+   "port": 53,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 123,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 161,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 500,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 1900,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 4500,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 51820,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 9200,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 4789,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 1194,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 5353,
+   "probes": 2,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  },
+  {
+   "port": 33434,
+   "probes": 1,
+   "reply": null,
+   "icmp_unreach": false,
+   "timeout": true
+  }
+ ],
+ "ts": "2026-12-31T17:59:20Z"
+}

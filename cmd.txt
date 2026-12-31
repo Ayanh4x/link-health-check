@@ -1,7 +1,2 @@
-#ID r71r9a
-echo "== date"; date -u +%FT%TZ
-echo "== winproc"; ps aux | grep '[w]in.py' | head -5 || true
-echo "== winlog"; tail -4 out/r71win.log 2>/dev/null; ls -la out/r71win.log out/list.json out/client.conf 2>/dev/null
-echo "== poll"; tail -2 out/poll.log 2>/dev/null
-echo "== runlog"; tail -3 out/run.log 2>/dev/null
-
+#ID kping1798752449
+date -u +%s; hostname

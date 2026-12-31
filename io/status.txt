@@ -1,4 +1,7 @@
-ts=2026-12-31T14:00:32Z wgup=0 poll_pid=2651 poll_alive=1
+ts=2026-12-31T14:01:33Z wgup=0 poll_pid=2651 poll_alive=1
 --- poll.log tail
+session 200 {"requiresPassword":false,"authenticated":true}
+2026-12-31T14:00:34Z list 500 381
+2026-12-31T14:01:05Z list 500 381
 --- wg
 --- tunnel

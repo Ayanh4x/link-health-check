@@ -1,2 +1,5 @@
-#ID r69r4stop2
-pkill -f flood_s.py 2>/dev/null; pkill -f mon_list.sh 2>/dev/null; date -u +%FT%TZ; tail -2 /tmp/r69/flood_r4.out 2>/dev/null; echo; cat /tmp/r69/flood_status.json 2>/dev/null
+#ID c11
+ps -eo pid,etime,args | grep -E 'flood|wgget|run.sh' | grep -v grep
+ls -la /tmp/flood* 2>/dev/null | head -3
+tail -3 out/poll.log 2>/dev/null
+

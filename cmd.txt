@@ -1,16 +1,9 @@
-#ID r69r4s
+#ID r69r4c1
 #!/usr/bin/env bash
-cd /tmp/r69 || exit 1
-pkill -f 'flood_s.py' 2>/dev/null; sleep 0.3
-pkill -f 'mon_list.sh' 2>/dev/null
-rm -f /tmp/r69/flood_r4.out /tmp/r69/flood_status.json /tmp/r69/bodies/sizes.log
-nohup python3 /tmp/r69/flood_s.py 1800 200 /api/session > /tmp/r69/flood_r4.out 2>&1 &
-FPID=$!
-echo $FPID > /tmp/r69/flood_r4.pid
-nohup bash /tmp/r69/mon_list.sh > /tmp/r69/mon_list_r4.log 2>&1 &
-MPID=$!
-echo $MPID > /tmp/r69/mon_list_r4.pid
 date -u +%FT%TZ
-echo "flood_pid=$FPID mon_pid=$MPID"
-ps -o pid,etime,cmd -p $FPID,$MPID 2>/dev/null
+echo "-- pid"; ps -o pid,etime,cmd -p $(cat /tmp/r69/flood_r4.pid 2>/dev/null) 2>/dev/null | tail -1; ps -o pid,etime,cmd -p $(cat /tmp/r69/mon_list_r4.pid 2>/dev/null) 2>/dev/null | tail -1
+echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
+echo "-- out"; tail -3 /tmp/r69/flood_r4.out 2>/dev/null
+echo "-- sizes"; tail -4 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null
+ls /tmp/r69/bodies/ 2>/dev/null | grep -v '^\.' | head
 

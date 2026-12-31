@@ -1,7 +1,11 @@
-#ID r77a4
-watcher_pid=14056
-== log
-2026-12-31T16:50:19Z n=1 root=000:0:0.000000
-== pgrep
-14056 /bin/bash /tmp/w227_watch.sh
+#ID r77a5
+== date
+2026-12-31T16:51:43Z
+knock [7000 8000 9000] -> 22=no 8080=no
+knock [1234 5678 9101] -> 22=no 8080=no
+knock [1111 2222 3333] -> 22=no 8080=no
+knock [22 80 443] -> 22=no 8080=no
+knock [5000 6000 7000] -> 22=no 8080=no
+knock [8000 9000 10000] -> 22=no 8080=no
+knock [7000 8000 9000 22] -> 22=no 8080=no
 == done

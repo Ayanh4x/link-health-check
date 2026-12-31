@@ -1,18 +1,6 @@
-#ID r69r4c2
-2026-12-31T14:30:03Z
--- pid
-   4919       18:12 python3 /tmp/r69/flood_s.py 1800 200 /api/session
-   4920       18:12 bash /tmp/r69/mon_list.sh
--- status
-{"t": 1090, "total": 566647, "rate": 519.7, "errors": 5860, "ts": 1798727400}
--- out
-t=1080s total=559921 rate=518/s errors=5860
-t=1085s total=563309 rate=519/s errors=5860
-t=1090s total=566647 rate=520/s errors=5860
--- sizes
-2026-12-31T14:28:51Z code=500 size=308 md5=73adccf4
-2026-12-31T14:29:10Z code=500 size=308 md5=73adccf4
-2026-12-31T14:29:30Z code=500 size=308 md5=73adccf4
-2026-12-31T14:29:49Z code=500 size=308 md5=73adccf4
-57
-sizes.log
+#ID r69r4stop2
+2026-12-31T14:31:01Z
+t=1145s total=593120 rate=518/s errors=6260
+t=1150s total=596370 rate=518/s errors=6260
+
+{"t": 1150, "total": 596370, "rate": 518.5, "errors": 6260, "ts": 1798727460}

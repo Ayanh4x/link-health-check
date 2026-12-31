@@ -1,12 +1,8 @@
-#ID r71r8j
-== now 2026-12-31T19:18:39Z
---- try ubuntu (pw len 15)
-Warning: Permanently added '43.155.199.232' (ED25519) to the list of known hosts.
-ubuntu@43.155.199.232: Permission denied (publickey).
---- try ubuntu (pw len 7)
-Warning: Permanently added '43.155.199.232' (ED25519) to the list of known hosts.
-ubuntu@43.155.199.232: Permission denied (publickey).
---- try ubuntu (pw len 6)
-Warning: Permanently added '43.155.199.232' (ED25519) to the list of known hosts.
-ubuntu@43.155.199.232: Permission denied (publickey).
-== end
+#ID r82a1
+PY_OK
+started pid=43064
+== out
+== log
+{"kind": "start", "t": "2026-12-31T19:23:01.737Z", "dur": 1080}
+{"kind": "calib", "i": 0, "st": 502, "len": 568, "dt": 0.4}
+== end 2026-12-31T19:23:02Z

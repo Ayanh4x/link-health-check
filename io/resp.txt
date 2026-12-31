@@ -1,38 +1,25 @@
-#ID r77a1
+#ID r77a2
 == date
-2026-12-31T16:17:02Z
-=== GET / Host=89.233.104.227:8080
-curl: (28) Connection timed out after 4004 milliseconds
-
-[rc=0]
-=== GET / Host=lake-01-es-01.leagueoftraders.io
-curl: (28) Connection timed out after 4002 milliseconds
-
-[rc=0]
-=== GET / Host=lake-01-es-01.naho.moe
-curl: (28) Connection timed out after 4002 milliseconds
-
-[rc=0]
-=== SSH banner 22
-[ssh_rc=124]
-=== robots.txt
-curl: (28) Connection timed out after 4002 milliseconds
-code=000 size=0 type= time=4.002247
-
-=== .env
-curl: (28) Connection timed out after 4002 milliseconds
-code=000 size=0 type= time=4.002274
-
-=== .git/HEAD
-curl: (28) Connection timed out after 4002 milliseconds
-code=000 size=0 type= time=4.002964
-
-=== server-status
-curl: (28) Connection timed out after 4002 milliseconds
-code=000 size=0 type= time=4.002491
-
-=== phpinfo.php
-curl: (28) Connection timed out after 4002 milliseconds
-code=000 size=0 type= time=4.002288
-
+2026-12-31T16:21:01Z
+== egress
+57.154.164.41
+== control: other 89.233.104.x from this runner
+http://89.233.104.96/ code=200 size=17 conn=0.109636 tot=0.221109 ip=89.233.104.96
+http://89.233.104.171/ code=401 size=590 conn=0.107537 tot=0.236121 ip=89.233.104.171
+https://89.233.104.171/ code=401 size=590 conn=0.120381 tot=0.352910 ip=89.233.104.171
+http://89.233.104.242/ code=404 size=555 conn=0.109575 tot=0.218025 ip=89.233.104.242
+http://89.233.104.138/ code=404 size=19 conn=0.106519 tot=0.213614 ip=89.233.104.138
+http://89.233.104.37/ code=200 size=3429 conn=0.106596 tot=0.213897 ip=89.233.104.37
+== TCP connects to .227
+port 22 rc=124 dt=3.007534273
+port 80 rc=124 dt=3.006837454
+port 443 rc=124 dt=3.006693754
+port 8080 rc=124 dt=3.006338368
+port 9200 rc=124 dt=3.006693996
+port 3306 rc=124 dt=3.006835899
+port 8443 rc=124 dt=3.007069693
+== TCP connect 89.233.104.96:80 (control)
+rc=0
+== DNS PTR
+89.233.104.227  lake-01-es-01.leagueoftraders.io
 == done

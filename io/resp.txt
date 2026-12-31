@@ -1,45 +1,38 @@
-#ID r71r10a
-host runnervmee2he egress 20.64.19.174 ws=/home/runner/work/link-health-check/link-health-check cwd=/home/runner/work/link-health-check/link-health-check
-     66       19:26 [kworker/R-edac-poller]
-   2497       18:55 python3 scripts/wgget.py poll 330
-   2503       18:55 python3 /tmp/r71win.py
-   6284       00:00 grep -E [w]in\.py|[w]gget\.py|poll
---- tmp scripts
-ls: cannot access '/tmp/r71win': No such file or directory
--rw-r--r-- 1 runner runner 2255 Dec 31 21:29 /tmp/r71win.py
+#ID r71r11a
+host runnervmee2he egress 20.64.19.174 cwd=/home/runner/work/link-health-check/link-health-check t=2026-12-31T22:56:52Z
+   2475    01:27:20 bash scripts/run.sh
+   2497    01:27:20 python3 scripts/wgget.py poll 330
+   2503    01:27:20 python3 /tmp/r71win.py
+  19699       00:00 grep -E [r]71win|[w]gget\.py|scripts/run
+--- out files
+total 40
+drwxr-xr-x 2 runner runner  4096 Dec 31 21:29 .
+drwxr-xr-x 8 runner runner  4096 Dec 31 22:56 ..
+-rw-r--r-- 1 runner runner  1862 Dec 31 21:29 env.txt
+-rw-r--r-- 1 runner runner  5993 Dec 31 22:56 poll.log
+-rw-r--r-- 1 runner runner 10064 Dec 31 22:55 r71win.log
+-rw-r--r-- 1 runner runner   612 Dec 31 22:56 run.log
+-rw-r--r-- 1 runner runner   161 Dec 31 21:29 udp_check.txt
+--- poll tail
+2026-12-31T22:56:20Z list 502 568
+2026-12-31T22:56:51Z list 502 568
+== r71win.log tail
+2026-12-31T22:53:14Z HIT slash=200 session=502(568) list=502(568)
+2026-12-31T22:53:16Z slash 502 568 (was 200)
+2026-12-31T22:54:15Z slash 200 28902 (was 502)
+2026-12-31T22:54:16Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T22:54:17Z slash 502 568 (was 200)
+2026-12-31T22:55:16Z slash 200 28902 (was 502)
+2026-12-31T22:55:18Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T22:55:20Z slash 502 568 (was 200)
+== list200 count
+out/r71win.log:0
+out/poll.log:0
+out/run.log:0
 --- run.log tail
-== dig tcp @8.8.8.8
-172.66.147.243
-104.20.23.154
-== ntp udp pool.ntp.org:123
-NTP reply bytes 48
-[2026-12-31T21:29:32Z] poll started pid=2497
-[2026-12-31T21:29:32Z] win catcher started
-[2026-12-31T21:29:34Z] CMD kping1798752449
 [2026-12-31T21:29:36Z] RESP kping1798752449 bytes=25
 [2026-12-31T21:34:47Z] CMD r84c1
 [2026-12-31T21:35:04Z] RESP r84c1 bytes=1295
 [2026-12-31T21:48:28Z] CMD r71r10a
---- poll tail
-2026-12-31T21:47:04Z list 502 568
-2026-12-31T21:47:35Z list 502 568
-2026-12-31T21:48:06Z list 502 568
---- win logs/list
--rw-r--r-- 1 runner runner 2020 Dec 31 21:47 out/r71win.log
-== out/r71win.log tail
-2026-12-31T21:42:39Z slash 200 28902 (was 502)
-2026-12-31T21:42:39Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T21:42:41Z slash 502 568 (was 200)
-2026-12-31T21:45:46Z slash 200 28902 (was 502)
-2026-12-31T21:45:46Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T21:45:48Z slash 502 568 (was 200)
-2026-12-31T21:45:58Z alive n=400 hits=11
-2026-12-31T21:47:50Z slash 200 28902 (was 502)
-2026-12-31T21:47:51Z HIT slash=200 session=502(568) list=502(568)
-2026-12-31T21:47:53Z slash 502 568 (was 200)
---- quick slash probes
-21:48:28Z 502 166 0.443423
-21:48:37Z 502 166 0.476702
-21:48:47Z 502 166 0.442873
-21:48:56Z 502 166 0.527587
-21:49:06Z 502 166 0.445631
+[2026-12-31T21:49:17Z] RESP r71r10a bytes=1783
+[2026-12-31T22:56:52Z] CMD r71r11a

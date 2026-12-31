@@ -1,40 +1,5 @@
-#ID r71r8f
-== now 2026-12-31T19:07:20Z
-== win procs
-38869 python3 /tmp/r71win/win.py
-== r71win.log tail 24
-2026-12-31T18:41:00Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T18:41:02Z slash 502 568 (was 200)
-2026-12-31T18:42:01Z slash 200 28902 (was 502)
-2026-12-31T18:42:02Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T18:42:04Z slash 502 568 (was 200)
-2026-12-31T19:01:11Z win start pid=38869 secs=14399
-2026-12-31T19:01:45Z slash 200 28902 (was 502)
-2026-12-31T19:01:46Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T19:01:47Z slash 502 568 (was 200)
-2026-12-31T19:02:47Z slash 200 28902 (was 502)
-2026-12-31T19:02:48Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T19:02:50Z slash 502 568 (was 200)
-2026-12-31T19:03:50Z slash 200 28902 (was 502)
-2026-12-31T19:03:51Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T19:03:52Z slash 502 568 (was 200)
-2026-12-31T19:04:52Z slash 200 28902 (was 502)
-2026-12-31T19:04:53Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T19:04:54Z slash 502 568 (was 200)
-2026-12-31T19:05:54Z slash 200 28902 (was 502)
-2026-12-31T19:05:55Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T19:05:56Z slash 502 568 (was 200)
-2026-12-31T19:06:56Z slash 200 28902 (was 502)
-2026-12-31T19:06:57Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T19:06:59Z slash 502 568 (was 200)
-== counts
-26
-0
-== run.log tail 6
-[2026-12-31T18:54:29Z] RESP r69r8i bytes=57
-[2026-12-31T18:56:40Z] CMD r69r8j
-[2026-12-31T18:56:41Z] RESP r69r8j bytes=803
-[2026-12-31T19:01:11Z] CMD r69r8k
-[2026-12-31T19:01:14Z] RESP r69r8k bytes=1645
-[2026-12-31T19:07:20Z] CMD r71r8f
-== end
+#ID r71r8g
+syntax ok
+started 40929
+40929 python3 /tmp/r71win/measure.py 300
+== end 2026-12-31T19:11:58Z

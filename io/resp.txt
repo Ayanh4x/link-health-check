@@ -1,17 +1,17 @@
-#ID r69r5c3
-2026-12-31T14:45:49Z
+#ID r69r5c4
+2026-12-31T14:52:26Z
 -- ps
-   2651       45:16 python3 scripts/wgget.py poll 330
-  10449       11:11 python3 /tmp/r69/flood_s.py 1800 200 /api/session
-  10450       11:11 bash /tmp/r69/mon_list.sh
+   2651       51:53 python3 scripts/wgget.py poll 330
+  10449       17:48 python3 /tmp/r69/flood_s.py 1800 200 /api/session
+  10450       17:48 bash /tmp/r69/mon_list.sh
 -- out r5
-t=665s total=332546 rate=500/s errors=3610
-t=670s total=332546 rate=496/s errors=3810
+t=1060s total=525880 rate=496/s errors=6010
+t=1065s total=529422 rate=497/s errors=6010
 -- status
-{"t": 670, "total": 332546, "rate": 496.2, "errors": 3810, "ts": 1798728348}
+{"t": 1065, "total": 529421, "rate": 497.0, "errors": 6010, "ts": 1798728743}
 -- r4 keep
 t=1150s total=596370 rate=518/s errors=6260
 -- sizes
-2026-12-31T14:45:08Z code=500 size=308 md5=73adccf4
-2026-12-31T14:45:34Z code=500 size=308 md5=73adccf4
-94
+2026-12-31T14:51:54Z code=500 size=308 md5=73adccf4
+2026-12-31T14:52:13Z code=500 size=308 md5=73adccf4
+114

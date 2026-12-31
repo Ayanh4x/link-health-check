@@ -1,33 +1,13 @@
-#ID r77a4
-pkill -f w227_watch.sh 2>/dev/null
-cat > /tmp/w227_watch.sh <<'EOS'
-#!/bin/bash
-T=89.233.104.227; P=8080
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-mkdir -p /tmp/w227_hit
-n=0
-while true; do
-  n=$((n+1)); ts=$(date -u +%FT%TZ)
-  r=$(curl -sS -m 6 --connect-timeout 4 -A "$UA" -o /tmp/w227_body -w '%{http_code}:%{size_download}:%{time_connect}' "http://$T:$P/" 2>/dev/null)
-  echo "$ts n=$n root=$r" >> /tmp/w227.log
-  case "$r" in 000:*) ;; *)
-    d=/tmp/w227_hit/$(date -u +%H%M%S); mkdir -p $d
-    cp /tmp/w227_body $d/root.body 2>/dev/null
-    for H in "lake-01-es-01.leagueoftraders.io" "lake-01-es-01.naho.moe"; do
-      curl -sS -m 8 --connect-timeout 4 -A "$UA" -H "Host: $H" -D "$d/host_${H}.hdr" -o "$d/host_${H}.body" "http://$T:$P/" 2>>/tmp/w227.log
-    done
-    echo "$ts HIT root=$r dir=$d" >> /tmp/w227.log
-    # continue watching at low rate for later probes
-    sleep 300
-  ;; esac
-  sleep 45
+#ID r77a5
+T=89.233.104.227
+echo "== date"; date -u +%FT%TZ
+for seq in "7000 8000 9000" "1234 5678 9101" "1111 2222 3333" "22 80 443" "5000 6000 7000" "8000 9000 10000" "7000 8000 9000 22"; do
+  for p in $seq; do timeout 0.6 bash -c "exec 3<>/dev/tcp/$T/$p" >/dev/null 2>&1; sleep 0.15; done
+  sleep 0.8
+  r22=no; r80=no; r8080=no
+  timeout 2.5 bash -c "exec 3<>/dev/tcp/$T/22" >/dev/null 2>&1 && r22=OPEN
+  timeout 2.5 bash -c "exec 3<>/dev/tcp/$T/8080" >/dev/null 2>&1 && r8080=OPEN
+  echo "knock [$seq] -> 22=$r22 8080=$r8080"
 done
-EOS
-chmod +x /tmp/w227_watch.sh
-nohup /tmp/w227_watch.sh >/dev/null 2>&1 &
-echo "watcher_pid=$!"
-sleep 9
-echo "== log"; tail -3 /tmp/w227.log 2>/dev/null
-echo "== pgrep"; pgrep -af w227_watch | head -3
 echo "== done"
 

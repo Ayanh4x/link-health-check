@@ -1,14 +1,5 @@
-#ID r69r7p
-2026-12-31T15:57:56Z
--- /tmp/r69
--- tcp
-port 22 open
-port 80 open
-port 443 open
-port 51820 closed/filtered
--- ssh banner
-nobanner
--- https session
-code=000 tls=0.000000 ttfb=0.000000 total=8.001934
--- http80
-code=000 connect=0.128158 total=8.002712
+#ID r69r7up
+2466 /tmp/r69/flood_s.py
+103fd73b0059e7d940f3704aee4a11ce  /tmp/r69/flood_s.py
+syntax ok
+873 /tmp/r69/mon_list.sh

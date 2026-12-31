@@ -1,6 +1,15 @@
-#ID c11
-   2629       31:37 bash scripts/run.sh
-   2651       31:37 python3 scripts/wgget.py poll 330
-2026-12-31T14:30:52Z list 500 417
-2026-12-31T14:31:23Z list 500 417
-2026-12-31T14:31:54Z list 500 417
+#ID r69r4c3
+2026-12-31T14:32:45Z
+-- ps
+   2651       32:12 python3 scripts/wgget.py poll 330
+-- out r4
+t=1140s total=590459 rate=518/s errors=6260
+t=1145s total=593120 rate=518/s errors=6260
+t=1150s total=596370 rate=518/s errors=6260
+-- status
+{"t": 1150, "total": 596370, "rate": 518.5, "errors": 6260, "ts": 1798727460}
+-- sizes
+2026-12-31T14:30:08Z code=500 size=308 md5=73adccf4
+2026-12-31T14:30:33Z code=500 size=308 md5=73adccf4
+2026-12-31T14:30:52Z code=500 size=308 md5=73adccf4
+60

@@ -1,3 +1,31 @@
-#ID kping1798752449
-1798752574
-runnervmee2he
+#ID r84c1
+host runnervmee2he egress 20.64.19.174
+scan_secs 12.9
+open [22, 80, 443, 6443, 10250, 30000, 30983, 31713, 32159]
+--- ipv6 test
+v6 30000 000
+v6 30000 alt 000
+--- http probe on well-known extra ports
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 8080 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 8443 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 9090 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 9000 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 3000 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 3001 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 5000 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 6379 -> 000 
+head: cannot open '/tmp/pb' for reading: No such file or directory
+port 5432 -> 000 
+port 6443 -> 400 Client sent an HTTP request to an HTTPS server. 
+port 10250 -> 400 Client sent an HTTP request to an HTTPS server. 
+port 2379 -> 000 Client sent an HTTP request to an HTTPS server. 
+port 4222 -> 000 Client sent an HTTP request to an HTTPS server. 
+port 8222 -> 000 Client sent an HTTP request to an HTTPS server. 

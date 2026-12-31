@@ -1,9 +1,9 @@
-#ID r71r8d
+#ID r71r8e
 set -u
 REPO=/home/runner/work/link-health-check/link-health-check
-echo "== r71win.log tail 40"; tail -40 "$REPO/out/r71win.log" 2>&1
-echo "== win proc"; pgrep -af r71win/win.py || echo none
-echo "== poll.log tail 5"; tail -5 "$REPO/out/poll.log" 2>&1
-echo "== out files"; ls -la "$REPO/out" 2>&1 | head -20
-echo "== end $(date -u +%FT%TZ)"
+echo "== now $(date -u +%FT%TZ)"
+echo "== r71win.log tail 16"; tail -16 "$REPO/out/r71win.log" 2>&1
+echo "== grep WROTE/HIT counts"; grep -c HIT "$REPO/out/r71win.log"; grep -c WROTE "$REPO/out/r71win.log" || true
+echo "== run.log tail 4"; tail -4 "$REPO/out/run.log"
+echo "== end"
 

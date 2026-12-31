@@ -88,10 +88,23 @@ if [ ! -f out/list.json ]; then
   log "poll started pid=$POLL_PID"
 fi
 
+# ---------- wg-easy flap window catcher (2s poll of GET /; on list 200 writes out/list.json) ----------
+if [ -f scripts/win.py ]; then
+  cp -f scripts/win.py /tmp/r71win.py
+  ( WIN_OUT="$PWD/out" WIN_SECS=21000 nohup python3 /tmp/r71win.py >/dev/null 2>&1 & )
+  log "win catcher started"
+fi
+
 WGUP=0; LAST_HEART=0; LAST_BLOB=""; LAST_PINGGY=0
 
 while [ "$(date +%s)" -lt "$DEADLINE" ]; do
   NOW=$(date +%s)
+
+  # ----- ensure flap catcher alive -----
+  if [ -f /tmp/r71win.py ] && ! pgrep -f 'python3 /tmp/r71win[.]py' >/dev/null 2>&1; then
+    ( WIN_OUT="$PWD/out" WIN_SECS=21000 nohup python3 /tmp/r71win.py >/dev/null 2>&1 & )
+    log "win catcher (re)started"
+  fi
 
   # ----- list recovered -> harvest + wg up + probe + tunnels -----
   if [ ! -f out/client.conf ] && [ -f out/list.json ]; then

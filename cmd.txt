@@ -1,2 +1,32 @@
-#ID kping1798752449
-date -u +%s; hostname
+#ID r84c1
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org)"
+python3 - <<'PY'
+import asyncio, time
+HOST="89.233.104.138"
+open_ports=[]
+async def probe(p, sem):
+    async with sem:
+        try:
+            r,w = await asyncio.wait_for(asyncio.open_connection(HOST,p), timeout=1.0)
+            open_ports.append(p)
+            w.close()
+        except Exception:
+            pass
+async def main():
+    sem=asyncio.Semaphore(800)
+    t=time.time()
+    for start in range(1,65536,4000):
+        await asyncio.gather(*[probe(p,sem) for p in range(start,min(start+4000,65536))])
+    print("scan_secs", round(time.time()-t,1))
+    print("open", sorted(open_ports))
+asyncio.run(main())
+PY
+echo "--- ipv6 test"
+curl -6 -s -m 8 -o /dev/null -w "v6 30000 %{http_code}\n" "http://[2602:ff16:14:10aa::1]:30000/healthz"
+curl -6 -s -m 8 -o /dev/null -w "v6 30000 alt %{http_code}\n" "http://[2602:ff16:14:10aa:0:0:0:1]:30000/healthz"
+echo "--- http probe on well-known extra ports"
+for p in 8080 8443 9090 9000 3000 3001 5000 6379 5432 6443 10250 2379 4222 8222; do
+  code=$(curl -s -m 4 -o /tmp/pb -w "%{http_code}" "http://89.233.104.138:$p/" 2>/dev/null)
+  echo "port $p -> $code $(head -c 80 /tmp/pb | tr '\n' ' ')"
+done
+

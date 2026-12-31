@@ -1,12 +1,7 @@
-#ID r77a3
-== date
-2026-12-31T16:43:07Z
-== egress
-57.154.164.41
-== port sweep .227 (parallel 8, 2s connect)
-closed 21 closed 22 closed 23 closed 25 closed 53 closed 80 closed 110 closed 143 closed 443 closed 445 closed 465 closed 587 closed 993 closed 995 closed 1080 closed 1433 closed 1521 closed 2049 closed 2375 closed 2376 closed 2379 closed 2380 closed 3000 closed 3306 closed 3389 closed 4000 closed 4444 closed 5000 closed 5432 closed 5601 closed 5672 closed 5900 closed 6379 closed 6443 closed 7000 closed 7777 closed 8000 closed 8001 closed 8008 closed 8080 closed 8081 closed 8082 closed 8088 closed 8443 closed 8888 closed 9000 closed 9001 closed 9042 closed 9090 closed 9092 closed 9200 closed 9300 closed 9418 closed 10000 closed 10250 closed 11211 closed 15672 closed 27017 closed 30000 closed 50051 
-== fastest ICMP
---- 89.233.104.227 ping statistics ---
-3 packets transmitted, 0 received, 100% packet loss, time 2054ms
-
+#ID r77a4
+watcher_pid=14056
+== log
+2026-12-31T16:50:19Z n=1 root=000:0:0.000000
+== pgrep
+14056 /bin/bash /tmp/w227_watch.sh
 == done

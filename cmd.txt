@@ -1,3 +1,221 @@
-#ID r77b1
-echo "== date"; date -u +%FT%TZ; echo "== w227"; tail -4 /tmp/w227.log 2>/dev/null; pgrep -af w227_watch | head -2; ls /tmp/w227_hit 2>/dev/null | head; echo "== wg"; cat /tmp/status.txt 2>/dev/null | head -3; echo "== done"
+#ID r78a
+set -u
+mkdir -p /tmp/r78scan
+REPO=$(pwd)
+WT=/tmp/r78wt
+if [ ! -d "$WT/.git" ]; then
+  git -C "$REPO" worktree add -q --detach "$WT" HEAD 2>/dev/null || true
+fi
+echo "repo=$REPO wt=$([ -d "$WT/.git" ] && echo ok || echo fail)"
+
+cat > /tmp/r78scan/r78lib.py <<'PY'
+import os, subprocess, time
+WT='/tmp/r78wt'
+def git(*a, timeout=40):
+    return subprocess.run(['git','-C',WT]+list(a), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+def push(relpath, data, msg=None):
+    if isinstance(data, str): data=data.encode()
+    for attempt in range(8):
+        try:
+            git('fetch','-q','origin','io')
+            git('checkout','-q','--detach','FETCH_HEAD')
+            p=os.path.join(WT,relpath); os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p,'wb').write(data)
+            git('add','-f',relpath)
+            git('-c','user.name=ci','-c','user.email=ci@users.noreply.github.com','commit','-q','-m', msg or ('r78 '+relpath))
+            r=git('push','-q','origin','HEAD:io')
+            if r.returncode==0: return True
+        except Exception as e:
+            pass
+        time.sleep(2+attempt)
+    return False
+PY
+
+cat > /tmp/r78scan/tcp_scan.py <<'PY'
+import socket, selectors, time, errno, json, sys, os
+sys.path.insert(0,'/tmp/r78scan'); from r78lib import push
+T='89.233.104.227'
+RATE=60.0; TIMEOUT=1.8; MAX_INFLIGHT=400
+LOG=open('/tmp/r78scan/tcp_detail.log','a', buffering=1)
+def log(m): LOG.write(time.strftime('%FT%TZ', time.gmtime())+' '+m+'\n')
+
+def blocking_probe(host, port, to=3.0, banner=None):
+    t0=time.time(); s=socket.socket(); s.settimeout(to)
+    try:
+        s.connect((host,port)); dt=time.time()-t0
+        res={'host':host,'port':port,'result':'open','dt':round(dt,3)}
+        if banner:
+            try:
+                s.sendall(banner); s.settimeout(3.0); d=s.recv(1500); res['banner']=d.decode('latin1')
+            except Exception as e: res['banner_err']=repr(e)
+        return res
+    except socket.timeout:
+        return {'host':host,'port':port,'result':'timeout','dt':round(time.time()-t0,3)}
+    except OSError as e:
+        dt=time.time()-t0
+        return {'host':host,'port':port,'result':('refused' if e.errno==errno.ECONNREFUSED else 'err'),'errno':e.errno,'dt':round(dt,3)}
+    finally:
+        s.close()
+
+# --- controls ---
+controls=[]
+controls.append(blocking_probe('89.233.104.96',80,3.0,b'GET / HTTP/1.0\r\nHost: 89.233.104.96\r\n\r\n'))
+controls.append(blocking_probe('89.233.104.96',81,2.0))
+controls.append(blocking_probe('89.233.104.171',80,3.0))
+for p in (22,80,443,8080,8443,9200):
+    controls.append(blocking_probe(T,p,2.5))
+log('CONTROLS '+json.dumps(controls))
+log('=== start scan rate=%s timeout=%s' % (RATE,TIMEOUT))
+
+sel=selectors.DefaultSelector()
+pending={}   # sock -> (port, t0)
+openp={}; refused=[]; errs=[]
+next_port=1; next_launch=time.monotonic(); done=0
+t_start=time.monotonic(); last_prog=t_start
+def on_open(port):
+    s=socket.socket(socket.AF_INET, socket.SOCK_STREAM); s.settimeout(3.0)
+    info={'port':port}
+    try:
+        s.connect((T,port))
+        s.sendall(b'GET / HTTP/1.0\r\nHost: '+T.encode()+b'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\r\n\r\n')
+        d=s.recv(2000); info['http']=d.decode('latin1')
+    except Exception as e:
+        info['err']=repr(e)
+        try:
+            s2=socket.socket(); s2.settimeout(2.0); s2.connect((T,port)); s2.settimeout(1.5); info['banner']=s2.recv(300).decode('latin1'); s2.close()
+        except Exception as e2: info['banner_err']=repr(e2)
+    finally:
+        try: s.close()
+        except: pass
+    openp[port]=info
+    log('OPEN '+json.dumps(info))
+    push('io/r78/tcp_open_ports.txt', json.dumps(openp, indent=1))
+
+while next_port<=65535 or pending:
+    now=time.monotonic()
+    # timeouts
+    for s,(port,t0) in list(pending.items()):
+        if now-t0>TIMEOUT:
+            try: sel.unregister(s)
+            except: pass
+            try: s.close()
+            except: pass
+            del pending[s]; done+=1
+    # launch
+    while next_port<=65535 and now>=next_launch and len(pending)<MAX_INFLIGHT:
+        p=next_port; next_port+=1
+        s=socket.socket(socket.AF_INET, socket.SOCK_STREAM); s.setblocking(False)
+        err=s.connect_ex((T,p))
+        if err==0:
+            pending[s]=(p,time.monotonic()); sel.register(s, selectors.EVENT_WRITE)
+            # immediate success handled in events? connect_ex==0 means connected
+            try: sel.unregister(s)
+            except: pass
+            s.close(); del pending[s]; done+=1; on_open(p)
+        elif err in (errno.EINPROGRESS, errno.EWOULDBLOCK, errno.EALREADY):
+            pending[s]=(p,time.monotonic()); sel.register(s, selectors.EVENT_WRITE)
+        else:
+            s.close(); done+=1
+            if err==errno.ECONNREFUSED: refused.append(p)
+            else: errs.append((p,err))
+        next_launch += 1.0/RATE
+        now=time.monotonic()
+    # events
+    for key,mask in sel.select(timeout=0.02):
+        s=key.fileobj
+        if s not in pending: continue
+        port,t0=pending[s]
+        e=s.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+        try: sel.unregister(s)
+        except: pass
+        s.close(); del pending[s]; done+=1
+        if e==0: on_open(port)
+        elif e==errno.ECONNREFUSED: refused.append(port)
+        else: errs.append((port,e))
+    now=time.monotonic()
+    if now-last_prog>=90:
+        last_prog=now
+        el=now-t_start
+        prog='ts=%s elapsed=%.0fs scanned=%d/%d pps=%.1f inflight=%d open=%s refused=%d errs=%d\n' % (
+            time.strftime('%FT%TZ', time.gmtime()), el, next_port-1, 65535, (next_port-1)/max(el,1), len(pending), sorted(openp), len(refused), len(errs))
+        log('PROG '+prog.strip())
+        push('io/r78/scan_progress.txt', prog)
+
+res={'target':T,'rate_pps':RATE,'timeout_s':TIMEOUT,'controls':controls,
+     'ports_scanned':next_port-1,'open_ports':openp,'refused_count':len(refused),
+     'refused_first200':refused[:200],'errs':errs[:100],'elapsed_s':round(time.monotonic()-t_start,1)}
+log('DONE '+json.dumps({k:v for k,v in res.items() if k not in ('controls',)}))
+push('io/r78/tcp_scan_result.json', json.dumps(res, indent=1))
+push('io/r78/tcp_scan_result.txt', json.dumps(res, indent=1))
+PY
+
+cat > /tmp/r78scan/udp_scan.py <<'PY'
+import socket, time, json, os, sys, struct
+sys.path.insert(0,'/tmp/r78scan'); from r78lib import push
+T='89.233.104.227'
+def dns_q():
+    return b'\x12\x34\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x07example\x03com\x00\x00\x01\x00\x01'
+def ntp():
+    return b'\x1b'+47*b'\x00'
+def snmp():
+    return bytes.fromhex('302602010004067075626c6963a019020401020304020100020100300b300906052b060102010500')
+def ike():
+    return b'\x0a\x0b\x0c\x0d\x11\x22\x33\x44'+struct.pack('>IIII',0x00000000,0x20200000,0x00000008,0x00000000)[:0]+b'\x00'*16
+def ike_full(nat=False):
+    h=os.urandom(8)+b'\x00'*8+struct.pack('>BBBB',0x20,0x22,0x00,0x00) if False else None
+    return None
+def ike_pkt():
+    # IKEv2: 8B initiator SPI, 8B responder SPI=0, version 0x20, exchange IKE_SA_INIT(0x22), flags 0x08 initiator, msgid 0, len 28
+    return os.urandom(8)+b'\x00'*8+bytes([0x20,0x22,0x08,0x00])+b'\x00'*4+struct.pack('>I',28)
+def ssdp():
+    return b'M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: "ssdp:discover"\r\nMX: 1\r\nST: ssdp:all\r\n\r\n'
+def wg():
+    return b'\x01\x00\x00\x00'+os.urandom(144)
+probes={
+ 53:[dns_q(), dns_q()],
+ 123:[ntp(), ntp()],
+ 161:[snmp(), snmp()],
+ 500:[ike_pkt(), ike_pkt()],
+ 1900:[ssdp(), ssdp()],
+ 4500:[b'\x00\x00\x00\x00'+ike_pkt(), b'\x00\x00\x00\x00'+ike_pkt()],
+ 51820:[wg(), wg()],
+ 9200:[b'GET / HTTP/1.0\r\n\r\n', b'GET / HTTP/1.0\r\n\r\n'],
+ 4789:[b'\x00'*50, b'\x00'*50],
+ 1194:[b'\x38'+os.urandom(13), b'\x38'+os.urandom(13)],
+ 5353:[dns_q(), dns_q()],
+ 4500_2:[b'\x00\x00\x00\x00'+ike_pkt()],
+ 33434:[b'x'*8],
+}
+out=[]
+for port,pkts in probes.items():
+    if port==4500_2: continue
+    s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(1.6); s.connect((T,port))
+    rec={'port':port,'probes':len(pkts),'reply':None,'icmp_unreach':False,'timeout':False}
+    try:
+        for i,p in enumerate(pkts):
+            s.send(p)
+            try:
+                d=s.recv(2048); rec['reply']=d[:200].hex(); rec['reply_len']=len(d); break
+            except socket.timeout:
+                rec['timeout']=True
+            except ConnectionRefusedError:
+                rec['icmp_unreach']=True; break
+            except OSError as e:
+                rec['oserr']=repr(e); break
+            time.sleep(0.3)
+    finally: s.close()
+    out.append(rec)
+    print(json.dumps(rec), flush=True)
+push('io/r78/udp_scan_result.json', json.dumps({'target':T,'results':out,'ts':time.strftime('%FT%TZ', time.gmtime())}, indent=1))
+PY
+
+cd /tmp/r78scan
+nohup timeout 1700 python3 /tmp/r78scan/tcp_scan.py > /tmp/r78scan/tcp.log 2>&1 &
+echo "tcp_pid=$!"
+nohup timeout 120 python3 /tmp/r78scan/udp_scan.py > /tmp/r78scan/udp.log 2>&1 &
+echo "udp_pid=$!"
+sleep 2
+echo "== tcp.log"; head -5 /tmp/r78scan/tcp.log 2>/dev/null
+echo "== udp.log"; head -12 /tmp/r78scan/udp.log 2>/dev/null
+echo "== launched $(date -u +%FT%TZ)"
 

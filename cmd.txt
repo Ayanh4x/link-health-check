@@ -1,11 +1,9 @@
-#ID r71r10a
-echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) ws=${GITHUB_WORKSPACE:-?} cwd=$(pwd)"
-ps -eo pid,etime,args | grep -E '[w]in\.py|[w]gget\.py|poll' | head -8
-echo "--- tmp scripts"; ls -la /tmp/r71win.py /tmp/r71win 2>&1 | head -6
-echo "--- run.log tail"; tail -12 out/run.log 2>/dev/null
-echo "--- poll tail"; tail -3 out/poll.log 2>/dev/null
-echo "--- win logs/list"; ls -la out/r71win*.log out/list.json out/client.conf 2>/dev/null
-echo "== out/r71win.log tail"; tail -10 out/r71win.log 2>/dev/null
-echo "--- quick slash probes"
-for i in 1 2 3 4 5; do curl -s -o /dev/null -m 4 -w "$(date -u +%TZ) %{http_code} %{size_download} %{time_total}\n" https://vpn.leagueoftraders.io/; sleep 9; done
+#ID r71r11a
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) cwd=$(pwd) t=$(date -u +%FT%TZ)"
+ps -eo pid,etime,args | grep -E '[r]71win|[w]gget\.py|scripts/run' | head -8
+echo "--- out files"; ls -la out/ 2>/dev/null | head -20
+echo "--- poll tail"; tail -2 out/poll.log 2>/dev/null
+echo "== r71win.log tail"; tail -8 out/r71win.log 2>/dev/null
+echo "== list200 count"; grep -c 'list=200' out/r71win.log out/poll.log out/run.log 2>/dev/null
+echo "--- run.log tail"; tail -6 out/run.log 2>/dev/null
 

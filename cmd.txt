@@ -1,10 +1,70 @@
-#ID r71r8f
+#ID r71r8g
 set -u
-REPO=/home/runner/work/link-health-check/link-health-check
-echo "== now $(date -u +%FT%TZ)"
-echo "== win procs"; pgrep -af r71win/win.py || echo none
-echo "== r71win.log tail 24"; tail -24 "$REPO/out/r71win.log" 2>&1
-echo "== counts"; grep -c HIT "$REPO/out/r71win.log" 2>/dev/null; grep -c WROTE "$REPO/out/r71win.log" 2>/dev/null || true
-echo "== run.log tail 6"; tail -6 "$REPO/out/run.log"
-echo "== end"
+mkdir -p /tmp/r71win
+cat > /tmp/r71win/measure.py <<'PY'
+#!/usr/bin/env python3
+import time, urllib.request, urllib.error, os, threading, sys
+
+API='https://vpn.leagueoftraders.io'
+UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+DUR=float(sys.argv[1]) if len(sys.argv)>1 else 300.0
+LOG='/tmp/r71win/measure.log'
+
+def get(path, timeout=1.2):
+    t0=time.time()
+    r=urllib.request.Request(API+path, headers={'User-Agent':UA,'Connection':'close','Accept':'*/*'})
+    try:
+        with urllib.request.urlopen(r, timeout=timeout) as resp:
+            return resp.status, len(resp.read()), time.time()-t0
+    except urllib.error.HTTPError as e:
+        try: b=e.read()
+        except Exception: b=b''
+        return e.code, len(b), time.time()-t0
+    except Exception as e:
+        return 0, 0, time.time()-t0
+
+def log(s):
+    with open(LOG,'a') as f: f.write(s+'\n')
+
+log('measure start %s dur=%s' % (time.strftime('%FT%TZ',time.gmtime()), DUR))
+END=time.time()+DUR
+while time.time()<END:
+    st,ln,dt=get('/', 1.5)
+    if st!=200:
+        time.sleep(0.15); continue
+    t0=time.time()
+    log('WIN %s root=200 dt=%.2f' % (time.strftime('%FT%TZ',time.gmtime()), dt))
+    # burst: alternate session & list until node gone
+    i=0; lastok=0
+    while time.time()-t0 < 8.0:
+        i+=1
+        el=time.time()-t0
+        res={}
+        ths=[]
+        def w(name, path):
+            res[name]=get(path, 1.2)
+        for name,path in (('s','/api/session'),('l','/api/wireguard/client'),('r','/')):
+            th=threading.Thread(target=w, args=(name,path)); th.start(); ths.append(th)
+        for th in ths: th.join()
+        s=res['s']; l=res['l']; r_=res['r']
+        log('  +%.2f s=%s/%d/%.2f l=%s/%d/%.2f r=%s/%d/%.2f' % (el, s[0],s[1],s[2], l[0],l[1],l[2], r_[0],r_[1],r_[2]))
+        if s[0]==200 or r_[0]==200: lastok=el
+        if s[0]!=200 and l[0]!=200 and r_[0]!=200 and el>0.5:
+            # two consecutive misses -> window over
+            time.sleep(0.2)
+            s2=get('/api/session',1.2); r2=get('/',1.2)
+            log('  +%.2f s=%s/%d r=%s/%d (confirm)' % (time.time()-t0, s2[0],s2[1], r2[0],r2[1]))
+            if s2[0]!=200 and r2[0]!=200:
+                log('WINEND %s dur~%.2fs' % (time.strftime('%FT%TZ',time.gmtime()), time.time()-t0))
+                break
+        time.sleep(0.1)
+    else:
+        log('WINEND %s (8s cap)' % time.strftime('%FT%TZ',time.gmtime()))
+log('measure end %s' % time.strftime('%FT%TZ',time.gmtime()))
+PY
+python3 -c "import ast;ast.parse(open('/tmp/r71win/measure.py').read());print('syntax ok')"
+if pgrep -f 'r71win/measure[.]py' >/dev/null; then echo already; else nohup python3 /tmp/r71win/measure.py 300 >/dev/null 2>&1 & echo started $!; fi
+sleep 1
+pgrep -af 'r71win/measure[.]py' || echo none
+echo "== end $(date -u +%FT%TZ)"
 

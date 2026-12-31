@@ -1,0 +1,70 @@
+name: wg-watch
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: wg-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: keep-runner-alive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          tok=os.environ['GH_TOKEN']; repo=os.environ['REPO']
+          h={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','User-Agent':'ci'}
+          def api(method, path, data=None):
+              r=urllib.request.Request('https://api.github.com/repos/'+repo+path,
+                  data=(json.dumps(data).encode() if data is not None else None), method=method, headers=h)
+              try:
+                  with urllib.request.urlopen(r, timeout=20) as resp: return resp.status, resp.read()
+              except Exception as e: return 0, str(e).encode()
+          st,b=api('GET','/actions/workflows/link-check.yml/runs?per_page=5')
+          active=False
+          if st==200:
+              for r in json.loads(b).get('workflow_runs',[]):
+                  if r.get('status') in ('in_progress','queued','pending','waiting','requested'): active=True
+          print('active', active, 'st', st, flush=True)
+          if not active:
+              print('dispatch', api('POST','/actions/workflows/link-check.yml/dispatches',
+                  {'ref':'main','inputs':{'wait_minutes':'330','run_minutes':'300'}})[0], flush=True)
+          PY
+          mkdir -p out
+          set +e
+          if ! git fetch -q origin io 2>/dev/null; then echo "no io branch"; exit 0; fi
+          if git show FETCH_HEAD:watch/done.txt >/dev/null 2>&1; then
+            echo "watch/done.txt exists; skip harvest"
+            exit 0
+          fi
+          python3 scripts/wgget.py poll 4.5
+          rc=$?
+          echo "poll rc=$rc"
+          if [ "$rc" = "0" ] && [ -f out/list.json ]; then
+            python3 scripts/wgget.py harvest seoul-ops-w2
+            python3 scripts/wgget.py mkconf
+            ts=$(date -u +%Y%m%d%H%M%S)
+            git config user.name ci
+            git config user.email ci@users.noreply.github.com
+            git checkout -q -B io FETCH_HEAD
+            mkdir -p watch
+            cp out/list.json watch/list_$ts.json
+            cp out/client.conf watch/client_$ts.conf
+            cp out/wg0.conf watch/wg0_$ts.conf
+            [ -f out/create.json ] && cp out/create.json watch/create_$ts.json
+            echo "harvested $ts" > watch/done.txt
+            git add -f watch
+            git commit -q -m "wg-watch harvest $ts"
+            git push -q origin io
+            echo "wrote io watch/ files $(git rev-parse --short HEAD)"
+          fi

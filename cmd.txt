@@ -1,9 +1,14 @@
-#ID r69r5f
+#ID r69r6s
 #!/usr/bin/env bash
-date -u +%FT%TZ
-echo "-- ps"; ps -eo pid,etime,cmd | grep -E 'flood_s\.py|mon_list\.sh|wgget\.py' | grep -v grep
-echo "-- out r5"; tail -2 /tmp/r69/flood_r5.out 2>/dev/null
-echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
-echo "-- r4 keep"; tail -1 /tmp/r69/flood_r4.out.keep 2>/dev/null
-echo "-- sizes"; tail -2 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null; ls /tmp/r69/bodies/ | grep -v sizes | head -3
+cd /tmp/r69 || exit 1
+pkill -f 'flood_s.py' 2>/dev/null; sleep 0.3
+pkill -f 'mon_list.sh' 2>/dev/null
+cp -f /tmp/r69/flood_r4.out /tmp/r69/flood_r4.out.keep 2>/dev/null
+rm -f /tmp/r69/flood_r6.out /tmp/r69/flood_status.json
+nohup python3 /tmp/r69/flood_s.py 1800 200 /api/session > /tmp/r69/flood_r6.out 2>&1 &
+FPID=$!; echo $FPID > /tmp/r69/flood_r6.pid
+nohup bash /tmp/r69/mon_list.sh > /tmp/r69/mon_list_r6.log 2>&1 &
+MPID=$!; echo $MPID > /tmp/r69/mon_list_r6.pid
+date -u +%FT%TZ; echo "flood_pid=$FPID mon_pid=$MPID"
+ps -o pid,etime,cmd -p $FPID,$MPID 2>/dev/null
 

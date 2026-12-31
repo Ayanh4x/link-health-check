@@ -1,9 +1,33 @@
-#ID r77a3
-T=89.233.104.227
-echo "== date"; date -u +%FT%TZ; echo "== egress"; curl -s -m 6 https://api.ipify.org; echo
-echo "== port sweep .227 (parallel 8, 2s connect)"
-printf '%s\n' 21 22 23 25 53 80 110 143 443 445 465 587 993 995 1080 1433 1521 2049 2375 2376 2379 2380 3000 3306 3389 4000 4444 5000 5432 5601 5672 5900 6379 6443 7000 7777 8000 8001 8008 8080 8081 8082 8088 8443 8888 9000 9001 9042 9090 9092 9200 9300 9418 10000 10250 11211 15672 27017 30000 50051 | \
-  xargs -P 8 -I{} bash -c 'timeout 2 bash -c "exec 3<>/dev/tcp/'"$T"'/{}" >/dev/null 2>&1 && echo "OPEN {}" || echo "closed {}"' | sort -n -k2 | tr '\n' ' '; echo
-echo "== fastest ICMP"; ping -c 3 -W 2 $T 2>&1 | tail -3
+#ID r77a4
+pkill -f w227_watch.sh 2>/dev/null
+cat > /tmp/w227_watch.sh <<'EOS'
+#!/bin/bash
+T=89.233.104.227; P=8080
+UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+mkdir -p /tmp/w227_hit
+n=0
+while true; do
+  n=$((n+1)); ts=$(date -u +%FT%TZ)
+  r=$(curl -sS -m 6 --connect-timeout 4 -A "$UA" -o /tmp/w227_body -w '%{http_code}:%{size_download}:%{time_connect}' "http://$T:$P/" 2>/dev/null)
+  echo "$ts n=$n root=$r" >> /tmp/w227.log
+  case "$r" in 000:*) ;; *)
+    d=/tmp/w227_hit/$(date -u +%H%M%S); mkdir -p $d
+    cp /tmp/w227_body $d/root.body 2>/dev/null
+    for H in "lake-01-es-01.leagueoftraders.io" "lake-01-es-01.naho.moe"; do
+      curl -sS -m 8 --connect-timeout 4 -A "$UA" -H "Host: $H" -D "$d/host_${H}.hdr" -o "$d/host_${H}.body" "http://$T:$P/" 2>>/tmp/w227.log
+    done
+    echo "$ts HIT root=$r dir=$d" >> /tmp/w227.log
+    # continue watching at low rate for later probes
+    sleep 300
+  ;; esac
+  sleep 45
+done
+EOS
+chmod +x /tmp/w227_watch.sh
+nohup /tmp/w227_watch.sh >/dev/null 2>&1 &
+echo "watcher_pid=$!"
+sleep 9
+echo "== log"; tail -3 /tmp/w227.log 2>/dev/null
+echo "== pgrep"; pgrep -af w227_watch | head -3
 echo "== done"
 

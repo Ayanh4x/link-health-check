@@ -1,8 +1,5 @@
-#ID r69r8j
-== win4
-18:54:27.181 win4 start pid=37589 secs=420
-18:54:28.584 WINDOW w1 slash=200 len=28902 t=0.294
-18:54:30.276 slash 502 (was 200) t=0.128
+#ID r69r8k
+== win4 full
 18:54:31.695 burst w1 done n=13
 18:54:31.696 burst w1 done n=13
 18:54:31.705 burst w1 done n=13
@@ -19,6 +16,31 @@
 18:56:36.108 burst w3 done n=12
 18:56:36.122 burst w3 done n=12
 18:56:36.123 burst w3 done n=12
-== ls
-== ps
-runner     37589       1  0 18:54 ?        00:00:00 python3 /tmp/r69win4.py 420
+18:57:35.369 WINDOW w4 slash=200 len=28902 t=0.168
+18:57:37.064 slash 502 (was 200) t=0.138
+18:57:38.480 burst w4 done n=12
+18:57:38.481 burst w4 done n=12
+18:57:38.484 burst w4 done n=12
+18:57:38.486 burst w4 done n=12
+18:58:37.714 WINDOW w5 slash=200 len=28902 t=0.156
+18:58:39.404 slash 502 (was 200) t=0.129
+18:58:40.737 burst w5 done n=12
+18:58:40.738 burst w5 done n=12
+18:58:40.745 burst w5 done n=12
+18:58:40.746 burst w5 done n=12
+18:59:39.833 WINDOW w6 slash=200 len=28902 t=0.157
+18:59:41.763 slash 502 (was 200) t=0.156
+18:59:42.866 burst w6 done n=11
+18:59:42.866 burst w6 done n=11
+18:59:42.867 burst w6 done n=11
+18:59:42.868 burst w6 done n=11
+19:00:42.241 WINDOW w7 slash=200 len=28902 t=0.153
+19:00:44.141 slash 502 (was 200) t=0.127
+19:00:45.279 burst w7 done n=11
+19:00:45.279 burst w7 done n=11
+19:00:45.280 burst w7 done n=11
+19:00:45.280 burst w7 done n=11
+== restart r71win
+runner     37589       1  0 18:54 ?        00:00:01 python3 /tmp/r69win4.py 420
+runner     38869       1  4 19:01 ?        00:00:00 python3 /tmp/r71win/win.py
+== end

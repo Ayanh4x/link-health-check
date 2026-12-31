@@ -1,7 +1,42 @@
-#ID r71r8c
-syntax ok
-/home/runner/work/link-health-check/link-health-check/out
-started 31371
-31371 python3 /tmp/r71win/win.py
+#ID r71r8d
+== r71win.log tail 40
 2026-12-31T18:22:02Z win start pid=31371 secs=14399
-== end 2026-12-31T18:22:06Z
+2026-12-31T18:22:17Z slash 200 28902 (was 502)
+2026-12-31T18:22:19Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:22:20Z slash 502 568 (was 200)
+2026-12-31T18:23:20Z slash 200 28902 (was 502)
+2026-12-31T18:23:21Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:23:23Z slash 502 568 (was 200)
+2026-12-31T18:24:23Z slash 200 28902 (was 502)
+2026-12-31T18:24:24Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:24:25Z slash 502 568 (was 200)
+2026-12-31T18:25:25Z slash 200 28902 (was 502)
+2026-12-31T18:25:26Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:25:27Z slash 502 568 (was 200)
+2026-12-31T18:26:27Z slash 200 28902 (was 502)
+2026-12-31T18:26:28Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:26:29Z slash 502 568 (was 200)
+2026-12-31T18:27:29Z slash 200 28902 (was 502)
+2026-12-31T18:27:30Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:27:32Z slash 502 568 (was 200)
+2026-12-31T18:28:32Z slash 200 28902 (was 502)
+2026-12-31T18:28:33Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T18:28:34Z slash 502 568 (was 200)
+== win proc
+31371 python3 /tmp/r71win/win.py
+== poll.log tail 5
+2026-12-31T18:26:59Z list 502 568
+2026-12-31T18:27:30Z list 502 568
+2026-12-31T18:28:01Z list 502 568
+2026-12-31T18:28:33Z list 502 568
+2026-12-31T18:29:03Z list 502 568
+== out files
+total 32
+drwxr-xr-x 2 runner runner 4096 Dec 31 18:22 .
+drwxr-xr-x 8 runner runner 4096 Dec 31 18:22 ..
+-rw-r--r-- 1 runner runner 1857 Dec 31 15:45 env.txt
+-rw-r--r-- 1 runner runner 5645 Dec 31 18:29 poll.log
+-rw-r--r-- 1 runner runner 1151 Dec 31 18:28 r71win.log
+-rw-r--r-- 1 runner runner 1826 Dec 31 18:29 run.log
+-rw-r--r-- 1 runner runner  161 Dec 31 15:45 udp_check.txt
+== end 2026-12-31T18:29:32Z

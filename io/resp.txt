@@ -1,5 +1,11 @@
-#ID r71r8g
-syntax ok
-started 40929
+#ID r71r8h
+== now 2026-12-31T19:13:00Z
 40929 python3 /tmp/r71win/measure.py 300
-== end 2026-12-31T19:11:58Z
+== measure.log
+measure start 2026-12-31T19:11:57Z dur=300.0
+WIN 2026-12-31T19:12:07Z root=200 dt=0.54
+  +0.00 s=200/47/0.41 l=502/568/1.39 r=200/28902/0.53
+  +1.50 s=502/568/0.39 l=502/568/0.39 r=502/568/0.39
+  +2.87 s=502/568 r=502/568 (confirm)
+WINEND 2026-12-31T19:12:10Z dur~2.87s
+== end

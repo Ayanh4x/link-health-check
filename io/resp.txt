@@ -1,9 +1,38 @@
-#ID r71c1
-2026-12-31T16:14:37Z
--- ssh banner:
+#ID r77a1
+== date
+2026-12-31T16:17:02Z
+=== GET / Host=89.233.104.227:8080
+curl: (28) Connection timed out after 4004 milliseconds
+
 [rc=0]
--- https session:
-curl: (28) Connection timed out after 6002 milliseconds
--- http80:
-curl: (28) Operation timed out after 6002 milliseconds with 0 bytes received
--- done
+=== GET / Host=lake-01-es-01.leagueoftraders.io
+curl: (28) Connection timed out after 4002 milliseconds
+
+[rc=0]
+=== GET / Host=lake-01-es-01.naho.moe
+curl: (28) Connection timed out after 4002 milliseconds
+
+[rc=0]
+=== SSH banner 22
+[ssh_rc=124]
+=== robots.txt
+curl: (28) Connection timed out after 4002 milliseconds
+code=000 size=0 type= time=4.002247
+
+=== .env
+curl: (28) Connection timed out after 4002 milliseconds
+code=000 size=0 type= time=4.002274
+
+=== .git/HEAD
+curl: (28) Connection timed out after 4002 milliseconds
+code=000 size=0 type= time=4.002964
+
+=== server-status
+curl: (28) Connection timed out after 4002 milliseconds
+code=000 size=0 type= time=4.002491
+
+=== phpinfo.php
+curl: (28) Connection timed out after 4002 milliseconds
+code=000 size=0 type= time=4.002288
+
+== done

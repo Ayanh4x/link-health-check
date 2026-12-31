@@ -1,9 +1,18 @@
-#ID r78c
-== ps r78
-none
-== cat scan2.log
-{"target": "89.233.104.227", "conc": 500, "timeout_s": 0.7, "scanned": 65535, "open": [], "refused": 0, "err": 0, "timeout": 65535, "controls": {"89.233.104.96:80": "open", "89.233.104.227:8080": "timeout", "89.233.104.227:22": "timeout"}, "elapsed_s": 94.9, "ts": "2026-12-31T19:37:38Z"}
-== after
-ls: cannot access '/tmp/r78scan': No such file or directory
-ls: cannot access '/tmp/r78wt': No such file or directory
-2026-12-31T19:38:54Z
+#ID r71r9a
+== date
+2026-12-31T20:12:55Z
+== winproc
+runner     38869  0.2  0.1  34684 24924 ?        S    19:01   0:08 python3 /tmp/r71win/win.py
+== winlog
+2026-12-31T20:11:21Z slash 502 568 (was 200)
+2026-12-31T20:12:20Z slash 200 28902 (was 502)
+2026-12-31T20:12:21Z HIT slash=200 session=200(47) list=502(568)
+2026-12-31T20:12:23Z slash 502 568 (was 200)
+-rw-r--r-- 1 runner runner 14490 Dec 31 20:12 out/r71win.log
+== poll
+2026-12-31T20:12:21Z list 502 568
+2026-12-31T20:12:52Z list 502 568
+== runlog
+[2026-12-31T19:38:54Z] CMD r78c
+[2026-12-31T19:38:55Z] RESP r78c bytes=469
+[2026-12-31T20:12:55Z] CMD r71r9a

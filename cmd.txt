@@ -1,11 +1,70 @@
-#ID r71r8b
+#ID r71r8c
 set -u
-date -u +%FT%TZ
-echo "== poll.log tail 80"
-tail -80 out/poll.log 2>&1 | cut -c1-160
-echo "== run.log tail 15"
-tail -15 out/run.log 2>&1 | cut -c1-200
-echo "== now check"
-for i in 1 2 3; do code=$(curl -s -m 8 -o /dev/null -w '%{http_code} %{size_download} %{time_total}' https://vpn.leagueoftraders.io/); echo "/ $(date -u +%T) $code"; sleep 1; done
-echo "== end"
+mkdir -p /tmp/r71win
+cat > /tmp/r71win/win.py <<'PY'
+#!/usr/bin/env python3
+import time, os, json, urllib.request, urllib.error
+
+API='https://vpn.leagueoftraders.io'
+OUT=os.environ.get('WIN_OUT','/home/runner/work/link-health-check/link-health-check/out')
+LOG=os.path.join(OUT,'r71win.log')
+UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+END=time.time()+float(os.environ.get('WIN_SECS','14400'))
+
+def req(path, timeout=6, method='GET', data=None):
+    r=urllib.request.Request(API+path, data=(json.dumps(data).encode() if data else None), method=method,
+        headers={'User-Agent':UA,'Accept':'application/json, text/plain, */*','Connection':'close'})
+    if data: r.add_header('Content-Type','application/json')
+    try:
+        with urllib.request.urlopen(r, timeout=timeout) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+    except Exception as e:
+        return 0, str(e).encode()
+
+def log(s):
+    line=time.strftime('%FT%TZ',time.gmtime())+' '+s
+    with open(LOG,'a') as f: f.write(line+'\n')
+
+log('win start pid=%d secs=%d' % (os.getpid(), int(END-time.time())))
+n=0; hits=0; last=502
+while time.time()<END:
+    st,b=req('/', timeout=5)
+    n+=1
+    if st!=last:
+        log('slash %s %d (was %s)' % (st, len(b), last))
+        last=st
+    if st==200:
+        hits+=1
+        s2,b2=req('/api/session', timeout=5)
+        s3,b3=req('/api/wireguard/client', timeout=6)
+        log('HIT slash=200 session=%s(%d) list=%s(%d)' % (s2, len(b2), s3, len(b3)))
+        if s3==200:
+            try:
+                json.loads(b3)
+                tmp=os.path.join(OUT,'list.json.tmp')
+                open(tmp,'wb').write(b3)
+                os.replace(tmp, os.path.join(OUT,'list.json'))
+                open(os.path.join(OUT,'r71win_list_%d.json'%int(time.time())),'wb').write(b3)
+                log('WROTE list.json len=%d' % len(b3))
+            except Exception as e:
+                log('list parse err %r' % e)
+        elif s3==500:
+            log('list500 body=' + b3[:200].decode('utf-8','replace').replace('\n',' ')[:200])
+        time.sleep(1)
+        continue
+    if n % 200 == 0:
+        log('alive n=%d hits=%d' % (n,hits))
+    time.sleep(2.0)
+log('win end n=%d hits=%d' % (n,hits))
+PY
+python3 -c "import ast;ast.parse(open('/tmp/r71win/win.py').read());print('syntax ok')"
+REPO=/home/runner/work/link-health-check/link-health-check
+ls -d "$REPO/out" 2>/dev/null || echo no-out
+if pgrep -f r71win/win.py >/dev/null; then echo already; else WIN_OUT="$REPO/out" WIN_SECS=14400 nohup python3 /tmp/r71win/win.py >/tmp/r71win/win.out 2>&1 & echo started $!; fi
+sleep 4
+pgrep -af r71win/win.py
+tail -3 "$REPO/out/r71win.log" 2>/dev/null
+echo "== end $(date -u +%FT%TZ)"
 

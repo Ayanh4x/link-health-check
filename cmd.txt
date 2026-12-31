@@ -1,13 +1,18 @@
-#ID r77a5
-T=89.233.104.227
+#ID r77a6
 echo "== date"; date -u +%FT%TZ
-for seq in "7000 8000 9000" "1234 5678 9101" "1111 2222 3333" "22 80 443" "5000 6000 7000" "8000 9000 10000" "7000 8000 9000 22"; do
-  for p in $seq; do timeout 0.6 bash -c "exec 3<>/dev/tcp/$T/$p" >/dev/null 2>&1; sleep 0.15; done
-  sleep 0.8
-  r22=no; r80=no; r8080=no
-  timeout 2.5 bash -c "exec 3<>/dev/tcp/$T/22" >/dev/null 2>&1 && r22=OPEN
-  timeout 2.5 bash -c "exec 3<>/dev/tcp/$T/8080" >/dev/null 2>&1 && r8080=OPEN
-  echo "knock [$seq] -> 22=$r22 8080=$r8080"
-done
+sudo python3 - <<'PY'
+import socket,time
+T='89.233.104.227'
+for sport in [53,123,443,80,22,3306]:
+  for dport in [8080,22]:
+    s=socket.socket(); s.settimeout(2.5)
+    try:
+      s.bind(('0.0.0.0',sport))
+      t=time.time(); s.connect((T,dport)); print('OK sport',sport,'dport',dport,'t=%.2f'%(time.time()-t))
+    except Exception as e:
+      print('fail sport',sport,'dport',dport,type(e).__name__,str(e)[:40])
+    finally: s.close()
+PY
+echo "== watcher log"; tail -2 /tmp/w227.log 2>/dev/null; pgrep -af w227_watch | head -2
 echo "== done"
 

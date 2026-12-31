@@ -1,9 +1,2 @@
-#ID r69r4c2
-#!/usr/bin/env bash
-date -u +%FT%TZ
-echo "-- pid"; ps -o pid,etime,cmd -p $(cat /tmp/r69/flood_r4.pid 2>/dev/null) 2>/dev/null | tail -1; ps -o pid,etime,cmd -p $(cat /tmp/r69/mon_list_r4.pid 2>/dev/null) 2>/dev/null | tail -1
-echo "-- status"; cat /tmp/r69/flood_status.json 2>/dev/null; echo
-echo "-- out"; tail -3 /tmp/r69/flood_r4.out 2>/dev/null
-echo "-- sizes"; tail -4 /tmp/r69/bodies/sizes.log 2>/dev/null; wc -l < /tmp/r69/bodies/sizes.log 2>/dev/null
-ls /tmp/r69/bodies/ 2>/dev/null | grep -v '^\.' | head
-
+#ID r69r4stop2
+pkill -f flood_s.py 2>/dev/null; pkill -f mon_list.sh 2>/dev/null; date -u +%FT%TZ; tail -2 /tmp/r69/flood_r4.out 2>/dev/null; echo; cat /tmp/r69/flood_status.json 2>/dev/null

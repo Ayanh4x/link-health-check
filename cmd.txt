@@ -1,23 +1,64 @@
-#ID c10
-echo "host=$(hostname)"; date -u
-echo "egress=$(curl -s -m 10 https://api.ipify.org)"
-echo "-- dig udp @8.8.8.8:"; dig +time=3 +tries=1 @8.8.8.8 example.com A +short | head -3
-echo "-- ntp:"; timeout 8 python3 -c "
-import socket
-s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(4)
-try:
-    s.sendto(b'\x1b'+47*b'\x00',('pool.ntp.org',123)); d,_=s.recvfrom(48); print('NTP bytes',len(d))
-except Exception as e: print('NTP fail',repr(e))
-"
-echo "-- udp 51820 probe:"; timeout 8 python3 -c "
-import socket,os
-s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(3)
-m=b'\x01\x00\x00\x00'+os.urandom(4)+os.urandom(32)+os.urandom(48)+os.urandom(28)+os.urandom(16)
-try:
-    s.sendto(m,('43.155.199.232',51820)); d,_=s.recvfrom(256); print('wg reply',len(d),d[:8].hex())
-except Exception as e: print('wg no reply:',type(e).__name__)
-"
-echo "-- github out:"; curl -s -m 10 -o /dev/null -w 'api.github.com %{http_code}\n' https://api.github.com/
-echo "-- ssh github:"; timeout 10 ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -T git@github.com 2>&1 | head -2
-echo "-- wget raw:"; curl -s -m 10 -o /dev/null -w 'raw.githubusercontent %{http_code}\n' https://raw.githubusercontent.com/Ayanh4x/link-health-check/main/scripts/run.sh
+#ID r74c3b
+#!/usr/bin/env bash
+set -uo pipefail
+ts() { date -u +%FT%TZ; }
+echo "== start $(ts)"
+python3 - <<'PY' | tee /tmp/r74c3.out
+import socket, ssl, time, json
+hosts = ["43.155.199.232","15.165.165.61","15.165.150.104","15.164.4.238","3.37.19.18","15.165.156.238","13.125.81.116","3.35.188.35","43.203.30.240","3.37.3.64","3.37.142.50","3.37.151.219","89.233.104.138","89.233.104.96","89.233.104.171"]
+sni = "nats-eye.leagueoftraders.io"
+UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+def tls_info(h, port=443, timeout=4.0):
+    ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
+    t0=time.time()
+    try:
+        s=socket.create_connection((h,port),timeout=timeout)
+        ss=ctx.wrap_socket(s, server_hostname=sni)
+        cert=ss.getpeercert()
+        ver=ss.version(); ss.close()
+        san=[v for k,v in cert.get('subjectAltName',()) if k=='DNS'] if cert else []
+        subj=' '.join('='.join(x) for rdn in (cert.get('subject',()) if cert else ()) for x in rdn)
+        return f"TLS_OK {sni} {ver} {round(time.time()-t0,2)}s subj={subj} san={san[:8]}"
+    except Exception as e:
+        return f"TLS_FAIL {round(time.time()-t0,2)}s {type(e).__name__}: {str(e)[:100]}"
+
+def http_req(h, port, path, hosthdr, use_tls=False, timeout=4.0):
+    ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
+    try:
+        s=socket.create_connection((h,port),timeout=timeout)
+        if use_tls:
+            s=ctx.wrap_socket(s, server_hostname=hosthdr)
+        req=f"GET {path} HTTP/1.1\r\nHost: {hosthdr}\r\nUser-Agent: {UA}\r\nAccept: application/json,text/html,*/*\r\nAccept-Language: en-US,en;q=0.9\r\nConnection: close\r\n\r\n"
+        s.sendall(req.encode())
+        s.settimeout(timeout)
+        data=b""
+        while len(data)<700:
+            try:
+                d=s.recv(700-len(data))
+            except Exception: break
+            if not d: break
+            data+=d
+        s.close()
+        first=data.split(b"\r\n\r\n",1)
+        head=first[0].decode('latin1','replace').replace('\r\n',' | ')[:260]
+        body=first[1][:200] if len(first)>1 else b""
+        return f"{head} body={body!r}"
+    except Exception as e:
+        return f"ERR {type(e).__name__}: {str(e)[:100]}"
+
+for h in hosts:
+    print(f"== {h} :: {tls_info(h)}")
+    print(f"   HTTPS {h} {sni}/api/auth/setup-check -> {http_req(h,443,'/api/auth/setup-check',sni,True)}")
+    print(f"   HTTPS {h} {sni}/api/health -> {http_req(h,443,'/api/health',sni,True)}")
+    print(f"   HTTP  {h}:80 {sni}/api/auth/setup-check -> {http_req(h,80,'/api/auth/setup-check',sni)}")
+PY
+echo "== end $(ts)"
+git fetch -q origin io 2>/dev/null && {
+  git checkout -q -B io FETCH_HEAD 2>/dev/null || true
+  mkdir -p io; cp /tmp/r74c3.out io/r74c3.txt
+  git add -f io/r74c3.txt
+  git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -q -m "r74c3 $(ts)" || true
+  git push -q origin io 2>/dev/null && echo "PUSHED io/r74c3.txt" || echo "PUSHFAIL"
+}
 

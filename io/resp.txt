@@ -1,11 +1,20 @@
-#ID r77a5
+#ID r77a6
 == date
-2026-12-31T16:51:43Z
-knock [7000 8000 9000] -> 22=no 8080=no
-knock [1234 5678 9101] -> 22=no 8080=no
-knock [1111 2222 3333] -> 22=no 8080=no
-knock [22 80 443] -> 22=no 8080=no
-knock [5000 6000 7000] -> 22=no 8080=no
-knock [8000 9000 10000] -> 22=no 8080=no
-knock [7000 8000 9000 22] -> 22=no 8080=no
+2026-12-31T16:58:32Z
+fail sport 53 dport 8080 OSError [Errno 98] Address already in use
+fail sport 53 dport 22 OSError [Errno 98] Address already in use
+fail sport 123 dport 8080 TimeoutError timed out
+fail sport 123 dport 22 TimeoutError timed out
+fail sport 443 dport 8080 TimeoutError timed out
+fail sport 443 dport 22 TimeoutError timed out
+fail sport 80 dport 8080 TimeoutError timed out
+fail sport 80 dport 22 TimeoutError timed out
+fail sport 22 dport 8080 OSError [Errno 98] Address already in use
+fail sport 22 dport 22 OSError [Errno 98] Address already in use
+fail sport 3306 dport 8080 TimeoutError timed out
+fail sport 3306 dport 22 TimeoutError timed out
+== watcher log
+2026-12-31T16:57:40Z n=10 root=000:0:0.000000
+2026-12-31T16:58:29Z n=11 root=000:0:0.000000
+14056 /bin/bash /tmp/w227_watch.sh
 == done

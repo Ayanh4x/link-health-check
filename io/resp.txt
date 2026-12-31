@@ -1,7 +1,64 @@
-#ID r78a
-repo=/home/runner/work/link-health-check/link-health-check wt=fail
-tcp_pid=26948
-udp_pid=26949
-== tcp.log
-== udp.log
-== launched 2026-12-31T17:58:38Z
+#ID r71r8a
+== https://vpn.leagueoftraders.io/
+code=502 sz=568 t=0.491393
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>ngin
+== https://vpn.leagueoftraders.io/api/session
+code=502 sz=568 t=0.510717
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>ngin
+== https://vpn.leagueoftraders.io/api/wireguard/client
+code=502 sz=568 t=0.390757
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>ngin
+== http://43.155.199.232:51821/api/session
+curl: (28) Connection timed out after 12002 milliseconds
+code=000 sz=0 t=12.002603
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>ngin
+== http://43.155.199.232:51821/
+curl: (28) Connection timed out after 12002 milliseconds
+code=000 sz=0 t=12.002587
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>ngin
+== https://uptime.leagueoftraders.io/api/v1/config
+code=200 sz=35 t=0.401305
+{"oidc":false,"authenticated":true}
+== http://43.155.199.232:3000/api/v1/config
+curl: (28) Connection timed out after 12002 milliseconds
+code=000 sz=0 t=12.002936
+{"oidc":false,"authenticated":true}
+== http://43.155.199.232:2019/config/
+curl: (28) Connection timed out after 12002 milliseconds
+code=000 sz=0 t=12.002764
+{"oidc":false,"authenticated":true}
+== ssh
+b'SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.5\r\n'
+== tcp ports
+22 open
+80 open
+443 open
+3000 fail TimeoutError
+51821 fail TimeoutError
+8080 fail TimeoutError
+2019 fail TimeoutError
+9090 fail TimeoutError
+== udp 51820 send test
+sent 148
+no-reply TimeoutError
+== end 2026-12-31T18:12:14Z

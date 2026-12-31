@@ -1,18 +1,3 @@
-#ID r69r7c0
-2026-12-31T15:25:01Z
--- ps
-   2651    01:24:28 python3 scripts/wgget.py poll 330
-  17716       18:23 python3 /tmp/r69/flood_s.py 1800 200 /api/session
-  17717       18:23 bash /tmp/r69/mon_list.sh
-  21857       00:00 bash /tmp/r69/mon_list.sh
--- out r6
-t=1095s total=489700 rate=447/s errors=7053
-t=1100s total=493231 rate=448/s errors=7053
--- status
-{"t": 1100, "total": 493231, "rate": 448.3, "errors": 7053, "ts": 1798730698}
--- r4 keep
-t=1150s total=596370 rate=518/s errors=6260
--- sizes
-2026-12-31T15:24:19Z code=500 size=308 md5=73adccf4
-2026-12-31T15:24:38Z code=500 size=308 md5=73adccf4
-210
+#ID kping1798731791
+1798731943
+runnervmtxfie

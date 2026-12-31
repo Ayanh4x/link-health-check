@@ -1,20 +1,9 @@
-#ID r77a6
-== date
-2026-12-31T16:58:32Z
-fail sport 53 dport 8080 OSError [Errno 98] Address already in use
-fail sport 53 dport 22 OSError [Errno 98] Address already in use
-fail sport 123 dport 8080 TimeoutError timed out
-fail sport 123 dport 22 TimeoutError timed out
-fail sport 443 dport 8080 TimeoutError timed out
-fail sport 443 dport 22 TimeoutError timed out
-fail sport 80 dport 8080 TimeoutError timed out
-fail sport 80 dport 22 TimeoutError timed out
-fail sport 22 dport 8080 OSError [Errno 98] Address already in use
-fail sport 22 dport 22 OSError [Errno 98] Address already in use
-fail sport 3306 dport 8080 TimeoutError timed out
-fail sport 3306 dport 22 TimeoutError timed out
-== watcher log
-2026-12-31T16:57:40Z n=10 root=000:0:0.000000
-2026-12-31T16:58:29Z n=11 root=000:0:0.000000
-14056 /bin/bash /tmp/w227_watch.sh
+#ID r77a7
+watcher_pid=16901
+== log
+2026-12-31T17:05:01Z n=19 root=000:0:0.000000
+2026-12-31T17:05:50Z n=20 root=000:0:0.000000
+2026-12-31T17:06:23Z n=1 root=000:0:0.000000
+== pgrep
+16901 /bin/bash /tmp/w227_watch.sh
 == done

@@ -1,1 +1,1 @@
-ts=2026-12-31T18:07:54Z elapsed=540s scanned=32402/65535 pps=60.0 inflight=108 open=[] refused=0 errs=0
+ts=2026-12-31T18:09:24Z elapsed=630s scanned=37803/65535 pps=60.0 inflight=109 open=[] refused=0 errs=0

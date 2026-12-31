@@ -1,6 +1,18 @@
-#ID r69r4s
-2026-12-31T14:11:50Z
-flood_pid=4919 mon_pid=4920
-    PID     ELAPSED CMD
-   4919       00:00 python3 /tmp/r69/flood_s.py 1800 200 /api/session
-   4920       00:00 bash /tmp/r69/mon_list.sh
+#ID r69r4c1
+2026-12-31T14:13:43Z
+-- pid
+   4919       01:52 python3 /tmp/r69/flood_s.py 1800 200 /api/session
+   4920       01:52 bash /tmp/r69/mon_list.sh
+-- status
+{"t": 110, "total": 53795, "rate": 488.7, "errors": 800, "ts": 1798726420}
+-- out
+t=100s total=48713 rate=487/s errors=800
+t=105s total=51882 rate=494/s errors=800
+t=110s total=53795 rate=489/s errors=800
+-- sizes
+2026-12-31T14:12:28Z code=500 size=417 md5=3f3dca6f
+2026-12-31T14:12:47Z code=500 size=308 md5=73adccf4
+2026-12-31T14:13:11Z code=500 size=308 md5=73adccf4
+2026-12-31T14:13:30Z code=500 size=308 md5=73adccf4
+6
+sizes.log

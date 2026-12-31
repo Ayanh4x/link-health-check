@@ -1,4 +1,6 @@
-ts=2026-12-31T15:45:41Z wgup=0 poll_pid=2678 poll_alive=1
+ts=2026-12-31T15:46:41Z wgup=0 poll_pid=2678 poll_alive=1
 --- poll.log tail
+session 0 <urlopen error _ssl.c:1063: The handshake operation timed out>
+2026-12-31T15:46:32Z list 0 62
 --- wg
 --- tunnel

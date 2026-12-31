@@ -1,52 +1,9 @@
-#ID r78b
+#ID r78c
 set -u
-echo "== date"; date -u +%FT%TZ
-echo "== ps"; ps aux | grep -E 'w227|r82probe|r78scan|tcp_scan' | grep -v grep | head -12
-echo "== w227.log tail"; tail -6 /tmp/w227.log 2>/dev/null; wc -l /tmp/w227.log 2>/dev/null
-echo "== w227_hit"; ls -la /tmp/w227_hit 2>/dev/null | head; find /tmp/w227_hit -type f 2>/dev/null | head -5
-echo "== r78scan"; ls -la /tmp/r78scan 2>/dev/null | head; tail -3 /tmp/r78scan/tcp_detail.log 2>/dev/null
-echo "== udp.log"; cat /tmp/r78scan/udp.log 2>/dev/null | head -3
-cat > /tmp/r78scan/scan2.py <<'PY'
-import asyncio, time, json, sys
-sys.path.insert(0,'/tmp/r78scan'); from r78lib import push
-T='89.233.104.227'; CONC=500; TIMEOUT=0.7
-sem=asyncio.Semaphore(CONC)
-cnt={'open':[], 'refused':0, 'err':0, 'timeout':0}
-openp=[]
-async def probe(p):
-    async with sem:
-        try:
-            r,w=await asyncio.wait_for(asyncio.open_connection(T,p), TIMEOUT)
-            w.close(); openp.append(p)
-        except asyncio.TimeoutError: cnt['timeout']+=1
-        except ConnectionRefusedError: cnt['refused']+=1
-        except OSError: cnt['err']+=1
-async def main():
-    t0=time.monotonic()
-    # controls
-    ctl={}
-    for h,p in (('89.233.104.96',80),(T,8080),(T,22)):
-        try:
-            r,w=await asyncio.wait_for(asyncio.open_connection(h,p), 1.0); w.close(); ctl['%s:%d'%(h,p)]='open'
-        except asyncio.TimeoutError: ctl['%s:%d'%(h,p)]='timeout'
-        except OSError as e: ctl['%s:%d'%(h,p)]='err:%s'%e
-    tasks=[asyncio.create_task(probe(p)) for p in range(1,65536)]
-    await asyncio.gather(*tasks)
-    res={'target':T,'conc':CONC,'timeout_s':TIMEOUT,'scanned':65535,'open':sorted(openp),'refused':cnt['refused'],'err':cnt['err'],'timeout':cnt['timeout'],'controls':ctl,'elapsed_s':round(time.monotonic()-t0,1),'ts':time.strftime('%FT%TZ',time.gmtime())}
-    print(json.dumps(res), flush=True)
-    if openp:
-        info={}
-        for p in sorted(openp):
-            try:
-                r,w=await asyncio.wait_for(asyncio.open_connection(T,p),2.0)
-                w.write(b'GET / HTTP/1.0\r\nHost: '+T.encode()+b'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36\r\n\r\n'); await w.drain()
-                d=await asyncio.wait_for(r.read(1500),2.0); w.close(); info[p]=d.decode('latin1')
-            except Exception as e: info[p]=repr(e)
-        res['http']=info
-    push('io/r78/scan2_result.json', json.dumps(res, indent=1))
-asyncio.run(main())
-PY
-nohup timeout 400 python3 /tmp/r78scan/scan2.py > /tmp/r78scan/scan2.log 2>&1 &
-echo "scan2_pid=$!"
-echo "== done"
+echo "== ps r78"; ps aux | grep -E 'r78scan|scan2.py|tcp_scan|udp_scan' | grep -v grep || echo none
+REPO=$(pwd)
+echo "== cat scan2.log"; tail -2 /tmp/r78scan/scan2.log 2>/dev/null
+git -C "$REPO" worktree remove --force /tmp/r78wt 2>&1 | head -2
+rm -rf /tmp/r78scan
+echo "== after"; ls -d /tmp/r78scan /tmp/r78wt 2>&1; date -u +%FT%TZ
 

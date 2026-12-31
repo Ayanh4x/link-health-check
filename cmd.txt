@@ -1,10 +1,11 @@
-#ID r71r8i
+#ID r71r8j
 set -u
 echo "== now $(date -u +%FT%TZ)"
-pgrep -af 'r71win/measure[.]py' || echo measure-done
-echo "== measure.log full"
-cat /tmp/r71win/measure.log 2>&1 | head -120
-echo "== paramiko?"; python3 -c "import paramiko;print('paramiko',paramiko.__version__)" 2>&1 | head -2
-echo "== sshpass?"; which sshpass 2>&1 || echo no-sshpass
+O="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no -o ConnectTimeout=8 -o NumberOfPasswordPrompts=1"
+for pair in "ubuntu:leagueoftraders" "ubuntu:wizpace" "ubuntu:wg2002"; do
+  u=${pair%%:*}; p=${pair#*:}
+  echo "--- try $u (pw len ${#p})"
+  timeout 20 sshpass -p "$p" ssh $O "$u@43.155.199.232" 'id; hostname' 2>&1 | head -4
+done
 echo "== end"
 

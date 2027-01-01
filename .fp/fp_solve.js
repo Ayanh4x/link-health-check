@@ -19,16 +19,28 @@ const fs = require('fs');
   await page.waitForTimeout(500);
   await page.locator('button:has-text("Create account")').first().click({ timeout: 10000 });
   let token = '';
-  for (let i=0;i<24;i++) {
+  for (let i=0;i<30;i++) {
     await page.waitForTimeout(2500);
     let info = {};
     try { info = await page.evaluate(() => { const inp=document.querySelector('input[name=cf-turnstile-response]'); return { val: inp ? inp.value.slice(0,60) : null, vlen: inp ? inp.value.length : -1 }; }); } catch(e) { info = {err: e.message.slice(0,80)}; }
     const pfr = page.frames().filter(f=>f.url().includes('cloudflare')).map(f=>f.url().slice(0,70));
-    console.log('T'+i, JSON.stringify(info), 'PFR', JSON.stringify(pfr));
-    if (info.val && info.val.length > 40) { token = info.val; break; }
+    let ftext = '';
     for (const fr of page.frames()) {
       if (fr.url().includes('challenges.cloudflare.com')) {
-        try { const cb = fr.locator('input[type=checkbox], #challenge-stage, body'); const n = await cb.count(); if (n) { await fr.locator('input[type=checkbox]').first().click({timeout:1200}).catch(()=>{}); } } catch(e){}
+        try { ftext += (await fr.locator('body').innerText({timeout:800}).catch(()=>'')) || ''; } catch(e){}
+      }
+    }
+    let getresp = '';
+    try { getresp = await page.evaluate(() => (window.turnstile && window.turnstile.getResponse) ? (window.turnstile.getResponse()||'') : 'no-ts'); } catch(e){ getresp = 'err'; }
+    console.log('T'+i, JSON.stringify(info), 'PFR', JSON.stringify(pfr), 'FTEXT', JSON.stringify(ftext.slice(0,120)), 'GETRESP', getresp.slice(0,40));
+    if (info.val && info.val.length > 40) { token = info.val; break; }
+    if (getresp && getresp.length > 40) { token = getresp; break; }
+    for (const fr of page.frames()) {
+      if (fr.url().includes('challenges.cloudflare.com')) {
+        try {
+          const cb = fr.locator('input[type=checkbox]'); if (await cb.count()) { await cb.first().click({timeout:1200}).catch(()=>{}); console.log('  clicked checkbox'); }
+          else { const lbl = fr.locator('label.cb-lb, label'); if (await lbl.count()) { await lbl.first().click({timeout:1200}).catch(()=>{}); console.log('  clicked label'); } }
+        } catch(e){}
       }
     }
   }

@@ -1,5 +1,5 @@
-#ID r94c1
-echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) ulimit $(ulimit -n) t=$(date -u +%FT%TZ)"
+#ID r94c2
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
 cat > /tmp/s94.py <<'PY'
 import asyncio, sys, time
 
@@ -35,8 +35,6 @@ async def main():
 
 asyncio.run(main())
 PY
-python3 /tmp/s94.py hot 300 0.6 3.37.3.64 3.37.142.50 3.37.151.219 15.165.156.238 15.165.165.61 15.165.150.104 15.164.4.238 89.233.104.96 52.78.136.235 3.37.19.18 3.34.21.192 3.39.105.131 52.79.212.33 13.125.81.116 43.203.30.240
-python3 /tmp/s94.py full 2000 0.6 3.37.3.64
-python3 /tmp/s94.py full 2000 0.6 15.165.156.238
+python3 /tmp/s94.py full 4000 0.6 3.37.142.50 3.37.151.219 15.165.165.61 15.165.150.104
 echo "done $(date -u +%FT%TZ)"
 

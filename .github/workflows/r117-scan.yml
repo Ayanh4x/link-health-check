@@ -1,0 +1,21 @@
+name: r117-scan
+on:
+  push:
+    paths:
+      - '.r117/trigger.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r117-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: scan
+        run: bash .r117/run_scan.sh

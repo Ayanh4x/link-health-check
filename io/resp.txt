@@ -1,42 +1,13 @@
 #ID r117a
-host runnervmtxfie egress 20.57.47.225 ulimit 65536 t=2027-01-01T20:27:11Z
+host ip-10-0-128-233 egress 3.41.210.117 ulimit 65536 t=2027-01-01T22:29:33Z
 == r71win.log tail
-2027-01-01T20:12:59Z slash 502 568 (was 200)
-2027-01-01T20:13:58Z slash 200 28902 (was 502)
-2027-01-01T20:14:00Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:14:01Z slash 502 568 (was 200)
-2027-01-01T20:15:01Z slash 200 28902 (was 502)
-2027-01-01T20:15:02Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:15:04Z slash 502 568 (was 200)
-2027-01-01T20:17:19Z alive n=4800 hits=147
-2027-01-01T20:18:08Z slash 200 28902 (was 502)
-2027-01-01T20:18:09Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:18:10Z slash 502 568 (was 200)
-2027-01-01T20:19:10Z slash 200 28902 (was 502)
-2027-01-01T20:19:11Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:19:13Z slash 502 568 (was 200)
-2027-01-01T20:20:12Z slash 200 28902 (was 502)
-2027-01-01T20:20:14Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:20:15Z slash 502 568 (was 200)
-2027-01-01T20:21:15Z slash 200 28902 (was 502)
-2027-01-01T20:21:16Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:21:17Z slash 502 568 (was 200)
-2027-01-01T20:22:17Z slash 200 28902 (was 502)
-2027-01-01T20:22:18Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:22:19Z slash 502 568 (was 200)
-2027-01-01T20:23:19Z slash 200 28902 (was 502)
-2027-01-01T20:23:20Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:23:22Z slash 502 568 (was 200)
-2027-01-01T20:25:57Z alive n=5000 hits=153
-2027-01-01T20:26:26Z slash 200 28902 (was 502)
-2027-01-01T20:26:27Z HIT slash=200 session=502(568) list=502(568)
-2027-01-01T20:26:28Z slash 502 568 (was 200)
+2027-01-01T22:29:31Z win start pid=2673 secs=20999
 == list200 counts
 out/r71win.log:0
 out/poll.log:0
 out/run.log:0
 == proc
-   2724    03:36:55 bash scripts/run.sh
-   2746    03:36:54 python3 scripts/wgget.py poll 330
-   2752    03:36:54 python3 /tmp/r71win.py
+   2645       00:02 bash scripts/run.sh
+   2667       00:01 python3 scripts/wgget.py poll 330
+   2673       00:01 python3 /tmp/r71win.py
 == end

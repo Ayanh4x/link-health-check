@@ -1,8 +1,11 @@
-#ID r113a
-timeout 25s bash -c '
-echo "egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
-which google-chrome google-chrome-stable chromium Xvfb xvfb-run node npm 2>&1
-google-chrome --version 2>&1 | head -1
-node -v
-pgrep -af "win.py|wgget.py|run.sh" | head -4
+#ID r71r14a
+timeout 40s bash -c '
+echo TS $(date -u +%FT%TZ) HOST $(hostname)
+ps -eo pid,etime,args | grep -E "[r]un\.sh|[w]gget\.py poll|[r]71win" | grep -v "timeout 40s"
+echo "--- out ls"; ls -la out/ 2>/dev/null | head -20
+echo "--- win log tail"; tail -c 900 out/r71win.log 2>/dev/null
+echo "--- list200 counts"; grep -c "list=200" out/r71win.log out/run.log out/poll.log 2>/dev/null
+echo "--- poll tail"; tail -3 out/poll.log 2>/dev/null
+echo "--- runlog tail"; tail -4 out/run.log 2>/dev/null
 '
+

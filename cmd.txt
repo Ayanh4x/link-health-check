@@ -1,3 +1,3 @@
-#ID r115e
-echo "== failed count"; wc -l /tmp/r115/failed.txt 2>/dev/null; echo "== failed list"; sort -u /tmp/r115/failed.txt 2>/dev/null | head -100; echo "== scan.log tail"; tail -3 /tmp/r115/scan.log 2>/dev/null; echo "== hits count"; wc -l /tmp/r115/hits.tsv; echo "== end"
+#ID r115f
+echo "== last82"; tail -82 /tmp/r115/failed.txt | sort -u; echo "== count"; tail -82 /tmp/r115/failed.txt | sort -u | wc -l
 

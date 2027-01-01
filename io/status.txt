@@ -1,7 +1,7 @@
-ts=2027-01-01T10:38:38Z wgup=0 poll_pid=2669 poll_alive=1
+ts=2027-01-01T10:39:38Z wgup=0 poll_pid=2669 poll_alive=1
 --- poll.log tail
-<!-- a padding to disable MSIE and
-2027-01-01T10:37:37Z list 502 568
 2027-01-01T10:38:08Z list 502 568
+2027-01-01T10:38:38Z list 502 568
+2027-01-01T10:39:09Z list 502 568
 --- wg
 --- tunnel

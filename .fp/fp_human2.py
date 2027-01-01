@@ -128,28 +128,34 @@ def detect_widget(img):
         for j in range(i + 1, len(g)):
             if 54 <= g[j][1] - g[i][0] <= 74: pairs.append((g[i][0], g[j][1]))
     if not pairs: return None
-    top, bot = pairs[0]
-    def vline(x):
+    def vline(x, top, bot):
         c = sum(1 for y in range(top, bot + 1, 2) if br(px[x, y]) > 90)
         return c > 0.6 * ((bot - top) // 2 + 1)
-    left = next((x for x in range(770, 900) if vline(x)), 807)
-    right = next((x for x in range(1330, 1100, -1) if vline(x)), 1226)
-    grey = red = green = 0
-    for y in range(top + 14, min(top + 52, bot - 8)):
-        for x in range(left + 4, left + 42):
-            r, gc, b = px[x, y]
-            if abs(r - gc) < 14 and abs(gc - b) < 14 and 110 < r < 210: grey += 1
-            if r > 160 and gc < 115 and b < 115: red += 1
-            if gc > 140 and r < 120 and b < 140 and gc - r > 50: green += 1
-    # text extent in widget label zone (excluding CF logo at right)
-    xs2 = []
-    for y in range(top + 10, max(top + 11, bot - 10)):
-        for x in range(left + 45, min(right - 100, left + 330)):
-            r, gc, b = px[x, y]
-            if (r + gc + b) / 3.0 > 170: xs2.append(x)
-    tw = (max(xs2) - min(xs2)) if xs2 else 0
-    return dict(top=top, bot=bot, left=left, right=right, grey=grey, red=red, green=green, tw=tw,
-                checkbox=(grey > 25 and red < 10), failed=(red >= 8))
+    best = None
+    for top, bot in pairs:
+        left = next((x for x in range(770, 900) if vline(x, top, bot)), 807)
+        right = next((x for x in range(1330, 1100, -1) if vline(x, top, bot)), 1226)
+        grey = red = green = 0
+        for y in range(top + 14, min(top + 52, bot - 8)):
+            for x in range(left + 4, left + 42):
+                r, gc, b = px[x, y]
+                if abs(r - gc) < 14 and abs(gc - b) < 14 and 110 < r < 210: grey += 1
+                if r > 160 and gc < 115 and b < 115: red += 1
+                if gc > 140 and r < 120 and b < 140 and gc - r > 50: green += 1
+        xs2 = []
+        for y in range(top + 10, max(top + 11, bot - 10)):
+            for x in range(left + 45, min(right - 100, left + 330)):
+                r, gc, b = px[x, y]
+                if (r + gc + b) / 3.0 > 170: xs2.append(x)
+        tw = (max(xs2) - min(xs2)) if xs2 else 0
+        if grey > 40 and red < 10: key = (3, grey)
+        elif red >= 8: key = (2, red)
+        elif green >= 8: key = (1, green)
+        else: key = (0, top)
+        if best is None or key > best[0]:
+            best = (key, dict(top=top, bot=bot, left=left, right=right, grey=grey, red=red,
+                              green=green, tw=tw, checkbox=(grey > 40 and red < 10), failed=(red >= 8)))
+    return best[1]
 
 def classify(img):
     w = detect_widget(img)
@@ -257,11 +263,14 @@ def attempt_signup(xd, attempt):
         log('fill verify failed'); return False
     # submit via Enter, fallback to clicking the Create button
     xd.key('Return')
-    t0 = time.time(); submit2 = False; widget_seen = False; clicked = False
+    t0 = time.time(); submit2 = False; widget_seen = False; clicked = False; last_st = None
     success = False; failed = False; last_click = 0.0
     while time.time() - t0 < 75:
         im = grab(); st, w = classify(im)
         el = time.time() - t0
+        if st != last_st:
+            log('state', st, 't=%.1f' % el, w and (w.get('tw'), w.get('grey'), w.get('red'), w.get('green')))
+            last_st = st
         if st == 'none':
             if widget_seen:
                 success = True; log('widget collapsed at %.1fs -> success' % el); break

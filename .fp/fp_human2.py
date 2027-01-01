@@ -135,26 +135,32 @@ def detect_widget(img):
     for top, bot in pairs:
         left = next((x for x in range(770, 900) if vline(x, top, bot)), 807)
         right = next((x for x in range(1330, 1100, -1) if vline(x, top, bot)), 1226)
-        grey = red = green = 0
-        for y in range(top + 14, min(top + 52, bot - 8)):
+        grey = red = green = orange = 0
+        for y in range(top + 8, min(top + 56, bot - 6)):
             for x in range(left + 4, left + 42):
                 r, gc, b = px[x, y]
                 if abs(r - gc) < 14 and abs(gc - b) < 14 and 110 < r < 210: grey += 1
-                if r > 160 and gc < 115 and b < 115: red += 1
-                if gc > 140 and r < 120 and b < 140 and gc - r > 50: green += 1
+                if r >= 160 and gc <= 115 and b <= 115 and r - gc >= 50 and r - b >= 50: red += 1
+                if gc - r >= 25 and gc >= 90 and gc >= b and r < 150: green += 1
+            for x in range(max(left, right - 130), right - 8):
+                r, gc, b = px[x, y]
+                if r > 190 and 80 < gc < 190 and b < 110: orange += 1
         xs2 = []
         for y in range(top + 10, max(top + 11, bot - 10)):
             for x in range(left + 45, min(right - 100, left + 330)):
                 r, gc, b = px[x, y]
                 if (r + gc + b) / 3.0 > 170: xs2.append(x)
         tw = (max(xs2) - min(xs2)) if xs2 else 0
-        if grey > 40 and red < 10: key = (3, grey)
-        elif red >= 8: key = (2, red)
-        elif green >= 8: key = (1, green)
-        else: key = (0, top)
+        logo = orange >= 60
+        if grey > 40 and red < 10: sub = (3, grey)
+        elif red >= 8: sub = (2, red)
+        elif green >= 8: sub = (1, green)
+        else: sub = (0, tw)
+        key = (1 if logo else 0, sub, grey + red + green)
         if best is None or key > best[0]:
             best = (key, dict(top=top, bot=bot, left=left, right=right, grey=grey, red=red,
-                              green=green, tw=tw, checkbox=(grey > 40 and red < 10), failed=(red >= 8)))
+                              green=green, tw=tw, orange=orange, logo=logo,
+                              checkbox=(grey > 40 and red < 10), failed=(red >= 8)))
     return best[1]
 
 def classify(img):
@@ -162,7 +168,7 @@ def classify(img):
     if not w: return ('none', None)
     if w['failed']: return ('failed', w)
     if w['checkbox']: return ('checkbox', w)
-    if w['green'] >= 8 and w['tw'] <= 80: return ('success', w)
+    if w['green'] >= 8 and w['tw'] <= 66: return ('success', w)
     if w['green'] >= 8: return ('verifying', w)
     return ('other', w)
 
@@ -292,7 +298,7 @@ def attempt_signup(xd, attempt):
                 log('re-click checkbox t=%.1f' % el)
                 hclick(xd, w['left'] + 20, w['top'] + 31); last_click = time.time()
         elif st in ('verifying', 'other'):
-            widget_seen = True
+            if w and w.get('logo'): widget_seen = True
         time.sleep(1.0)
     log('widget loop end success=%s failed=%s seen=%s' % (success, failed, widget_seen))
     grab('s2_widget')

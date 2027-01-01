@@ -20,6 +20,19 @@ python3 .fp/fp_human2.py
 RC=$?
 echo "DRIVER_RC=$RC"
 sleep 1
+
+echo "=== COOKIES ==="
+cp -f /tmp/chromeprof/Default/Cookies /tmp/cookies_copy.db 2>/dev/null
+python3 - <<'PY'
+import sqlite3
+try:
+    con=sqlite3.connect('/tmp/cookies_copy.db')
+    for r in con.execute("select host_key,name,path,expires_utc,is_secure,is_httponly,hex(encrypted_value) from cookies where host_key like '%faucetpay%'"):
+        print('COOKIE', r)
+except Exception as e:
+    print('COOKIE_ERR', e)
+PY
+
 echo "=== SHOTS ==="
 ls -la /tmp/fpout/
 for f in /tmp/fpout/*.png; do

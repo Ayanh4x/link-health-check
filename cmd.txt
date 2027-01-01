@@ -1,11 +1,2 @@
-#ID r71r12a
-echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
-tail -n 14 out/r71win.log 2>/dev/null
-echo "--counts--"
-grep -c 'list=200' out/r71win.log out/poll.log out/run.log 2>/dev/null
-ls -la out/ 2>/dev/null | head -30
-echo "--ps--"
-ps -eo pid,etime,args | grep -E '[r]71win|[w]gget|scripts/[r]un.sh'
-echo "---st---"
-cat io/status.txt 2>/dev/null
-
+#ID kping1798773120
+date -u +%s; hostname

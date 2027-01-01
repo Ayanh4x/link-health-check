@@ -32,7 +32,13 @@ const fs = require('fs');
     }
     let getresp = '';
     try { getresp = await page.evaluate(() => (window.turnstile && window.turnstile.getResponse) ? (window.turnstile.getResponse()||'') : 'no-ts'); } catch(e){ getresp = 'err'; }
-    console.log('T'+i, JSON.stringify(info), 'PFR', JSON.stringify(pfr), 'FTEXT', JSON.stringify(ftext.slice(0,120)), 'GETRESP', getresp.slice(0,40));
+    let tsExec = '';
+    try { tsExec = await page.evaluate(() => { try { if (window.turnstile && window.turnstile.execute) { window.turnstile.execute(); return 'exec-called'; } } catch(e) { return 'exec-err:'+e.message; } return 'no-exec'; }); } catch(e){ tsExec='evalerr'; }
+    let frameHtmlLen = 0;
+    for (const fr of page.frames()) { if (fr.url().includes('challenges.cloudflare.com')) { try { frameHtmlLen = (await fr.content()).length; } catch(e){} } }
+    // human-ish mouse movement over the widget area
+    try { for (let k=0;k<4;k++){ await page.mouse.move(500+Math.floor(Math.random()*300), 400+Math.floor(Math.random()*200), {steps: 8}); await page.mouse.move(600+Math.floor(Math.random()*200), 500+Math.floor(Math.random()*150), {steps: 6}); } } catch(e){}
+    console.log('T'+i, JSON.stringify(info), 'PFR', JSON.stringify(pfr), 'FTEXT', JSON.stringify(ftext.slice(0,120)), 'GETRESP', getresp.slice(0,40), 'EXEC', tsExec, 'FHL', frameHtmlLen);
     if (info.val && info.val.length > 40) { token = info.val; break; }
     if (getresp && getresp.length > 40) { token = getresp; break; }
     for (const fr of page.frames()) {

@@ -1,5 +1,10 @@
-#ID r115i
-echo "== procs"; pgrep -af 'r115|scan[.]py' || echo no_r115_proc
-echo "== done files"; cat /tmp/r115/done.txt 2>/dev/null; cat /tmp/r115tokyo/done.txt 2>/dev/null
+#ID r117a
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) ulimit $(ulimit -n) t=$(date -u +%FT%TZ)"
+echo "== r71win.log tail"
+tail -30 out/r71win.log 2>/dev/null
+echo "== list200 counts"
+grep -c 'list=200' out/r71win.log out/poll.log out/run.log 2>/dev/null
+echo "== proc"
+ps -eo pid,etime,args | grep -E 'r71win|wgget|run\.sh' | grep -v grep
 echo "== end"
 

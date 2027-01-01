@@ -1,3 +1,5 @@
-#ID r115h
-echo BEGIN_FAILED; tail -308 /tmp/r115tokyo/failed.txt | sort -u; echo END_FAILED
+#ID r115i
+echo "== procs"; pgrep -af 'r115|scan[.]py' || echo no_r115_proc
+echo "== done files"; cat /tmp/r115/done.txt 2>/dev/null; cat /tmp/r115tokyo/done.txt 2>/dev/null
+echo "== end"
 

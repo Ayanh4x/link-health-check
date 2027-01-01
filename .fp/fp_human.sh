@@ -16,12 +16,13 @@ if [ "${FP_WARP:-0}" = "1" ]; then
   echo "=== WARP SETUP ==="
   curl -fsSL -m 60 -o /tmp/wp.zip https://github.com/bepass-org/warp-plus/releases/download/v1.2.6/warp-plus_linux-amd64.zip && (cd /tmp && unzip -o -q wp.zip && chmod +x /tmp/warp-plus) || echo "WP_DL_FAIL"
   ls -la /tmp/warp-plus || true
-  [ -x /tmp/warp-plus ] && (/tmp/warp-plus -b 127.0.0.1:8086 -v --cache-dir /tmp/wp >/tmp/wp.log 2>&1 &)
-  sleep 14
+  [ -x /tmp/warp-plus ] && (/tmp/warp-plus -b 127.0.0.1:8086 -v --scan --rtt 2s --dns 8.8.8.8 --cache-dir /tmp/wp >/tmp/wp.log 2>&1 &)
+  sleep 30
   WIP=$(curl -s -m 25 -x socks5h://127.0.0.1:8086 https://api.ipify.org 2>/dev/null)
   echo "WARP_IP=$WIP"
   echo "WARP_TRACE=$(curl -s -m 25 -x socks5h://127.0.0.1:8086 https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null | tr '\n' ' ')"
-  echo "WARP_LOG_TAIL=$(tail -c 400 /tmp/wp.log 2>/dev/null | tr '\n' ' ')"
+  echo "WARP_LOG_HEAD=$(head -c 1200 /tmp/wp.log 2>/dev/null | tr '\n' ' ')"
+  echo "WARP_LOG_TAIL=$(tail -c 300 /tmp/wp.log 2>/dev/null | tr '\n' ' ')"
   case "$WIP" in *.*.*.*) PROXY_ARG="--proxy-server=socks5://127.0.0.1:8086";; esac
 fi
 echo "PROXY_ARG=$PROXY_ARG"

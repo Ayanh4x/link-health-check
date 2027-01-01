@@ -1,0 +1,19 @@
+2027-01-01T20:58:06Z.243 TAG r117s2a ARG 0-10 slices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] host runnervmtxfie start 2027-01-01T20:58:06Z.242 py 3.14.4
+2027-01-01T20:58:06Z.313 egress 172.134.245.114
+2027-01-01T20:58:07Z.563 CTRL_BASELINE [{"port": 22, "r": {"ok": true, "dt_ms": 158.7}}, {"port": 80, "r": {"ok": true, "dt_ms": 156.1}}, {"port": 443, "r": {"ok": true, "dt_ms": 155.2}}, {"port": 22, "r": {"ok": true, "dt_ms": 158.9}}, {"port": 443, "r": {"ok": true, "dt_ms": 155.5}}, {"port": 80, "r": {"ok": true, "dt_ms": 164.2}}]
+2027-01-01T20:58:08Z.091 precheck GET / 502 0.528 300
+2027-01-01T20:58:35Z.592 CALIB first 200 at 2027-01-01T20:58:35Z.592 req_start 2027-01-01T20:58:35Z.097 dt 0.495 reqs 19
+2027-01-01T20:58:37Z.301 CALIB window1 end 2027-01-01T20:58:37Z.301 life_from_first200 1.71
+2027-01-01T20:59:39Z.595 WIN 1 slice 0 1 - 2000 det 2027-01-01T20:59:37Z.941 sweep 0.75 pre443 {'ok': True, 'dt_ms': 162.4} pre22 {'ok': True, 'dt_ms': 163.4} pre80 {'ok': True, 'dt_ms': 163.4} post443 {'ok': True, 'dt_ms': 156.3} life 1.65 open [22, 80, 443] ref 0 to 1997
+2027-01-01T21:00:41Z.809 WIN 2 slice 1 2001 - 4000 det 2027-01-01T21:00:40Z.316 sweep 0.74 pre443 {'ok': True, 'dt_ms': 157.9} pre22 {'ok': True, 'dt_ms': 155.1} pre80 {'ok': True, 'dt_ms': 155.5} post443 {'ok': True, 'dt_ms': 160.7} life 1.49 open [] ref 0 to 2000
+2027-01-01T21:01:44Z.370 WIN 3 slice 2 4001 - 6000 det 2027-01-01T21:01:42Z.143 sweep 0.74 pre443 {'ok': True, 'dt_ms': 155.5} pre22 {'ok': True, 'dt_ms': 156.0} pre80 {'ok': True, 'dt_ms': 158.1} post443 {'ok': True, 'dt_ms': 155.8} life 2.23 open [] ref 0 to 2000
+2027-01-01T21:02:46Z.694 WIN 4 slice 3 6001 - 8000 det 2027-01-01T21:02:44Z.688 sweep 0.75 pre443 {'ok': True, 'dt_ms': 155.3} pre22 {'ok': True, 'dt_ms': 156.8} pre80 {'ok': True, 'dt_ms': 155.0} post443 {'ok': True, 'dt_ms': 164.6} life 2.01 open [] ref 0 to 2000
+2027-01-01T21:03:48Z.674 WIN 5 slice 4 8001 - 10000 det 2027-01-01T21:03:47Z.034 sweep 0.75 pre443 {'ok': True, 'dt_ms': 156.0} pre22 {'ok': True, 'dt_ms': 155.4} pre80 {'ok': True, 'dt_ms': 155.4} post443 {'ok': True, 'dt_ms': 157.7} life 1.64 open [] ref 0 to 2000
+2027-01-01T21:04:51Z.385 WIN 6 slice 5 10001 - 12000 det 2027-01-01T21:04:49Z.340 sweep 0.75 pre443 {'ok': True, 'dt_ms': 157.8} pre22 {'ok': True, 'dt_ms': 158.0} pre80 {'ok': True, 'dt_ms': 156.7} post443 {'ok': True, 'dt_ms': 159.2} life 2.05 open [] ref 0 to 2000
+2027-01-01T21:05:53Z.671 WIN 7 slice 6 12001 - 14000 det 2027-01-01T21:05:51Z.668 sweep 0.75 pre443 {'ok': True, 'dt_ms': 159.9} pre22 {'ok': True, 'dt_ms': 159.1} pre80 {'ok': True, 'dt_ms': 155.1} post443 {'ok': True, 'dt_ms': 155.4} life 2.0 open [] ref 0 to 2000
+2027-01-01T21:06:55Z.603 WIN 8 slice 7 14001 - 16000 det 2027-01-01T21:06:54Z.007 sweep 0.75 pre443 {'ok': True, 'dt_ms': 161.3} pre22 {'ok': True, 'dt_ms': 156.5} pre80 {'ok': True, 'dt_ms': 157.4} post443 {'ok': True, 'dt_ms': 155.6} life 1.6 open [] ref 0 to 2000
+2027-01-01T21:07:57Z.941 WIN 9 slice 8 16001 - 18000 det 2027-01-01T21:07:56Z.346 sweep 0.74 pre443 {'ok': True, 'dt_ms': 157.5} pre22 {'ok': True, 'dt_ms': 158.4} pre80 {'ok': True, 'dt_ms': 158.3} post443 {'ok': True, 'dt_ms': 157.6} life 1.59 open [] ref 0 to 2000
+2027-01-01T21:09:00Z.189 WIN 10 slice 9 18001 - 20000 det 2027-01-01T21:08:58Z.675 sweep 0.74 pre443 {'ok': True, 'dt_ms': 161.1} pre22 {'ok': True, 'dt_ms': 156.9} pre80 {'ok': True, 'dt_ms': 156.7} post443 {'ok': True, 'dt_ms': 160.4} life 1.51 open [] ref 0 to 2000
+2027-01-01T21:10:02Z.514 WIN 11 slice 10 20001 - 22000 det 2027-01-01T21:10:00Z.979 sweep 0.75 pre443 {'ok': True, 'dt_ms': 157.0} pre22 {'ok': True, 'dt_ms': 160.4} pre80 {'ok': True, 'dt_ms': 159.1} post443 {'ok': True, 'dt_ms': 161.2} life 1.53 open [] ref 0 to 2000
+2027-01-01T21:10:02Z.515 ALLDONE covered [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] never [] windows 11 elapsed 716.3
+EXIT=0 end=2027-01-01T21:10:02Z

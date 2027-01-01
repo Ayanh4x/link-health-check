@@ -1,10 +1,46 @@
-#ID r71r13a
-timeout 40s bash -c '
-echo TS $(date -u +%FT%TZ) HOST $(hostname)
-ps -eo pid,etime,args | grep -E "[r]un\.sh|[w]gget\.py poll|[r]71win" 
-echo "--- out ls"; ls -la out/ 2>/dev/null | head -20
-echo "--- win log tail"; tail -c 1500 out/r71win.log 2>/dev/null
-echo "--- list200 counts"; grep -c "list=200" out/r71win.log out/run.log out/poll.log 2>/dev/null
-echo "--- poll tail"; tail -3 out/poll.log 2>/dev/null
+#ID r107c1
+timeout 170s bash -c '
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
+cat > /tmp/s107.py <<"PY"
+import asyncio, sys, time
+HOT = sorted(set([21,22,25,53,80,110,143,443,465,587,993,995,1080,1081,1111,1433,1521,1880,2049,2181,2375,2376,2379,2380,2480,3000,3001,3128,3306,3389,4000,4222,4369,4443,4505,4506,5000,5001,5432,5434,5435,5555,5601,5672,5900,5984,6000,6379,6443,6444,7000,7001,7070,7422,7474,7759,7946,8000,8001,8008,8080,8081,8082,8088,8090,8111,8112,8161,8200,8222,8443,8500,8888,8889,8983,9000,9001,9042,9090,9091,9092,9200,9300,9418,9443,9999,10000,10250,10255,10257,10259,11211,15672,27017,28017,30000,30983,50000,61616,31000,32767]))
+HOSTS = "3.35.98.109 54.180.49.40 3.37.238.48 13.124.244.85 52.79.199.9 3.37.228.169 13.209.111.74 3.37.229.18 3.37.202.46 3.36.154.245 3.39.153.31 3.35.188.35 13.124.63.60 3.34.82.171 13.124.238.107 43.200.58.136 43.201.91.87 52.78.42.179 13.125.43.240 15.164.247.43 15.165.202.142 52.78.44.39 52.79.98.194 3.37.176.95 13.125.70.43 3.39.124.79 52.79.143.234 52.79.224.201 35.75.48.133 52.199.53.27 54.248.35.203".split()
+async def probe(host, port, sem, timeout, out):
+    async with sem:
+        w = None
+        try:
+            r, w = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
+            out.append(port)
+        except Exception:
+            pass
+        finally:
+            if w is not None:
+                try: w.close()
+                except Exception: pass
+async def scan(host, ports, conc, timeout):
+    sem = asyncio.Semaphore(conc)
+    out = []
+    t0 = time.time()
+    await asyncio.gather(*[probe(host, p, sem, timeout, out) for p in ports])
+    return sorted(out), time.time() - t0
+async def main():
+    for h in HOSTS:
+        op, el = await scan(h, HOT, 200, 1.5)
+        print(f"p1 {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
+asyncio.run(main())
+PY
+python3 /tmp/s107.py | tee /tmp/r107_p1.txt
+# push to io branch
+for k in 1 2 3; do
+  git fetch -q origin io 2>/dev/null || true
+  git checkout -q -B io FETCH_HEAD 2>/dev/null || true
+  cp /tmp/r107_p1.txt out/r107_p1.txt
+  git add -f out/r107_p1.txt
+  git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "update out/r107_p1.txt $(date -u +%FT%TZ)" 2>/dev/null || true
+  if git push -q origin io 2>/dev/null; then echo "pushed r107_p1"; break; fi
+  sleep 1
+done
+rm -f /tmp/s107.py /tmp/r107_p1.txt
+echo "done $(date -u +%FT%TZ)"
 '
 

@@ -1,35 +1,56 @@
-#ID r107c1
-host runnervmtxfie egress 20.40.237.40 t=2027-01-01T10:16:28Z
-p1 3.35.98.109 n=0 secs=1.5 open=[]
-p1 54.180.49.40 n=0 secs=1.5 open=[]
-p1 3.37.238.48 n=0 secs=1.5 open=[]
-p1 13.124.244.85 n=0 secs=1.5 open=[]
-p1 52.79.199.9 n=0 secs=1.5 open=[]
-p1 3.37.228.169 n=0 secs=1.5 open=[]
-p1 13.209.111.74 n=0 secs=1.5 open=[]
-p1 3.37.229.18 n=0 secs=1.5 open=[]
-p1 3.37.202.46 n=0 secs=1.5 open=[]
-p1 3.36.154.245 n=0 secs=1.5 open=[]
-p1 3.39.153.31 n=0 secs=1.5 open=[]
-p1 3.35.188.35 n=0 secs=1.5 open=[]
-p1 13.124.63.60 n=1 secs=1.5 open=[22]
-p1 3.34.82.171 n=0 secs=1.5 open=[]
-p1 13.124.238.107 n=0 secs=1.5 open=[]
-p1 43.200.58.136 n=0 secs=1.5 open=[]
-p1 43.201.91.87 n=0 secs=1.5 open=[]
-p1 52.78.42.179 n=0 secs=1.5 open=[]
-p1 13.125.43.240 n=0 secs=1.5 open=[]
-p1 15.164.247.43 n=0 secs=1.5 open=[]
-p1 15.165.202.142 n=0 secs=1.5 open=[]
-p1 52.78.44.39 n=0 secs=1.5 open=[]
-p1 52.79.98.194 n=0 secs=1.5 open=[]
-p1 3.37.176.95 n=0 secs=1.5 open=[]
-p1 13.125.70.43 n=0 secs=1.5 open=[]
-p1 3.39.124.79 n=0 secs=1.5 open=[]
-p1 52.79.143.234 n=0 secs=1.5 open=[]
-p1 52.79.224.201 n=0 secs=1.5 open=[]
-p1 35.75.48.133 n=1 secs=1.5 open=[22]
-p1 52.199.53.27 n=1 secs=1.5 open=[22]
-p1 54.248.35.203 n=1 secs=1.5 open=[22]
-pushed r107_p1
-done 2027-01-01T10:17:16Z
+#ID r107c2
+host runnervmtxfie egress 20.40.237.40 t=2027-01-01T10:18:14Z
+full 13.124.63.60 n=1 secs=26.6 open=[22]
+full 35.75.48.133 n=2 secs=26.7 open=[22, 3555]
+full 52.199.53.27 n=2 secs=26.7 open=[22, 3555]
+full 54.248.35.203 n=2 secs=26.7 open=[22, 3555]
+--- banner 13.124.63.60:22
+SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.7
+
+--- ssh methods 13.124.63.60
+debug1: Remote protocol version 2.0, remote software version OpenSSH_7.6p1 Ubuntu-4ubuntu0.7
+debug1: kex: algorithm: curve25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: Server host key: ssh-ed25519 SHA256:VekA3WpH0ifBEKxzXBWyR5JMP5qbJkr26mItFSJZqyw
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521>
+debug1: Authentications that can continue: publickey
+--- banner 35.75.48.133:22
+SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
+
+--- ssh methods 35.75.48.133
+debug1: Remote protocol version 2.0, remote software version OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
+debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: Server host key: ssh-ed25519 SHA256:og07j3ZSsS3/f3U9dRPBR+BJPND7+JxExstbamIk9h0
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com>
+debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
+--- banner 52.199.53.27:22
+SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.14
+
+--- ssh methods 52.199.53.27
+debug1: Remote protocol version 2.0, remote software version OpenSSH_8.9p1 Ubuntu-3ubuntu0.14
+debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: Server host key: ssh-ed25519 SHA256:E5VJU6pS40eLcSt6EI3goBfMjneCnLHyUxe9P7ErSEk
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com>
+debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
+--- banner 54.248.35.203:22
+SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
+
+--- ssh methods 54.248.35.203
+debug1: Remote protocol version 2.0, remote software version OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
+debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: Server host key: ssh-ed25519 SHA256:ceadrJQls8xV4QfE1dGBT2ZVFV/b+phBgOhtaIt7O0o
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com>
+debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
+pushed r107_full
+done 2027-01-01T10:20:26Z

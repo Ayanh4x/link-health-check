@@ -1,0 +1,7 @@
+full 3.36.154.245 n=0 secs=26.6 open=[]
+full 3.39.153.31 n=0 secs=26.6 open=[]
+full 3.35.98.109 n=0 secs=26.7 open=[]
+full 54.180.49.40 n=0 secs=26.6 open=[]
+full 13.124.244.85 n=0 secs=26.6 open=[]
+full 3.37.228.169 n=0 secs=26.7 open=[]
+full 3.37.229.18 n=0 secs=26.7 open=[]

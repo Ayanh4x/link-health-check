@@ -1,0 +1,23 @@
+name: fp-human
+on:
+  push:
+    paths:
+      - '.fp/human.txt'
+permissions:
+  contents: write
+jobs:
+  human:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        run: |
+          set +e
+          mkdir -p fpout
+          bash .fp/fp_human.sh > fpout/human.txt 2>&1
+          echo "EGRESS $(curl -s -m 8 https://api.ipify.org)" >> fpout/human.txt
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout -B fph
+          git add -f fpout/human.txt && git commit -q -m "fp human result $(date -u +%FT%TZ)" || true
+          for k in 1 2 3; do git push -f origin HEAD:fph && break; sleep 2; done

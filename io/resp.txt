@@ -1,3 +1,8 @@
-#ID kping1798822067
-1798822218
+#ID r115a
 runnervmtxfie
+1798824899
+/usr/bin/python3
+/usr/bin/dig
+4
+               total        used        free      shared  buff/cache   available
+Mem:           15983         917       13401          47        2016       15065

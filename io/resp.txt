@@ -1,38 +1,20 @@
-#ID r71r11a
-host runnervmee2he egress 20.64.19.174 cwd=/home/runner/work/link-health-check/link-health-check t=2026-12-31T22:56:52Z
-   2475    01:27:20 bash scripts/run.sh
-   2497    01:27:20 python3 scripts/wgget.py poll 330
-   2503    01:27:20 python3 /tmp/r71win.py
-  19699       00:00 grep -E [r]71win|[w]gget\.py|scripts/run
---- out files
-total 40
-drwxr-xr-x 2 runner runner  4096 Dec 31 21:29 .
-drwxr-xr-x 8 runner runner  4096 Dec 31 22:56 ..
--rw-r--r-- 1 runner runner  1862 Dec 31 21:29 env.txt
--rw-r--r-- 1 runner runner  5993 Dec 31 22:56 poll.log
--rw-r--r-- 1 runner runner 10064 Dec 31 22:55 r71win.log
--rw-r--r-- 1 runner runner   612 Dec 31 22:56 run.log
--rw-r--r-- 1 runner runner   161 Dec 31 21:29 udp_check.txt
---- poll tail
-2026-12-31T22:56:20Z list 502 568
-2026-12-31T22:56:51Z list 502 568
-== r71win.log tail
-2026-12-31T22:53:14Z HIT slash=200 session=502(568) list=502(568)
-2026-12-31T22:53:16Z slash 502 568 (was 200)
-2026-12-31T22:54:15Z slash 200 28902 (was 502)
-2026-12-31T22:54:16Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T22:54:17Z slash 502 568 (was 200)
-2026-12-31T22:55:16Z slash 200 28902 (was 502)
-2026-12-31T22:55:18Z HIT slash=200 session=200(47) list=502(568)
-2026-12-31T22:55:20Z slash 502 568 (was 200)
-== list200 count
-out/r71win.log:0
-out/poll.log:0
-out/run.log:0
---- run.log tail
-[2026-12-31T21:29:36Z] RESP kping1798752449 bytes=25
-[2026-12-31T21:34:47Z] CMD r84c1
-[2026-12-31T21:35:04Z] RESP r84c1 bytes=1295
-[2026-12-31T21:48:28Z] CMD r71r10a
-[2026-12-31T21:49:17Z] RESP r71r10a bytes=1783
-[2026-12-31T22:56:52Z] CMD r71r11a
+#ID r94c1
+host runnervmee2he egress 20.64.19.174 ulimit 65536 t=2027-01-01T00:35:42Z
+hot 3.37.3.64 n=3 secs=2.4 open=[443, 4222, 8888]
+hot 3.37.142.50 n=3 secs=2.4 open=[443, 4222, 8888]
+hot 3.37.151.219 n=3 secs=2.4 open=[443, 4222, 8888]
+hot 15.165.156.238 n=2 secs=2.4 open=[80, 443]
+hot 15.165.165.61 n=3 secs=2.4 open=[22, 80, 443]
+hot 15.165.150.104 n=3 secs=2.4 open=[22, 80, 443]
+hot 15.164.4.238 n=3 secs=2.4 open=[22, 80, 443]
+hot 89.233.104.96 n=3 secs=2.4 open=[22, 80, 443]
+hot 52.78.136.235 n=1 secs=2.4 open=[80]
+hot 3.37.19.18 n=1 secs=2.4 open=[80]
+hot 3.34.21.192 n=1 secs=2.4 open=[80]
+hot 3.39.105.131 n=0 secs=2.4 open=[]
+hot 52.79.212.33 n=0 secs=2.4 open=[]
+hot 13.125.81.116 n=2 secs=2.4 open=[80, 443]
+hot 43.203.30.240 n=2 secs=2.4 open=[80, 443]
+full 3.37.3.64 n=4 secs=20.1 open=[443, 4222, 7777, 8888]
+full 15.165.156.238 n=2 secs=20.1 open=[80, 443]
+done 2027-01-01T00:36:59Z

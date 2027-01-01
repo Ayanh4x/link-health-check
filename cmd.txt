@@ -1,2 +1,15 @@
-#ID kping1798799846
-date -u +%s; hostname
+#ID r107c5
+timeout 60s bash -c '
+echo "host $(hostname) t=$(date -u +%FT%TZ)"
+echo "--- run.log tail"
+tail -12 out/run.log 2>/dev/null
+echo "--- /tmp files"
+ls -la /tmp/r107_full27.txt /tmp/s107g.py out/r107_full27.txt 2>&1
+echo "--- content if any"
+cat /tmp/r107_full27.txt 2>/dev/null
+echo "--- io log"
+git log --oneline -6 origin/io 2>/dev/null || git log --oneline -6 2>/dev/null
+echo "--- r.out head"
+head -3 /tmp/r.out 2>/dev/null
+'
+

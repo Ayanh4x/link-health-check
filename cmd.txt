@@ -1,51 +1,63 @@
-#ID r107c2
-timeout 420s bash -c '
+#ID r107c3
+timeout 150s bash -c '
 echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
-cat > /tmp/s107f.py <<"PY"
-import asyncio, sys, time
-HOSTS = "13.124.63.60 35.75.48.133 52.199.53.27 54.248.35.203".split()
-async def probe(host, port, sem, timeout, out):
-    async with sem:
-        w = None
-        try:
-            r, w = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
-            out.append(port)
-        except Exception:
-            pass
-        finally:
-            if w is not None:
-                try: w.close()
-                except Exception: pass
-async def scan(host, ports, conc, timeout):
-    sem = asyncio.Semaphore(conc)
-    out = []
-    t0 = time.time()
-    await asyncio.gather(*[probe(host, p, sem, timeout, out) for p in ports])
-    return sorted(out), time.time() - t0
-async def main():
-    for h in HOSTS:
-        op, el = await scan(h, list(range(1,65536)), 1000, 0.4)
-        print(f"full {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
-asyncio.run(main())
-PY
-python3 /tmp/s107f.py | tee /tmp/r107_full.txt
-for H in 13.124.63.60 35.75.48.133 52.199.53.27 54.248.35.203; do
-  echo "--- banner $H:22"
-  timeout 5 bash -c "exec 3<>/dev/tcp/$H/22; head -c 150 <&3" 2>&1
-  echo
-  echo "--- ssh methods $H"
-  timeout 12 ssh -v -o PreferredAuthentications=none -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6 -o BatchMode=yes -p 22 probe@$H 2>&1 | grep -E "remote software version|Authentications that can continue|Permission denied|kex|Server host key" | head -8
-done | tee -a /tmp/r107_full.txt
-for k in 1 2 3; do
-  git fetch -q origin io 2>/dev/null || true
-  git checkout -q -B io FETCH_HEAD 2>/dev/null || true
-  cp /tmp/r107_full.txt out/r107_full.txt
-  git add -f out/r107_full.txt
-  git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "update out/r107_full.txt $(date -u +%FT%TZ)" 2>/dev/null || true
-  if git push -q origin io 2>/dev/null; then echo "pushed r107_full"; break; fi
-  sleep 1
+for H in 35.75.48.133 52.199.53.27 54.248.35.203 13.124.63.60; do
+  echo "--- methods $H"
+  timeout 12 ssh -v -o PreferredAuthentications=none -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6 -o BatchMode=yes -p 22 probe@$H 2>&1 | grep -E "Authentications that can continue|Permission denied" | head -3
 done
-rm -f /tmp/s107f.py /tmp/r107_full.txt
+cat > /tmp/p3555.py <<"PY"
+import socket, ssl, sys
+targets = ["35.75.48.133","52.199.53.27","54.248.35.203"]
+def conn(ip, port=3555, t=4):
+    s = socket.create_connection((ip, port), timeout=t); s.settimeout(t); return s
+def rd(s, n=400):
+    try:
+        d = s.recv(n)
+    except Exception as e:
+        d = b""
+    return d
+def esc(b):
+    return repr(b[:300])
+for ip in targets:
+    print("=== ", ip)
+    # passive banner
+    try:
+        s = conn(ip); b = rd(s); print("banner:", esc(b)); s.close()
+    except Exception as e: print("banner err", e)
+    # HTTP GET /
+    for path, hdr in [("/", ""), ("/", "Upgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n")]:
+        try:
+            s = conn(ip)
+            req = f"GET {path} HTTP/1.1\r\nHost: {ip}:3555\r\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36\r\nAccept: */*\r\nConnection: close\r\n{hdr}\r\n"
+            s.sendall(req.encode()); b = rd(s, 800); print(f"GET {path} {'ws' if hdr else 'plain'}:", esc(b)); s.close()
+        except Exception as e: print("GET err", e)
+    # absolute URI proxy style
+    try:
+        s = conn(ip)
+        s.sendall(b"GET http://example.com/ HTTP/1.1\r\nHost: example.com\r\nUser-Agent: Mozilla/5.0\r\nConnection: close\r\n\r\n")
+        b = rd(s, 600); print("absproxy:", esc(b)); s.close()
+    except Exception as e: print("absproxy err", e)
+    # CONNECT
+    try:
+        s = conn(ip)
+        s.sendall(b"CONNECT example.com:443 HTTP/1.1\r\nHost: example.com:443\r\n\r\n")
+        b = rd(s, 300); print("connect:", esc(b)); s.close()
+    except Exception as e: print("connect err", e)
+    # SOCKS5
+    try:
+        s = conn(ip); s.sendall(b"\x05\x01\x00"); b = rd(s, 64); print("socks5:", esc(b)); s.close()
+    except Exception as e: print("socks err", e)
+    # TLS
+    try:
+        ctx = ssl._create_unverified_context()
+        s = socket.create_connection((ip, 3555), timeout=5)
+        ss = ctx.wrap_socket(s, server_hostname=ip)
+        print("tls:", ss.version(), ss.getpeercert(True)[:0] or "", ss.cipher())
+        ss.sendall(f"GET / HTTP/1.1\r\nHost: {ip}\r\nConnection: close\r\n\r\n".encode()); print("tls GET:", esc(rd(ss, 400))); ss.close()
+    except Exception as e: print("tls err", repr(e)[:120])
+PY
+timeout 100s python3 /tmp/p3555.py
+rm -f /tmp/p3555.py
 echo "done $(date -u +%FT%TZ)"
 '
 

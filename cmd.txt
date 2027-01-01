@@ -1,10 +1,8 @@
-#ID r94c4
+#ID r94c5
 echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
 cat > /tmp/s94.py <<'PY'
 import asyncio, sys, time
-
-HOT = sorted(set(list(range(1,1025)) + [1080,1111,1433,1521,2049,2181,2375,2376,2379,2380,3000,3001,3128,3306,3389,4000,4222,4369,4443,4505,4506,5000,5001,5432,5555,5601,5672,5900,5984,6000,6379,6443,7000,7070,7422,7474,7759,7946,8000,8001,8008,8080,8081,8088,8090,8161,8200,8222,8443,8500,8888,8983,9000,9001,9042,9090,9091,9092,9200,9300,9418,9443,9999,10000,10250,10255,10257,10259,11211,15672,27017,28017,30000,30983,50000,61616,31000,32767]))
-
+HOT = sorted(set(list(range(1,1025)) + [1080,1111,1433,1521,2049,2181,2375,2376,2379,2380,3000,3001,3128,3306,3389,4000,4222,4369,4443,4505,4506,5000,5001,5432,5555,5601,5672,5900,5984,6000,6379,6443,7000,7070,7422,7474,7759,7946,8000,8001,8008,8080,8081,8088,8090,8111,8161,8200,8222,8443,8500,8888,8983,9000,9001,9042,9090,9091,9092,9200,9300,9418,9443,9999,10000,10250,10255,10257,10259,11211,15672,27017,28017,30000,30983,50000,61616,31000,32767]))
 async def probe(host, port, sem, timeout, out):
     async with sem:
         w = None
@@ -17,14 +15,12 @@ async def probe(host, port, sem, timeout, out):
             if w is not None:
                 try: w.close()
                 except Exception: pass
-
 async def scan(host, ports, conc, timeout):
     sem = asyncio.Semaphore(conc)
     out = []
     t0 = time.time()
     await asyncio.gather(*[probe(host, p, sem, timeout, out) for p in ports])
     return sorted(out), time.time() - t0
-
 async def main():
     mode, conc, timeout = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
     hosts = sys.argv[4:]
@@ -32,9 +28,18 @@ async def main():
         ports = HOT if mode == 'hot' else range(1, 65536)
         op, el = await scan(h, list(ports), conc, timeout)
         print(f"{mode} {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
-
 asyncio.run(main())
 PY
-python3 /tmp/s94.py full 4000 0.6 3.34.21.192 3.39.105.131 52.79.212.33 13.125.81.116 43.203.30.240
+python3 /tmp/s94.py hot 200 0.8 15.164.4.238 15.165.165.61 3.34.21.192 3.39.105.131 52.79.212.33 3.37.19.18 52.78.136.235 13.125.81.116 43.203.30.240 89.233.104.96
+echo "--- repeat hot 15.164.4.238 and 15.165.165.61"
+python3 /tmp/s94.py hot 200 0.8 15.164.4.238 15.165.165.61
+echo "--- probes 15.164.4.238:8111"
+curl -sS -m 8 -i http://15.164.4.238:8111/ 2>&1 | head -30
+echo; echo "--- https 8111"
+curl -sS -m 8 -k -i https://15.164.4.238:8111/ 2>&1 | head -15
+echo; echo "--- 80"
+curl -sS -m 8 -i http://15.164.4.238/ 2>&1 | head -12
+echo; echo "--- 443 sni lot"
+curl -sS -m 8 -k -i --resolve leagueoftraders.io:443:15.164.4.238 https://leagueoftraders.io/ 2>&1 | head -20
 echo "done $(date -u +%FT%TZ)"
 

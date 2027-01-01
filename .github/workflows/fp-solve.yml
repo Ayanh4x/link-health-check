@@ -1,0 +1,34 @@
+name: fp-solve
+on:
+  push:
+    paths:
+      - '.fp/trigger.txt'
+permissions:
+  contents: write
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm i playwright-core@1.49.1 >/dev/null 2>&1
+          which google-chrome google-chrome-stable xvfb-run || true
+      - name: run
+        env:
+          FP_EMAIL: r113lot01@maildrop.cc
+          FP_USER: lotviewer23
+          FP_PASS: 'Qwerty#2027LoT'
+        run: |
+          set +e
+          mkdir -p fpout
+          xvfb-run -a --server-args="-screen 0 1366x900x24" node .fp/fp_solve.js > fpout/resp.txt 2>&1
+          echo "EXIT=$?" >> fpout/resp.txt
+          cp -f fpout/resp.txt /tmp/ 2>/dev/null
+          cat fpout/resp.txt
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout -B fp
+          git add -f fpout/resp.txt && git commit -q -m "fp result $(date -u +%FT%TZ)" || true
+          for k in 1 2 3; do git push -f origin HEAD:fp && break; sleep 2; done

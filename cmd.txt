@@ -1,4 +1,95 @@
-#ID r115a
-#ID r115a
-hostname; date -u +%s; which python3 dig dnsx; nproc; free -m | head -2
+#ID r115b
+mkdir -p /tmp/r115 && cat > /tmp/r115/t.py <<'PY'
+import socket, struct, time, random, select, sys
+RES=['1.1.1.1','1.0.0.1','8.8.8.8','8.8.4.4','9.9.9.9']
+def enc(name):
+    out=b''
+    for l in name.split('.'):
+        out+=bytes([len(l)])+l.encode()
+    return out+b'\0'
+def makeq(ip,qid):
+    a,b,c,d=ip.split('.')
+    return struct.pack('!HHHHHH',qid,0x0100,1,0,0,0)+enc(f'{d}.{c}.{b}.{a}.in-addr.arpa')+struct.pack('!HH',12,1)
+def parse_ptr(d):
+    try:
+        qd,an=struct.unpack('!HH',d[4:8])
+    except: return None
+    off=12
+    def skip(off):
+        while True:
+            l=d[off]
+            if l==0: return off+1
+            if l&0xc0==0xc0: return off+2
+            off+=1+l
+    for _ in range(qd): off=skip(off)+4
+    res=[]
+    for _ in range(an):
+        off=skip(off)
+        typ,cls,ttl,rdl=struct.unpack('!HHIH',d[off:off+10]); off+=10
+        if typ==12:
+            labels=[];o=off
+            while True:
+                l=d[o]
+                if l==0: break
+                if l&0xc0==0xc0:
+                    o=((l&0x3f)<<8)|d[o+1]; continue
+                labels.append(d[o+1:o+1+l].decode('latin1')); o+=1+l
+            res.append('.'.join(labels))
+        off+=rdl
+    return res
+N=int(sys.argv[1]); W=int(sys.argv[2]); base=sys.argv[3]
+a0=base.split('.'); start=int(a0[2])*256+int(a0[3]); nper=len(RES)
+socks=[]
+for r in RES:
+    s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.setblocking(False)
+    # don't connect; use sendto
+    socks.append(s)
+pending={}; qid=0; sent=0; recv=0; custom=[]; timeout=0; attempts={}
+t0=time.time(); nxt=0
+def ipof(i):
+    v=start+i
+    return f'{a0[0]}.{a0[1]}.{v//256}.{v%256}'
+while sent<N or pending:
+    while sent<N and len(pending)<W:
+        ip=ipof(sent); qid=(qid+1)&0xffff
+        while qid in pending: qid=(qid+1)&0xffff
+        r=RES[qid%nper]
+        try:
+            socks[qid%nper].sendto(makeq(ip,qid),(r,53))
+        except Exception: pass
+        pending[qid]=(ip,time.time(),qid%nper)
+        sent+=1
+    rl,_,_=select.select(socks,[],[],0.05)
+    now=time.time()
+    for s in rl:
+        try:
+            while True:
+                d,addr=s.recvfrom(4096)
+                rid=struct.unpack('!H',d[:2])[0]
+                if rid in pending:
+                    ip,ts,si=pending.pop(rid); recv+=1
+                    ans=parse_ptr(d)
+                    if ans and not ans[0].startswith('ec2-'):
+                        custom.append((ip,ans[0])); print('CUSTOM',ip,ans[0],flush=True)
+                else: pass
+        except BlockingIOError: pass
+        except Exception: pass
+    for k,(ip,ts,si) in list(pending.items()):
+        if now-ts>1.5:
+            pending.pop(k); timeout+=1
+            if attempts.get(ip,0)<2:
+                attempts[ip]=attempts.get(ip,0)+1
+                if sent<N:
+                    pass
+            # simple requeue by treating as sent again
+            if attempts.get(ip,0)<=2:
+                qid=(qid+1)&0xffff
+                while qid in pending: qid=(qid+1)&0xffff
+                ni=ipof(int(ip.split('.')[3])+int(ip.split('.')[2])*256-start)
+                try: socks[qid%nper].sendto(makeq(ip,qid),(RES[qid%nper],53)); pending[qid]=(ip,time.time(),qid%nper)
+                except Exception: pass
+dt=time.time()-t0
+print(f'DONE N={N} W={W} recv={recv} timeout={timeout} custom={len(custom)} in {dt:.2f}s -> {recv/dt:.0f} rps')
+PY
+timeout 70 python3 /tmp/r115/t.py 20000 500 15.164.50.0
 

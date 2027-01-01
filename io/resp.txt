@@ -1,29 +1,15 @@
-#ID r107c10
-host ip-10-0-138-164 egress 3.42.157.54 t=2027-01-01T11:10:37Z
---- 35.75.48.133 noauth
-HTTP/1.1 407 Proxy Authentication Required
-Proxy-Authenticate: Basic realm=csi
-Proxy-Connection: close
-Date: Fri, 01 Jan 2027 11:10:37 GMT
---- 35.75.48.133 conntest
-code=407
---- 52.199.53.27 noauth
-HTTP/1.1 407 Proxy Authentication Required
-Proxy-Authenticate: Basic realm=csi
-Proxy-Connection: close
-Date: Fri, 01 Jan 2027 11:10:37 GMT
---- 52.199.53.27 conntest
-code=407
---- 54.248.35.203 noauth
-HTTP/1.1 407 Proxy Authentication Required
-Proxy-Authenticate: Basic realm=csi
-Proxy-Connection: close
-Date: Fri, 01 Jan 2027 11:10:38 GMT
---- 54.248.35.203 conntest
-code=407
---- imds via 35.75.48.133
-HTTP/1.1 407 Proxy Authentication Required
-Proxy-Authenticate: Basic realm=csi
-Proxy-Connection: close
-Date: Fri, 01 Jan 2027 11:10:38 GMT
---- env proxy vars
+#ID r113a
+egress 3.42.157.54 t=2027-01-01T14:23:47Z
+/usr/bin/google-chrome
+/usr/bin/google-chrome-stable
+/usr/bin/chromium
+/usr/bin/Xvfb
+/usr/bin/xvfb-run
+/usr/local/bin/node
+/usr/local/bin/npm
+Google Chrome 159.0.8154.58 
+v24.24.0
+2647 bash scripts/run.sh
+2669 python3 scripts/wgget.py poll 330
+2675 python3 /tmp/r71win.py
+42127 timeout 25s bash -c  echo "egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)" which google-chrome google-chrome-stable chromium Xvfb xvfb-run node npm 2>&1 google-chrome --version 2>&1 | head -1 node -v pgrep -af "win.py|wgget.py|run.sh" | head -4 

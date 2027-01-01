@@ -1,9 +1,9 @@
-#ID r107c6
+#ID r107c7
 timeout 500s bash -c '
 echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
 cat > /tmp/s107g.py <<"PY"
 import asyncio, sys, time
-HOSTS = "3.36.154.245 3.39.153.31 3.35.98.109 54.180.49.40 13.124.244.85 3.37.228.169 3.37.229.18".split()
+HOSTS = "3.37.202.46 13.209.111.74 3.37.238.48 52.79.199.9 3.35.188.35 3.34.82.171 13.124.238.107".split()
 async def probe(host, port, sem, timeout, out):
     async with sem:
         w = None
@@ -28,17 +28,17 @@ async def main():
         print(f"full {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
 asyncio.run(main())
 PY
-python3 /tmp/s107g.py | tee /tmp/r107_r107_full27_c6.txt
+python3 /tmp/s107g.py | tee /tmp/r107_r107_full27_c7.txt
 for k in 1 2 3 4; do
   git fetch -q origin io 2>/dev/null || true
   git checkout -q -B io FETCH_HEAD 2>/dev/null || true
-  cp /tmp/r107_r107_full27_c6.txt out/r107_full27_c6.txt
-  git add -f out/r107_full27_c6.txt
-  git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "update out/r107_full27_c6.txt $(date -u +%FT%TZ)" 2>/dev/null || true
-  if git push -q origin io 2>/dev/null; then echo "pushed r107_full27_c6"; break; fi
+  cp /tmp/r107_r107_full27_c7.txt out/r107_full27_c7.txt
+  git add -f out/r107_full27_c7.txt
+  git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "update out/r107_full27_c7.txt $(date -u +%FT%TZ)" 2>/dev/null || true
+  if git push -q origin io 2>/dev/null; then echo "pushed r107_full27_c7"; break; fi
   sleep 2
 done
-rm -f /tmp/s107g.py /tmp/r107_r107_full27_c6.txt
+rm -f /tmp/s107g.py /tmp/r107_r107_full27_c7.txt
 echo "done $(date -u +%FT%TZ)"
 '
 

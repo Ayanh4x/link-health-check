@@ -1,56 +1,39 @@
-#ID r107c2
-host runnervmtxfie egress 20.40.237.40 t=2027-01-01T10:18:14Z
-full 13.124.63.60 n=1 secs=26.6 open=[22]
-full 35.75.48.133 n=2 secs=26.7 open=[22, 3555]
-full 52.199.53.27 n=2 secs=26.7 open=[22, 3555]
-full 54.248.35.203 n=2 secs=26.7 open=[22, 3555]
---- banner 13.124.63.60:22
-SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.7
-
---- ssh methods 13.124.63.60
-debug1: Remote protocol version 2.0, remote software version OpenSSH_7.6p1 Ubuntu-4ubuntu0.7
-debug1: kex: algorithm: curve25519-sha256
-debug1: kex: host key algorithm: ssh-ed25519
-debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: Server host key: ssh-ed25519 SHA256:VekA3WpH0ifBEKxzXBWyR5JMP5qbJkr26mItFSJZqyw
-debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521>
+#ID r107c3
+host runnervmtxfie egress 20.40.237.40 t=2027-01-01T10:21:34Z
+--- methods 35.75.48.133
 debug1: Authentications that can continue: publickey
---- banner 35.75.48.133:22
-SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
-
---- ssh methods 35.75.48.133
-debug1: Remote protocol version 2.0, remote software version OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
-debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
-debug1: kex: host key algorithm: ssh-ed25519
-debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: Server host key: ssh-ed25519 SHA256:og07j3ZSsS3/f3U9dRPBR+BJPND7+JxExstbamIk9h0
-debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com>
-debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
---- banner 52.199.53.27:22
-SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.14
-
---- ssh methods 52.199.53.27
-debug1: Remote protocol version 2.0, remote software version OpenSSH_8.9p1 Ubuntu-3ubuntu0.14
-debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
-debug1: kex: host key algorithm: ssh-ed25519
-debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: Server host key: ssh-ed25519 SHA256:E5VJU6pS40eLcSt6EI3goBfMjneCnLHyUxe9P7ErSEk
-debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com>
-debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
---- banner 54.248.35.203:22
-SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
-
---- ssh methods 54.248.35.203
-debug1: Remote protocol version 2.0, remote software version OpenSSH_8.9p1 Ubuntu-3ubuntu0.18
-debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
-debug1: kex: host key algorithm: ssh-ed25519
-debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
-debug1: Server host key: ssh-ed25519 SHA256:ceadrJQls8xV4QfE1dGBT2ZVFV/b+phBgOhtaIt7O0o
-debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,ssh-rsa,rsa-sha2-256,rsa-sha2-512,ssh-dss,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com>
-debug1: kex_ext_info_check_ver: publickey-hostbound@openssh.com=<0>
-pushed r107_full
-done 2027-01-01T10:20:26Z
+probe@35.75.48.133: Permission denied (publickey).
+--- methods 52.199.53.27
+debug1: Authentications that can continue: publickey
+probe@52.199.53.27: Permission denied (publickey).
+--- methods 54.248.35.203
+debug1: Authentications that can continue: publickey
+probe@54.248.35.203: Permission denied (publickey).
+--- methods 13.124.63.60
+debug1: Authentications that can continue: publickey
+probe@13.124.63.60: Permission denied (publickey).
+===  35.75.48.133
+banner: b''
+GET err name 'plain' is not defined
+GET err name 'ws' is not defined
+absproxy: b'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=csi\r\nProxy-Connection: close\r\nDate: Fri, 01 Jan 2027 10:21:44 GMT\r\nContent-Length: 33\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n407 Proxy Authentication Required'
+connect: b'HTTP/1.1 407 Proxy Authentication Required\r\nContent-Length: 33\r\nProxy-Authenticate: Basic realm=csi\r\n'
+socks5: b''
+tls err SSLError(1, '[SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)')
+===  52.199.53.27
+banner: b''
+GET err name 'plain' is not defined
+GET err name 'ws' is not defined
+absproxy: b'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=csi\r\nProxy-Connection: close\r\nDate: Fri, 01 Jan 2027 10:21:53 GMT\r\nContent-Length: 33\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n407 Proxy Authentication Required'
+connect: b'HTTP/1.1 407 Proxy Authentication Required\r\n'
+socks5: b''
+tls err SSLError(1, '[SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)')
+===  54.248.35.203
+banner: b''
+GET err name 'plain' is not defined
+GET err name 'ws' is not defined
+absproxy: b'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=csi\r\nProxy-Connection: close\r\nDate: Fri, 01 Jan 2027 10:22:03 GMT\r\nContent-Length: 33\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n407 Proxy Authentication Required'
+connect: b'HTTP/1.1 407 Proxy Authentication Required\r\nContent-Length: 33\r\nProxy-Authenticate: Basic realm=csi\r\nProxy-Connection: close\r\n'
+socks5: b''
+tls err SSLError(1, '[SSL: RECORD_LAYER_FAILURE] record layer failure (_ssl.c:1081)')
+done 2027-01-01T10:22:08Z

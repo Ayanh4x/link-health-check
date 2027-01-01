@@ -1,0 +1,21 @@
+2027-01-01T20:32:27Z.829 TAG r117s1 host runnervmtxfie start 2027-01-01T20:32:27Z.828 py 3.14.4
+2027-01-01T20:32:27Z.942 egress 128.85.198.154
+2027-01-01T20:32:28Z.015 dns vpn.leagueoftraders.io 43.155.199.232
+2027-01-01T20:32:28Z.551 precheck GET / 502 0.536 300
+2027-01-01T20:32:58Z.528 BASELINE base1 conc 1000 to 0.45 elapsed 29.98 open [22, 80, 443] refused 0 timeout 65532 other 0 {}
+2027-01-01T20:33:53Z.135 BASELINE base2 conc 800 to 0.65 elapsed 53.61 open [22, 80, 443] refused 0 timeout 65532 other 0 {}
+2027-01-01T20:35:43Z.256 HOT_VERIFY {"22": 3, "80": 3, "443": 3, "3000": 0, "3306": 0, "4222": 0, "5000": 0, "51820": 0, "51821": 0, "51822": 0, "5432": 0, "6379": 0, "6443": 0, "8000": 0, "8080": 0, "8200": 0, "8443": 0, "8500": 0, "9000": 0, "9090": 0, "9100": 0, "10250": 0, "2375": 0, "2376": 0, "2019": 0, "2379": 0}
+2027-01-01T20:35:45Z.391 CALIB first 200 at 2027-01-01T20:35:45Z.391 req_start 2027-01-01T20:35:44Z.757 dt 0.634 reqs 2
+2027-01-01T20:35:47Z.184 CALIB window1 end 2027-01-01T20:35:47Z.184 life_from_first200 1.79
+2027-01-01T20:36:49Z.877 WIN 1 slice 0 1 - 5958 det 2027-01-01T20:36:47Z.259 life 1.72 A open [22, 80] ref 0 to 5956 el 0.98 || B open [22, 80, 443] ref 0 to 5955 el 1.64
+2027-01-01T20:37:52Z.445 WIN 2 slice 1 5959 - 11916 det 2027-01-01T20:37:49Z.806 life 1.81 A open [] ref 0 to 5958 el 1.0 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:38:54Z.442 WIN 3 slice 2 11917 - 17874 det 2027-01-01T20:38:51Z.819 life 1.82 A open [] ref 0 to 5958 el 0.98 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:39:56Z.778 WIN 4 slice 3 17875 - 23832 det 2027-01-01T20:39:54Z.149 life 1.81 A open [] ref 0 to 5958 el 0.98 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:40:59Z.370 WIN 5 slice 4 23833 - 29790 det 2027-01-01T20:40:56Z.734 life 1.72 A open [] ref 0 to 5958 el 1.0 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:42:01Z.349 WIN 6 slice 5 29791 - 35748 det 2027-01-01T20:41:58Z.717 life 1.82 A open [] ref 0 to 5958 el 0.99 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:43:03Z.670 WIN 7 slice 6 35749 - 41706 det 2027-01-01T20:43:01Z.050 life 1.68 A open [] ref 0 to 5958 el 0.98 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:44:06Z.043 WIN 8 slice 7 41707 - 47664 det 2027-01-01T20:44:03Z.407 life 1.65 A open [] ref 0 to 5958 el 1.0 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:45:08Z.425 WIN 9 slice 8 47665 - 53622 det 2027-01-01T20:45:05Z.797 life 1.65 A open [] ref 0 to 5958 el 0.98 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:46:10Z.829 WIN 10 slice 9 53623 - 59580 det 2027-01-01T20:46:08Z.206 life 1.67 A open [] ref 0 to 5958 el 0.98 || B open [] ref 0 to 5958 el 1.64
+2027-01-01T20:47:12Z.855 WIN 11 slice 10 59581 - 65535 det 2027-01-01T20:47:10Z.227 life 1.78 A open [] ref 0 to 5955 el 0.99 || B open [] ref 0 to 5955 el 1.64
+2027-01-01T20:47:12Z.855 ALLDONE covered 11 / 11 elapsed 885.0

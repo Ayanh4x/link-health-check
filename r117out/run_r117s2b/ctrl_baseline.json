@@ -1,0 +1,1 @@
+[{"port": 22, "r": {"ok": true, "dt_ms": 122.0}}, {"port": 80, "r": {"ok": true, "dt_ms": 121.7}}, {"port": 443, "r": {"ok": true, "dt_ms": 125.4}}, {"port": 22, "r": {"ok": true, "dt_ms": 125.0}}, {"port": 443, "r": {"ok": true, "dt_ms": 127.7}}, {"port": 80, "r": {"ok": true, "dt_ms": 125.1}}]

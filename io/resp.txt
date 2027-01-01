@@ -1,8 +1,33 @@
-#ID r115a
-runnervmtxfie
-1798824899
-/usr/bin/python3
-/usr/bin/dig
-4
-               total        used        free      shared  buff/cache   available
-Mem:           15983         917       13401          47        2016       15065
+#ID r115b
+CUSTOM 15.164.53.52 mail.andamiro.com
+CUSTOM 15.164.57.7 ums5.koreanair.com
+CUSTOM 15.164.58.136 mx.rewview.co.kr
+CUSTOM 15.164.59.255 outbound-02.jnsol.co.kr
+CUSTOM 15.164.61.43 mail196.stibee.com
+CUSTOM 15.164.60.32 mailserver.coupang.com
+CUSTOM 15.164.60.193 mrelay2.lgcns.com
+CUSTOM 15.164.63.42 smtp-0336c9687e364f143.core1.sfdc-5vdu9h.mta.salesforce.com
+CUSTOM 15.164.67.108 out2.wrksmail.net
+CUSTOM 15.164.69.116 medmail.koreanaeir.com
+CUSTOM 15.164.70.217 smtp-ap-northeast-2b.appiancloud.com
+CUSTOM 15.164.69.238 mscreen1.hausyspartner.com
+CUSTOM 15.164.78.216 mscreen2.lxhausys.com
+CUSTOM 15.164.81.159 amail4.ecounterp.com
+CUSTOM 15.164.83.49 smtp.sgsautogroup.com
+CUSTOM 15.164.83.159 acloud.andamiro.com
+CUSTOM 15.164.87.175 smail.moa21.co.kr
+CUSTOM 15.164.86.20 massive-03.netpion.inpk.in
+CUSTOM 15.164.86.156 mail.atomy.kr
+CUSTOM 15.164.91.234 smtp-03b40a7894d7c6c47.core1.sfdc-5vdu9h.mta.salesforce.com
+CUSTOM 15.164.92.153 sniper.lxintl.co.kr
+CUSTOM 15.164.105.223 mail69.stibee.com
+CUSTOM 15.164.106.171 mail4.kurly.com
+CUSTOM 15.164.110.203 mail221.stibee.com
+CUSTOM 15.164.115.232 mail238.stibee.com
+CUSTOM 15.164.105.119 airviewer1.vas.nextarsaas.com
+CUSTOM 15.164.119.212 hernhis.com
+CUSTOM 15.164.124.97 mail1.kurlycorp.com
+CUSTOM 15.164.125.208 smtp.webinaro.co.kr
+CUSTOM 15.164.125.135 smtpaws.hubedu.net
+CUSTOM 15.164.120.34 cgomail.koreanair.com
+DONE N=20000 W=500 recv=20000 timeout=2467 custom=31 in 13.66s -> 1464 rps

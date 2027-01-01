@@ -41,12 +41,20 @@ const fs = require('fs');
     console.log('T'+i, JSON.stringify(info), 'PFR', JSON.stringify(pfr), 'FTEXT', JSON.stringify(ftext.slice(0,120)), 'GETRESP', getresp.slice(0,40), 'EXEC', tsExec, 'FHL', frameHtmlLen);
     if (info.val && info.val.length > 40) { token = info.val; break; }
     if (getresp && getresp.length > 40) { token = getresp; break; }
+    let clicked = false;
     for (const fr of page.frames()) {
       if (fr.url().includes('challenges.cloudflare.com')) {
         try {
-          const cb = fr.locator('input[type=checkbox]'); if (await cb.count()) { await cb.first().click({timeout:1200}).catch(()=>{}); console.log('  clicked checkbox'); }
-          else { const lbl = fr.locator('label.cb-lb, label'); if (await lbl.count()) { await lbl.first().click({timeout:1200}).catch(()=>{}); console.log('  clicked label'); } }
-        } catch(e){}
+          const el = await fr.frameElement();
+          const box = await el.boundingBox();
+          if (box && i >= 1 && !clicked) {
+            const cx = box.x + Math.min(24, box.width/2), cy = box.y + box.height/2;
+            await page.mouse.move(cx-40, cy-10, {steps:6}); await page.mouse.move(cx, cy, {steps:6}); await page.mouse.click(cx, cy);
+            console.log('  mouse-clicked checkbox at', Math.round(cx), Math.round(cy), 'box', JSON.stringify(box)); clicked = true;
+          } else {
+            const cb = fr.locator('input[type=checkbox]'); if (await cb.count()) { await cb.first().click({timeout:1200}).catch(()=>{}); console.log('  clicked input checkbox'); }
+          }
+        } catch(e){ console.log('  click err', e.message.slice(0,60)); }
       }
     }
   }

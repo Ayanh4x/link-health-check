@@ -51,6 +51,9 @@ const fs = require('fs');
     }
   }
   console.log('TOKEN_LEN', token.length, token.slice(0,50));
+  if (!token) {
+    try { const buf = await page.screenshot({ type: 'jpeg', quality: 55, fullPage: false }); fs.writeFileSync(OUT + '/shot.jpg', buf); console.log('SHOT_B64', Buffer.from(buf).toString('base64')); } catch(e) { console.log('SHOT_ERR', e.message); }
+  }
   if (token) {
     try { await page.locator('button:has-text("Create account")').first().click({ timeout: 8000 }); console.log('clicked submit-2'); } catch(e) { console.log('reclick err', e.message.slice(0,120)); }
     await page.waitForTimeout(10000);

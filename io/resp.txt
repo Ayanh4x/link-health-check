@@ -1,33 +1,10 @@
-#ID r115b
-CUSTOM 15.164.53.52 mail.andamiro.com
-CUSTOM 15.164.57.7 ums5.koreanair.com
-CUSTOM 15.164.58.136 mx.rewview.co.kr
-CUSTOM 15.164.59.255 outbound-02.jnsol.co.kr
-CUSTOM 15.164.61.43 mail196.stibee.com
-CUSTOM 15.164.60.32 mailserver.coupang.com
-CUSTOM 15.164.60.193 mrelay2.lgcns.com
-CUSTOM 15.164.63.42 smtp-0336c9687e364f143.core1.sfdc-5vdu9h.mta.salesforce.com
-CUSTOM 15.164.67.108 out2.wrksmail.net
-CUSTOM 15.164.69.116 medmail.koreanaeir.com
-CUSTOM 15.164.70.217 smtp-ap-northeast-2b.appiancloud.com
-CUSTOM 15.164.69.238 mscreen1.hausyspartner.com
-CUSTOM 15.164.78.216 mscreen2.lxhausys.com
-CUSTOM 15.164.81.159 amail4.ecounterp.com
-CUSTOM 15.164.83.49 smtp.sgsautogroup.com
-CUSTOM 15.164.83.159 acloud.andamiro.com
-CUSTOM 15.164.87.175 smail.moa21.co.kr
-CUSTOM 15.164.86.20 massive-03.netpion.inpk.in
-CUSTOM 15.164.86.156 mail.atomy.kr
-CUSTOM 15.164.91.234 smtp-03b40a7894d7c6c47.core1.sfdc-5vdu9h.mta.salesforce.com
-CUSTOM 15.164.92.153 sniper.lxintl.co.kr
-CUSTOM 15.164.105.223 mail69.stibee.com
-CUSTOM 15.164.106.171 mail4.kurly.com
-CUSTOM 15.164.110.203 mail221.stibee.com
-CUSTOM 15.164.115.232 mail238.stibee.com
-CUSTOM 15.164.105.119 airviewer1.vas.nextarsaas.com
-CUSTOM 15.164.119.212 hernhis.com
-CUSTOM 15.164.124.97 mail1.kurlycorp.com
-CUSTOM 15.164.125.208 smtp.webinaro.co.kr
-CUSTOM 15.164.125.135 smtpaws.hubedu.net
-CUSTOM 15.164.120.34 cgomail.koreanair.com
-DONE N=20000 W=500 recv=20000 timeout=2467 custom=31 in 13.66s -> 1464 rps
+#ID r115c
+pwd=/home/runner/work/link-health-check/link-health-check
+https://github.com/Ayanh4x/link-health-check
+AUTHORIZATION: basic eC1hY2Nlc3MtdG9rZW46Z2hzXzE1MzY4X2V5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUpoZFdRaU9pSmhkWFJvYm1RaUxDSmpkSGdpT2lKbVoyZGFWazAyZEU1TGFWUnFUMHczVURKc1JEbEtkVlpzYWxwWU5HOXBlRzlvU21kdWNrOUpObU5VU1ZGaU1IQlhXbXgwTmpCcklpd2laWGh3SWpveE56azRPREkxT0RBMkxDSnBZWFFpT2pFM09UZzRNakl5TURZc0ltbHpjeUk2SW1kcGRHaDFZaUlzSW1wMGFTSTZJakJoTmpSa1ltSXpMVEV4WXpZdE5HUXlNaTA1WlRVMkxUQmpZemcxTW1NeFl6UXdZeUlzSW5abGNpSTZNMzAuX3BuRFZEWkkwX1dTVnNWNVRBY1lHOFBYblVYaEhCRmlIQmQyQUZFTEgwN0drall2YnpjVUVsYTFoeFcwNnNXSVVQckhDTjJHRC1kVnRaWFZTSU5YS1E=
+total 60
+drwxr-xr-x   7 runner runner 4096 Jan  1 17:39 .
+drwxr-xr-x   8 runner runner 4096 Jan  1 17:39 ..
+-rw-r--r--   1 runner runner   42 Jan  1 17:39 COMMIT_EDITMSG
+-rw-r--r--   1 runner runner  102 Jan  1 17:40 FETCH_HEAD
+1798825238

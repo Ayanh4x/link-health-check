@@ -1,3 +1,54 @@
-#ID kping1798793712
-1798793818
-runnervmtxfie
+#ID r71r13a
+TS 2027-01-01T09:39:41Z HOST runnervmtxfie
+   2902       42:45 bash scripts/run.sh
+   2924       42:45 python3 scripts/wgget.py poll 330
+   2930       42:45 python3 /tmp/r71win.py
+  11268       00:00 timeout 40s bash -c  echo TS $(date -u +%FT%TZ) HOST $(hostname) ps -eo pid,etime,args | grep -E "[r]un\.sh|[w]gget\.py poll|[r]71win"  echo "--- out ls"; ls -la out/ 2>/dev/null | head -20 echo "--- win log tail"; tail -c 1500 out/r71win.log 2>/dev/null echo "--- list200 counts"; grep -c "list=200" out/r71win.log out/run.log out/poll.log 2>/dev/null echo "--- poll tail"; tail -3 out/poll.log 2>/dev/null 
+  11269       00:00 bash -c  echo TS $(date -u +%FT%TZ) HOST $(hostname) ps -eo pid,etime,args | grep -E "[r]un\.sh|[w]gget\.py poll|[r]71win"  echo "--- out ls"; ls -la out/ 2>/dev/null | head -20 echo "--- win log tail"; tail -c 1500 out/r71win.log 2>/dev/null echo "--- list200 counts"; grep -c "list=200" out/r71win.log out/run.log out/poll.log 2>/dev/null echo "--- poll tail"; tail -3 out/poll.log 2>/dev/null 
+--- out ls
+total 32
+drwxr-xr-x 2 runner runner 4096 Jan  1 08:56 .
+drwxr-xr-x 8 runner runner 4096 Jan  1 08:56 ..
+-rw-r--r-- 1 runner runner 1283 Jan  1 08:56 env.txt
+-rw-r--r-- 1 runner runner 3035 Jan  1 09:39 poll.log
+-rw-r--r-- 1 runner runner 5146 Jan  1 09:38 r71win.log
+-rw-r--r-- 1 runner runner  452 Jan  1 09:39 run.log
+-rw-r--r-- 1 runner runner  161 Jan  1 08:56 udp_check.txt
+--- win log tail
+01-01T09:23:16Z slash 200 28902 (was 502)
+2027-01-01T09:23:17Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:23:19Z slash 502 568 (was 200)
+2027-01-01T09:24:19Z slash 200 28902 (was 502)
+2027-01-01T09:24:20Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:24:21Z slash 502 568 (was 200)
+2027-01-01T09:25:21Z slash 200 28902 (was 502)
+2027-01-01T09:25:22Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:25:23Z slash 502 568 (was 200)
+2027-01-01T09:26:23Z slash 200 28902 (was 502)
+2027-01-01T09:26:24Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:26:26Z slash 502 568 (was 200)
+2027-01-01T09:27:26Z slash 200 28902 (was 502)
+2027-01-01T09:27:27Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:27:28Z slash 502 568 (was 200)
+2027-01-01T09:29:30Z slash 200 28902 (was 502)
+2027-01-01T09:29:31Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:29:33Z slash 502 568 (was 200)
+2027-01-01T09:30:10Z alive n=800 hits=28
+2027-01-01T09:30:33Z slash 200 28902 (was 502)
+2027-01-01T09:30:33Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:30:35Z slash 502 568 (was 200)
+2027-01-01T09:33:39Z slash 200 28902 (was 502)
+2027-01-01T09:33:40Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:33:42Z slash 502 568 (was 200)
+2027-01-01T09:34:42Z slash 200 28902 (was 502)
+2027-01-01T09:34:43Z HIT slash=200 session=502(568) list=502(568)
+2027-01-01T09:34:44Z slash 502 568 (was 200)
+2027-01-01T09:38:28Z alive n=1000 hits=31
+--- list200 counts
+out/r71win.log:0
+out/run.log:0
+out/poll.log:0
+--- poll tail
+2027-01-01T09:38:19Z list 502 568
+2027-01-01T09:38:51Z list 502 568
+2027-01-01T09:39:22Z list 502 568

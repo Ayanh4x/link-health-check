@@ -1,2 +1,10 @@
-#ID kping1798793712
-date -u +%s; hostname
+#ID r71r13a
+timeout 40s bash -c '
+echo TS $(date -u +%FT%TZ) HOST $(hostname)
+ps -eo pid,etime,args | grep -E "[r]un\.sh|[w]gget\.py poll|[r]71win" 
+echo "--- out ls"; ls -la out/ 2>/dev/null | head -20
+echo "--- win log tail"; tail -c 1500 out/r71win.log 2>/dev/null
+echo "--- list200 counts"; grep -c "list=200" out/r71win.log out/run.log out/poll.log 2>/dev/null
+echo "--- poll tail"; tail -3 out/poll.log 2>/dev/null
+'
+

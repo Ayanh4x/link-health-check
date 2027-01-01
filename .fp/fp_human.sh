@@ -16,7 +16,7 @@ WID=$(xdotool search --onlyvisible --name "FaucetPay" 2>/dev/null | head -1)
 echo "WID=$WID"
 [ -n "$WID" ] && xdotool windowsize "$WID" 1366 900 && xdotool windowmove "$WID" 0 0 && xdotool windowactivate "$WID"
 sleep 3
-python3 /tmp/fp_human2.py
+python3 .fp/fp_human2.py
 RC=$?
 echo "DRIVER_RC=$RC"
 sleep 1

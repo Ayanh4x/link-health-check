@@ -25,6 +25,11 @@ if [ "${FP_WARP:-0}" = "1" ]; then
   echo "WARP_LOG_TAIL=$(tail -c 300 /tmp/wp.log 2>/dev/null | tr '\n' ' ')"
   case "$WIP" in *.*.*.*) PROXY_ARG="--proxy-server=socks5://127.0.0.1:8086";; esac
 fi
+if [ -z "$PROXY_ARG" ]; then
+  TZIP=$(curl -s -m 12 https://ipinfo.io/json | python3 -c "import sys,json; print(json.load(sys.stdin).get('timezone',''))" 2>/dev/null)
+  if [ -n "$TZIP" ]; then export TZ="$TZIP"; fi
+  echo "TZ_SET=$TZ IPINFO=$(curl -s -m 12 https://ipinfo.io/json | tr '\n' ' ' | head -c 300)"
+fi
 echo "PROXY_ARG=$PROXY_ARG"
 google-chrome --no-sandbox --disable-gpu --no-first-run --no-default-browser-check --disable-blink-features=AutomationControlled $PROXY_ARG --user-data-dir=/tmp/chromeprof --app="https://faucetpay.io/signup" --window-size=1366,900 --window-position=0,0 >/tmp/chrome.log 2>&1 &
 sleep 12

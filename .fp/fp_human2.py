@@ -202,11 +202,14 @@ def detect_accept(img):
         if b > 140 and b - r > 55 and 85 < gc < 170: left = x; break
     return dict(top=top, bot=bot, cy=cy, left=left)
 
-def hclick(xd, x, y):
-    sx = x + random.randint(-70, -30); sy = y + random.randint(8, 26)
-    for i in range(1, 10):
-        xd.move(sx + (x - sx) * i / 9.0, sy + (y - sy) * i / 9.0); time.sleep(0.018)
-    time.sleep(random.uniform(0.12, 0.22))
+def hclick(xd, x, y, nsteps=14, step=(0.02, 0.045), dwell=(0.15, 0.35)):
+    sx = x + random.randint(-90, -40); sy = y + random.randint(12, 40)
+    for i in range(1, nsteps + 1):
+        f = i / float(nsteps)
+        xd.move(sx + (x - sx) * f + random.uniform(-1.5, 1.5), sy + (y - sy) * f + random.uniform(-1.5, 1.5))
+        time.sleep(random.uniform(*step))
+    time.sleep(random.uniform(*dwell))
+    xd.move(x + random.randint(-1, 1), y + random.randint(-1, 1)); time.sleep(0.06)
     xd.click(x + random.randint(-1, 1), y + random.randint(-1, 1))
 
 def find_inputs_wait(xd, want=3, timeout=70):
@@ -292,8 +295,10 @@ def attempt_signup(xd, attempt):
         elif st == 'checkbox':
             widget_seen = True
             if not clicked:
-                log('click checkbox', w['left'] + 20, w['top'] + 31, 't=%.1f' % el)
-                hclick(xd, w['left'] + 20, w['top'] + 31); clicked = True; last_click = time.time()
+                time.sleep(random.uniform(1.2, 2.6))
+                wb = detect_widget(grab()) or w
+                log('click checkbox', wb['left'] + 20, wb['top'] + 31, 't=%.1f' % el)
+                hclick(xd, wb['left'] + 20, wb['top'] + 31); clicked = True; last_click = time.time()
             elif time.time() - last_click > 12:
                 log('re-click checkbox t=%.1f' % el)
                 hclick(xd, w['left'] + 20, w['top'] + 31); last_click = time.time()

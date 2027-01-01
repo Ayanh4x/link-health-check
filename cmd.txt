@@ -1,2 +1,4 @@
-#ID kping1798822067
-date -u +%s; hostname
+#ID r115a
+#ID r115a
+hostname; date -u +%s; which python3 dig dnsx; nproc; free -m | head -2
+

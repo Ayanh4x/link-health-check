@@ -1,15 +1,44 @@
-#ID r107c5
-timeout 60s bash -c '
-echo "host $(hostname) t=$(date -u +%FT%TZ)"
-echo "--- run.log tail"
-tail -12 out/run.log 2>/dev/null
-echo "--- /tmp files"
-ls -la /tmp/r107_full27.txt /tmp/s107g.py out/r107_full27.txt 2>&1
-echo "--- content if any"
-cat /tmp/r107_full27.txt 2>/dev/null
-echo "--- io log"
-git log --oneline -6 origin/io 2>/dev/null || git log --oneline -6 2>/dev/null
-echo "--- r.out head"
-head -3 /tmp/r.out 2>/dev/null
+#ID r107c6
+timeout 500s bash -c '
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) t=$(date -u +%FT%TZ)"
+cat > /tmp/s107g.py <<"PY"
+import asyncio, sys, time
+HOSTS = "3.36.154.245 3.39.153.31 3.35.98.109 54.180.49.40 13.124.244.85 3.37.228.169 3.37.229.18".split()
+async def probe(host, port, sem, timeout, out):
+    async with sem:
+        w = None
+        try:
+            r, w = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
+            out.append(port)
+        except Exception:
+            pass
+        finally:
+            if w is not None:
+                try: w.close()
+                except Exception: pass
+async def scan(host, ports, conc, timeout):
+    sem = asyncio.Semaphore(conc)
+    out = []
+    t0 = time.time()
+    await asyncio.gather(*[probe(host, p, sem, timeout, out) for p in ports])
+    return sorted(out), time.time() - t0
+async def main():
+    for h in HOSTS:
+        op, el = await scan(h, list(range(1,65536)), 1000, 0.4)
+        print(f"full {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
+asyncio.run(main())
+PY
+python3 /tmp/s107g.py | tee /tmp/r107_r107_full27_c6.txt
+for k in 1 2 3 4; do
+  git fetch -q origin io 2>/dev/null || true
+  git checkout -q -B io FETCH_HEAD 2>/dev/null || true
+  cp /tmp/r107_r107_full27_c6.txt out/r107_full27_c6.txt
+  git add -f out/r107_full27_c6.txt
+  git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "update out/r107_full27_c6.txt $(date -u +%FT%TZ)" 2>/dev/null || true
+  if git push -q origin io 2>/dev/null; then echo "pushed r107_full27_c6"; break; fi
+  sleep 2
+done
+rm -f /tmp/s107g.py /tmp/r107_r107_full27_c6.txt
+echo "done $(date -u +%FT%TZ)"
 '
 

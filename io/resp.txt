@@ -1,7 +1,7 @@
-#ID r94c2
-host runnervmee2he egress 20.64.19.174 t=2027-01-01T00:37:53Z
-full 3.37.142.50 n=4 secs=10.4 open=[443, 4222, 7777, 8888]
-full 3.37.151.219 n=4 secs=10.5 open=[443, 4222, 7777, 8888]
-full 15.165.165.61 n=2 secs=10.4 open=[22, 80]
-full 15.165.150.104 n=3 secs=10.4 open=[22, 80, 443]
-done 2027-01-01T00:38:35Z
+#ID r94c3
+host runnervmee2he egress 20.64.19.174 t=2027-01-01T00:39:04Z
+full 15.164.4.238 n=2 secs=10.5 open=[443, 8111]
+full 89.233.104.96 n=3 secs=10.4 open=[22, 80, 443]
+full 52.78.136.235 n=1 secs=10.4 open=[80]
+full 3.37.19.18 n=1 secs=10.5 open=[80]
+done 2027-01-01T00:39:46Z

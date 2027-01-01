@@ -1,9 +1,42 @@
-#ID r71r11a
-echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) cwd=$(pwd) t=$(date -u +%FT%TZ)"
-ps -eo pid,etime,args | grep -E '[r]71win|[w]gget\.py|scripts/run' | head -8
-echo "--- out files"; ls -la out/ 2>/dev/null | head -20
-echo "--- poll tail"; tail -2 out/poll.log 2>/dev/null
-echo "== r71win.log tail"; tail -8 out/r71win.log 2>/dev/null
-echo "== list200 count"; grep -c 'list=200' out/r71win.log out/poll.log out/run.log 2>/dev/null
-echo "--- run.log tail"; tail -6 out/run.log 2>/dev/null
+#ID r94c1
+echo "host $(hostname) egress $(curl -s -m 8 https://api.ipify.org) ulimit $(ulimit -n) t=$(date -u +%FT%TZ)"
+cat > /tmp/s94.py <<'PY'
+import asyncio, sys, time
+
+HOT = sorted(set(list(range(1,1025)) + [1080,1111,1433,1521,2049,2181,2375,2376,2379,2380,3000,3001,3128,3306,3389,4000,4222,4369,4443,4505,4506,5000,5001,5432,5555,5601,5672,5900,5984,6000,6379,6443,7000,7070,7422,7474,7759,7946,8000,8001,8008,8080,8081,8088,8090,8161,8200,8222,8443,8500,8888,8983,9000,9001,9042,9090,9091,9092,9200,9300,9418,9443,9999,10000,10250,10255,10257,10259,11211,15672,27017,28017,30000,30983,50000,61616,31000,32767]))
+
+async def probe(host, port, sem, timeout, out):
+    async with sem:
+        w = None
+        try:
+            r, w = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
+            out.append(port)
+        except Exception:
+            pass
+        finally:
+            if w is not None:
+                try: w.close()
+                except Exception: pass
+
+async def scan(host, ports, conc, timeout):
+    sem = asyncio.Semaphore(conc)
+    out = []
+    t0 = time.time()
+    await asyncio.gather(*[probe(host, p, sem, timeout, out) for p in ports])
+    return sorted(out), time.time() - t0
+
+async def main():
+    mode, conc, timeout = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
+    hosts = sys.argv[4:]
+    for h in hosts:
+        ports = HOT if mode == 'hot' else range(1, 65536)
+        op, el = await scan(h, list(ports), conc, timeout)
+        print(f"{mode} {h} n={len(op)} secs={el:.1f} open={op}", flush=True)
+
+asyncio.run(main())
+PY
+python3 /tmp/s94.py hot 300 0.6 3.37.3.64 3.37.142.50 3.37.151.219 15.165.156.238 15.165.165.61 15.165.150.104 15.164.4.238 89.233.104.96 52.78.136.235 3.37.19.18 3.34.21.192 3.39.105.131 52.79.212.33 13.125.81.116 43.203.30.240
+python3 /tmp/s94.py full 2000 0.6 3.37.3.64
+python3 /tmp/s94.py full 2000 0.6 15.165.156.238
+echo "done $(date -u +%FT%TZ)"
 

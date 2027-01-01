@@ -1,31 +1,11 @@
-#ID r107c5
-host ip-10-0-138-164 t=2027-01-01T10:46:30Z
---- run.log tail
-104.20.23.154
-172.66.147.243
-== dig tcp @8.8.8.8
-104.20.23.154
-172.66.147.243
-== ntp udp pool.ntp.org:123
-NTP reply bytes 48
-[2027-01-01T10:37:36Z] poll started pid=2669
-[2027-01-01T10:37:36Z] win catcher started
-[2027-01-01T10:37:37Z] CMD kping1798799846
-[2027-01-01T10:37:38Z] RESP kping1798799846 bytes=27
-[2027-01-01T10:46:30Z] CMD r107c5
---- /tmp files
-ls: cannot access '/tmp/r107_full27.txt': No such file or directory
-ls: cannot access '/tmp/s107g.py': No such file or directory
-ls: cannot access 'out/r107_full27.txt': No such file or directory
---- content if any
---- io log
-c592252 cmd r107c5
-b79431b update io/status.txt 2027-01-01T10:45:41Z
-8cfe395 update io/status.txt 2027-01-01T10:44:41Z
-0adbfda update io/status.txt 2027-01-01T10:43:40Z
-2edc835 update io/status.txt 2027-01-01T10:42:40Z
-4310461 update io/status.txt 2027-01-01T10:41:39Z
---- r.out head
-host ip-10-0-138-164 t=2027-01-01T10:46:30Z
---- run.log tail
-104.20.23.154
+#ID r107c6
+host ip-10-0-138-164 egress 3.42.157.54 t=2027-01-01T10:47:36Z
+full 3.36.154.245 n=0 secs=26.6 open=[]
+full 3.39.153.31 n=0 secs=26.6 open=[]
+full 3.35.98.109 n=0 secs=26.7 open=[]
+full 54.180.49.40 n=0 secs=26.6 open=[]
+full 13.124.244.85 n=0 secs=26.6 open=[]
+full 3.37.228.169 n=0 secs=26.7 open=[]
+full 3.37.229.18 n=0 secs=26.7 open=[]
+pushed r107_full27_c6
+done 2027-01-01T10:50:44Z

@@ -1,10 +1,4 @@
-#ID r115c
-pwd=/home/runner/work/link-health-check/link-health-check
-https://github.com/Ayanh4x/link-health-check
-AUTHORIZATION: basic eC1hY2Nlc3MtdG9rZW46Z2hzXzE1MzY4X2V5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUpoZFdRaU9pSmhkWFJvYm1RaUxDSmpkSGdpT2lKbVoyZGFWazAyZEU1TGFWUnFUMHczVURKc1JEbEtkVlpzYWxwWU5HOXBlRzlvU21kdWNrOUpObU5VU1ZGaU1IQlhXbXgwTmpCcklpd2laWGh3SWpveE56azRPREkxT0RBMkxDSnBZWFFpT2pFM09UZzRNakl5TURZc0ltbHpjeUk2SW1kcGRHaDFZaUlzSW1wMGFTSTZJakJoTmpSa1ltSXpMVEV4WXpZdE5HUXlNaTA1WlRVMkxUQmpZemcxTW1NeFl6UXdZeUlzSW5abGNpSTZNMzAuX3BuRFZEWkkwX1dTVnNWNVRBY1lHOFBYblVYaEhCRmlIQmQyQUZFTEgwN0drall2YnpjVUVsYTFoeFcwNnNXSVVQckhDTjJHRC1kVnRaWFZTSU5YS1E=
-total 60
-drwxr-xr-x   7 runner runner 4096 Jan  1 17:39 .
-drwxr-xr-x   8 runner runner 4096 Jan  1 17:39 ..
--rw-r--r--   1 runner runner   42 Jan  1 17:39 COMMIT_EDITMSG
--rw-r--r--   1 runner runner  102 Jan  1 17:40 FETCH_HEAD
-1798825238
+#ID r115d
+14710 python3 /tmp/r115/scan.py --fresh
+deployed
+1798825872

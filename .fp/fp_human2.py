@@ -270,13 +270,13 @@ def attempt_signup(xd, attempt):
     # submit via Enter, fallback to clicking the Create button
     xd.key('Return')
     t0 = time.time(); submit2 = False; widget_seen = False; clicked = False; last_st = None
-    success = False; failed = False; last_click = 0.0
-    while time.time() - t0 < 75:
+    success = False; failed = False; last_click = 0.0; last_change = time.time()
+    while time.time() - t0 < 150:
         im = grab(); st, w = classify(im)
         el = time.time() - t0
         if st != last_st:
-            log('state', st, 't=%.1f' % el, w and (w.get('tw'), w.get('grey'), w.get('red'), w.get('green')))
-            last_st = st
+            log('state', st, 't=%.1f' % el, w and (w.get('tw'), w.get('grey'), w.get('red'), w.get('green'), w.get('logo')))
+            last_st = st; last_change = time.time()
         if st == 'none':
             if widget_seen:
                 success = True; log('widget collapsed at %.1fs -> success' % el); break
@@ -294,11 +294,13 @@ def attempt_signup(xd, attempt):
             if not clicked:
                 log('click checkbox', w['left'] + 20, w['top'] + 31, 't=%.1f' % el)
                 hclick(xd, w['left'] + 20, w['top'] + 31); clicked = True; last_click = time.time()
-            elif time.time() - last_click > 9:
+            elif time.time() - last_click > 12:
                 log('re-click checkbox t=%.1f' % el)
                 hclick(xd, w['left'] + 20, w['top'] + 31); last_click = time.time()
         elif st in ('verifying', 'other'):
             if w and w.get('logo'): widget_seen = True
+        if clicked and (time.time() - max(last_change, last_click)) > 25:
+            log('clicked; no state change for 25s, giving up t=%.1f' % el); break
         time.sleep(1.0)
     log('widget loop end success=%s failed=%s seen=%s' % (success, failed, widget_seen))
     grab('s2_widget')
@@ -322,7 +324,7 @@ def main():
     for attempt in (1, 2):
         if attempt == 2:
             log('=== attempt 2: reload ===')
-            xd.key('F5'); time.sleep(9)
+            xd.key('F5'); time.sleep(14)
         try:
             ok = attempt_signup(xd, attempt)
         except Exception as e:

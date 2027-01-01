@@ -10,7 +10,22 @@ Xvfb :55 -screen 0 1366x900x24 >/tmp/xvfb.log 2>&1 &
 sleep 2
 which xdotool import >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq xdotool imagemagick)
 python3 -c "import PIL, PIL.ImageGrab" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
-google-chrome --no-sandbox --disable-gpu --no-first-run --no-default-browser-check --disable-blink-features=AutomationControlled --user-data-dir=/tmp/chromeprof --app="https://faucetpay.io/signup" --window-size=1366,900 --window-position=0,0 >/tmp/chrome.log 2>&1 &
+PROXY_ARG=""
+if [ -f .fp/warp.txt ]; then FP_WARP=$(tr -d "[:space:]" < .fp/warp.txt); fi
+if [ "${FP_WARP:-0}" = "1" ]; then
+  echo "=== WARP SETUP ==="
+  curl -fsSL -m 60 -o /tmp/wp.zip https://github.com/bepass-org/warp-plus/releases/download/v1.2.6/warp-plus_linux-amd64.zip && (cd /tmp && unzip -o -q wp.zip && chmod +x /tmp/warp-plus) || echo "WP_DL_FAIL"
+  ls -la /tmp/warp-plus || true
+  [ -x /tmp/warp-plus ] && (/tmp/warp-plus -b 127.0.0.1:8086 -v --cache-dir /tmp/wp >/tmp/wp.log 2>&1 &)
+  sleep 14
+  WIP=$(curl -s -m 25 -x socks5h://127.0.0.1:8086 https://api.ipify.org 2>/dev/null)
+  echo "WARP_IP=$WIP"
+  echo "WARP_TRACE=$(curl -s -m 25 -x socks5h://127.0.0.1:8086 https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null | tr '\n' ' ')"
+  echo "WARP_LOG_TAIL=$(tail -c 400 /tmp/wp.log 2>/dev/null | tr '\n' ' ')"
+  case "$WIP" in *.*.*.*) PROXY_ARG="--proxy-server=socks5://127.0.0.1:8086";; esac
+fi
+echo "PROXY_ARG=$PROXY_ARG"
+google-chrome --no-sandbox --disable-gpu --no-first-run --no-default-browser-check --disable-blink-features=AutomationControlled $PROXY_ARG --user-data-dir=/tmp/chromeprof --app="https://faucetpay.io/signup" --window-size=1366,900 --window-position=0,0 >/tmp/chrome.log 2>&1 &
 sleep 12
 WID=$(xdotool search --onlyvisible --name "FaucetPay" 2>/dev/null | head -1)
 echo "WID=$WID"

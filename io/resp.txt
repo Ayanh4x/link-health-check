@@ -1,10 +1,29 @@
-#ID r107c9
-host ip-10-0-138-164 egress 3.42.157.54 t=2027-01-01T11:07:10Z
-full 52.79.98.194 n=0 secs=26.7 open=[]
-full 3.37.176.95 n=0 secs=26.7 open=[]
-full 13.125.70.43 n=0 secs=26.7 open=[]
-full 3.39.124.79 n=0 secs=26.7 open=[]
-full 52.79.143.234 n=0 secs=26.7 open=[]
-full 52.79.224.201 n=0 secs=26.7 open=[]
-pushed r107_full27_c9
-done 2027-01-01T11:09:52Z
+#ID r107c10
+host ip-10-0-138-164 egress 3.42.157.54 t=2027-01-01T11:10:37Z
+--- 35.75.48.133 noauth
+HTTP/1.1 407 Proxy Authentication Required
+Proxy-Authenticate: Basic realm=csi
+Proxy-Connection: close
+Date: Fri, 01 Jan 2027 11:10:37 GMT
+--- 35.75.48.133 conntest
+code=407
+--- 52.199.53.27 noauth
+HTTP/1.1 407 Proxy Authentication Required
+Proxy-Authenticate: Basic realm=csi
+Proxy-Connection: close
+Date: Fri, 01 Jan 2027 11:10:37 GMT
+--- 52.199.53.27 conntest
+code=407
+--- 54.248.35.203 noauth
+HTTP/1.1 407 Proxy Authentication Required
+Proxy-Authenticate: Basic realm=csi
+Proxy-Connection: close
+Date: Fri, 01 Jan 2027 11:10:38 GMT
+--- 54.248.35.203 conntest
+code=407
+--- imds via 35.75.48.133
+HTTP/1.1 407 Proxy Authentication Required
+Proxy-Authenticate: Basic realm=csi
+Proxy-Connection: close
+Date: Fri, 01 Jan 2027 11:10:38 GMT
+--- env proxy vars

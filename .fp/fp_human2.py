@@ -225,8 +225,8 @@ def fill_field(xd, idx, value, ref_w, kind, tol=4, xr=(812, 1215)):
         xd.type(value)
         # poll until rendered text width stabilises
         last = -1; stable = 0; w = -1; t0 = time.time()
-        while time.time() - t0 < 16:
-            time.sleep(0.8)
+        while time.time() - t0 < 12:
+            time.sleep(0.6)
             im = grab(); ins2 = detect_inputs(im)
             w = measure_width(im, ins2[idx], xr) if len(ins2) > idx else -1
             if w > 0 and abs(w - last) <= 1: stable += 1
@@ -249,7 +249,7 @@ def attempt_signup(xd, attempt):
     if len(ins) < 3:
         log('inputs after banner', ins); im, ins = find_inputs_wait(xd, 3, 20)
     ok_e = fill_field(xd, 0, EMAIL, 155, 'email', 4, (812, 1215))
-    ok_u = fill_field(xd, 1, USER, 80, 'user', 1, (812, 1215))
+    ok_u = fill_field(xd, 1, USER, 82, 'user', 4, (812, 1215))
     ok_p = fill_field(xd, 2, PASS, 117, 'pass', 6, (812, 1150))
     grab('s1_filled')
     log('fill results', ok_e, ok_u, ok_p)

@@ -1,7 +1,7 @@
-ts=2027-01-02T09:03:03Z wgup=0 poll_pid=2472 poll_alive=1
+ts=2027-01-02T09:04:04Z wgup=0 poll_pid=2472 poll_alive=1
 --- poll.log tail
-2027-01-02T09:01:57Z list 502 568
-2027-01-02T09:02:28Z list 502 568
 2027-01-02T09:02:59Z list 502 568
+2027-01-02T09:03:30Z list 502 568
+2027-01-02T09:04:01Z list 502 568
 --- wg
 --- tunnel
